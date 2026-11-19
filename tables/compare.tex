@@ -1,0 +1,46 @@
+\begin{table*}[!t]
+\centering
+\scriptsize
+\caption{Comparison with other binary metaheuristics: test accuracy and run time}
+\label{tab:compare}
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{BKMA-SV1} & \multicolumn{2}{c}{BPSO} & \multicolumn{2}{c}{BGWO} & \multicolumn{2}{c}{BHHO-TV4} & \multicolumn{2}{c}{BDA-TVS3} & KNN-all \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9} \cmidrule(lr){10-11}
+Dataset & Acc & t(s) & Acc & t(s) & Acc & t(s) & Acc & t(s) & Acc & t(s) & Acc \\
+\midrule
+BreastCancer$^\ddagger$ & 0.9585 & 5.6 & \textbf{0.9591} & 5.9 & 0.9584 & 6.0 & 0.9555 & 5.3 & 0.9571 & 5.9 & 0.9637 \\
+BreastEW$^\ddagger$ & 0.9546 & 9.0 & 0.9553 & 8.2 & \textbf{0.9575} & 7.0 & 0.9514 & 7.5 & 0.9565 & 8.7 & 0.9568 \\
+Exactly$^\ddagger$ & 0.7753 & 6.8 & \textbf{0.9506} & 8.0 & 0.7914 & 7.2 & 0.8043 & 6.7 & 0.8978 & 8.0 & 0.6803 \\
+HeartEW$^\ddagger$ & \textbf{0.7856} & 4.9 & 0.7841 & 4.9 & 0.7841 & 5.0 & 0.7830 & 4.8 & 0.7815 & 5.1 & 0.8059 \\
+Ionosphere$^\ddagger$ & \textbf{0.8783} & 6.6 & 0.8481 & 8.2 & 0.8641 & 6.7 & 0.8672 & 7.1 & 0.8387 & 10.0 & 0.8202 \\
+KrVsKpEW & 0.9432 & 46.0 & 0.9581 & 32.6 & \textbf{0.9655} & 43.0 & 0.9546 & 37.3 & 0.9518 & 32.3 & 0.9115 \\
+PenglungEW & 0.7293 & 17.0 & \textbf{0.7560} & 10.5 & 0.7013 & 10.3 & 0.7093 & 12.4 & 0.7533 & 12.8 & 0.7573 \\
+Sonar$^\ddagger$ & 0.7348 & 12.3 & 0.7390 & 11.9 & 0.7457 & 10.6 & 0.7367 & 10.1 & \textbf{0.7476} & 11.8 & 0.7171 \\
+Toxicity & 0.5936 & 18.1 & 0.6088 & 13.7 & \textbf{0.6129} & 13.0 & 0.6023 & 15.4 & 0.6047 & 17.8 & 0.6023 \\
+Vote$^\ddagger$ & 0.9397 & 4.5 & 0.9263 & 5.0 & \textbf{0.9403} & 5.0 & 0.9380 & 4.6 & 0.9237 & 5.2 & 0.8970 \\
+Wine$^\ddagger$ & \textbf{0.9411} & 4.6 & 0.9400 & 4.6 & 0.9372 & 4.6 & 0.9222 & 5.1 & 0.9344 & 5.3 & 0.9550 \\
+Zoo$^\ddagger$ & 0.8804 & 4.6 & \textbf{0.8824} & 4.5 & 0.8657 & 4.6 & 0.8686 & 4.6 & 0.8765 & 4.9 & 0.8657 \\
+CongressEW & 0.9492 & 5.9 & 0.9457 & 5.2 & \textbf{0.9494} & 5.0 & 0.9467 & 4.7 & 0.9469 & 5.5 & 0.9251 \\
+Exactly2 & 0.7514 & 6.0 & 0.7362 & 7.1 & \textbf{0.7570} & 5.5 & 0.7549 & 4.7 & 0.7338 & 7.7 & 0.7402 \\
+Lymphography & 0.7300 & 5.7 & 0.7507 & 4.6 & 0.7500 & 4.6 & 0.7340 & 4.5 & \textbf{0.7580} & 4.8 & 0.7660 \\
+M-of-n & 0.9257 & 10.0 & \textbf{0.9828} & 7.6 & 0.9782 & 7.1 & 0.9631 & 6.7 & 0.9685 & 7.9 & 0.8487 \\
+SpectEW & 0.8007 & 6.2 & 0.8007 & 4.9 & 0.7978 & 4.9 & 0.8015 & 4.9 & \textbf{0.8049} & 5.4 & 0.7921 \\
+Tic-tac-toe & \textbf{0.7517} & 8.2 & 0.7472 & 7.0 & 0.7382 & 7.1 & 0.7414 & 6.3 & 0.7507 & 7.4 & 0.7246 \\
+WaveformEW$^\ddagger$ & \textbf{0.8208} & 84.6 & 0.8022 & 41.7 & 0.8119 & 100.8 & 0.7971 & 78.7 & 0.7971 & 40.9 & 0.7825 \\
+ALLAML & 0.8069 & 16.6 & 0.7750 & 18.5 & 0.7889 & 16.7 & \textbf{0.8208} & 17.6 & 0.7792 & 22.9 & 0.7736 \\
+Arrhythmia & 0.6079 & 14.4 & 0.5837 & 15.8 & 0.6110 & 13.9 & \textbf{0.6194} & 13.2 & 0.5792 & 15.3 & 0.5709 \\
+Colon & \textbf{0.7095} & 12.5 & 0.7016 & 13.5 & 0.6937 & 13.0 & 0.7032 & 14.1 & 0.6984 & 15.7 & 0.6984 \\
+GLIOMA & \textbf{0.6059} & 13.1 & 0.5706 & 13.1 & 0.5843 & 13.1 & 0.5745 & 15.8 & 0.5784 & 20.1 & 0.5824 \\
+Hill-valley & 0.5440 & 12.6 & 0.5406 & 13.3 & 0.5442 & 13.0 & 0.5426 & 12.6 & \textbf{0.5468} & 14.5 & 0.5437 \\
+Lung & 0.9088 & 17.7 & 0.9201 & 21.4 & 0.9181 & 15.8 & 0.9044 & 17.6 & \textbf{0.9211} & 24.0 & 0.9216 \\
+Madelon & 0.5899 & 58.3 & 0.5821 & 58.7 & 0.6343 & 44.7 & \textbf{0.6750} & 45.2 & 0.5697 & 62.0 & 0.5590 \\
+Prostate\_GE & 0.7794 & 16.6 & 0.7559 & 22.5 & 0.7765 & 19.7 & \textbf{0.7873} & 19.1 & 0.7627 & 26.3 & 0.7520 \\
+Mean & 0.7925 &  & 0.7964 &  & 0.7947 &  & 0.7948 &  & 0.7933 &  & 0.7746 \\
+Avg. rank & 2.80 &  & 3.00 &  & 2.69 &  & 3.31 &  & 3.20 &  &  \\
+W/T/L of SV1 &  &  & 15/1/11 &  & 13/0/14 &  & 15/0/12 &  & 16/0/11 &  &  \\
+p\_Holm &  &  & 1.000 &  & 1.000 &  & 1.000 &  & 1.000 &  &  \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize Mean of 30 runs (seeds 30-59), same splits, fitness and 1000-evaluation budget. BKMA-SV1 (Standard, V1) was chosen as the BKMA representative by validation accuracy on seeds 30-44. p\_Holm: Wilcoxon over per-dataset means of all 30 runs, Holm over 4; restricted to the held-out seeds 45-59 it is BPSO 1.000, BGWO 1.000, BHHO-TV4 1.000, BDA-TVS3 1.000. Friedman over the five algorithms p = 0.549. Bold: best accuracy. t(s): mean wall time per run on Kaggle CPU (4 vCPU, Intel Xeon @ 2.2 GHz); $^\ddagger$ BKMA runs of seeds 30-44 on AMD EPYC 7B12, so BKMA time there is not comparable.}
+\end{table*}

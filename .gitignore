@@ -1,0 +1,9 @@
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.pdf
+# third-party template (copies of IEEEtran.cls/.bst live in each paper folder)
+ieeetran-template/

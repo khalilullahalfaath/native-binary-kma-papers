@@ -1,0 +1,42 @@
+\begin{table*}[!t]
+\centering
+\scriptsize
+\caption{Standard rule, S-shaped: test accuracy, static vs time-varying}
+\label{tab:pairs_standard_s}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Dataset & S1 & S2 & S3 & S4 & TVS1 & TVS2 & TVS3 & TVS4 \\
+\midrule
+BreastCancer & 0.9577 & 0.9575 & 0.9571 & 0.9569 & \textbf{0.9594} & \textbf{0.9595} & \textbf{0.9579} & \textbf{0.9571} \\
+BreastEW & 0.9525 & 0.9537 & 0.9528 & 0.9551 & \textbf{0.9537} & \textbf{0.9558} & \textbf{0.9532} & \textbf{0.9568} \\
+Exactly & \textbf{0.7805} & \textbf{0.7943} & \textbf{0.8013} & 0.7502 & 0.7292 & 0.7515 & 0.7774 & \textbf{0.7721} \\
+HeartEW & \textbf{0.7867} & 0.7748 & 0.7733 & \textbf{0.7878} & 0.7822 & \textbf{0.7893} & \textbf{0.7826} & 0.7837 \\
+Ionosphere & \textbf{0.8385} & \textbf{0.8459} & \textbf{0.8413} & 0.8453 & 0.8382 & 0.8385 & 0.8362 & 0.8453 \\
+KrVsKpEW & 0.9422 & \textbf{0.9440} & 0.9427 & \textbf{0.9424} & \textbf{0.9427} & 0.9417 & \textbf{0.9436} & 0.9401 \\
+PenglungEW & 0.7507 & \textbf{0.7547} & 0.7453 & \textbf{0.7480} & \textbf{0.7613} & 0.7507 & \textbf{0.7533} & 0.7453 \\
+Sonar & \textbf{0.7376} & 0.7400 & 0.7410 & 0.7390 & 0.7357 & \textbf{0.7495} & 0.7410 & 0.7390 \\
+Toxicity & \textbf{0.6094} & 0.5994 & 0.6064 & \textbf{0.6117} & 0.6023 & \textbf{0.6064} & \textbf{0.6140} & 0.6047 \\
+Vote & 0.9217 & \textbf{0.9257} & 0.9213 & 0.9227 & \textbf{0.9227} & 0.9193 & \textbf{0.9260} & \textbf{0.9237} \\
+Wine & 0.9378 & 0.9406 & 0.9428 & 0.9389 & \textbf{0.9456} & \textbf{0.9433} & \textbf{0.9500} & \textbf{0.9439} \\
+Zoo & 0.8765 & \textbf{0.8922} & \textbf{0.8833} & 0.8784 & \textbf{0.8951} & 0.8804 & 0.8725 & \textbf{0.8882} \\
+CongressEW & 0.9425 & \textbf{0.9421} & 0.9448 & 0.9455 & \textbf{0.9460} & 0.9414 & \textbf{0.9453} & \textbf{0.9464} \\
+Exactly2 & \textbf{0.7363} & 0.7326 & 0.7290 & 0.7331 & 0.7348 & \textbf{0.7420} & \textbf{0.7394} & \textbf{0.7352} \\
+Lymphography & 0.7533 & 0.7507 & \textbf{0.7640} & \textbf{0.7533} & \textbf{0.7653} & \textbf{0.7707} & 0.7600 & 0.7493 \\
+M-of-n & \textbf{0.9108} & \textbf{0.9287}$^\dagger$ & \textbf{0.9348} & \textbf{0.9414}$^\dagger$ & 0.9039 & 0.9006 & 0.9200 & 0.9142 \\
+SpectEW & \textbf{0.8034} & \textbf{0.7944} & 0.7914 & 0.7981 & 0.7929 & 0.7936 & \textbf{0.8075}$^\dagger$ & \textbf{0.8041} \\
+Tic-tac-toe & \textbf{0.7521} & \textbf{0.7506} & \textbf{0.7500} & \textbf{0.7511} & 0.7439 & 0.7479 & 0.7454 & 0.7476 \\
+WaveformEW & 0.7992 & 0.7994 & 0.7953 & 0.7935 & \textbf{0.8059} & \textbf{0.8046} & \textbf{0.8040} & \textbf{0.8018}$^\dagger$ \\
+ALLAML & 0.7736 & \textbf{0.7847} & \textbf{0.7750} & 0.7792 & \textbf{0.7778} & 0.7806 & 0.7722 & \textbf{0.7833} \\
+Arrhythmia & \textbf{0.5779} & 0.5757 & \textbf{0.5775} & 0.5781 & 0.5768 & \textbf{0.5784} & 0.5748 & \textbf{0.5788} \\
+Colon & \textbf{0.7032} & 0.6952 & 0.6968 & 0.7032 & 0.6905 & \textbf{0.6984} & 0.6968 & \textbf{0.7048} \\
+GLIOMA & 0.5725 & 0.5706 & \textbf{0.5824} & \textbf{0.5863} & 0.5725 & \textbf{0.5784} & 0.5765 & 0.5824 \\
+Hill-valley & \textbf{0.5412} & \textbf{0.5436} & \textbf{0.5450} & 0.5423 & 0.5398 & 0.5426 & 0.5411 & \textbf{0.5436} \\
+Lung & \textbf{0.9265} & \textbf{0.9235} & 0.9221 & 0.9216 & 0.9235 & 0.9206 & \textbf{0.9225} & \textbf{0.9230} \\
+Madelon & \textbf{0.5647} & 0.5617 & \textbf{0.5713} & \textbf{0.5739} & 0.5619 & \textbf{0.5652} & 0.5651 & 0.5704 \\
+Prostate\_GE & 0.7539 & 0.7578 & 0.7608 & 0.7627 & \textbf{0.7598} & \textbf{0.7588} & \textbf{0.7657} & 0.7627 \\
+Mean & 0.7853 & 0.7864 & 0.7870 & 0.7867 & 0.7838 & 0.7855 & 0.7868 & 0.7869 \\
+W/T/L (TV) &  &  &  &  & 12/1/14 & 14/0/13 & 14/2/11 & 15/3/9 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize Mean of 30 runs. Bold: better of each static/TV pair. $^\dagger$: pair differs on the 30 paired runs (Wilcoxon, Holm over the 8 pairs of the dataset and rule, p $<$ 0.05), mark on the better one. W/T/L: datasets where TV wins/ties/loses.}
+\end{table*}

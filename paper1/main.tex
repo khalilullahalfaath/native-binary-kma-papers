@@ -1,0 +1,248 @@
+% Paper 1: transfer functions in the Binary Komodo Mlipir Algorithm.
+% Build (from paper/paper1): pdflatex main && bibtex main && pdflatex main && pdflatex main
+% Tables come from paper/tables/*.tex (python -m src.analysis.paper_tables); do not edit them by hand.
+% Figures from python -m src.analysis.paper_figures.
+% Notes for the authors: \note{...} (red); remove before submission.
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{url}
+\newcommand{\note}[1]{\textcolor{red}{[NOTE: #1]}}
+\newcommand{\Tf}{T}
+\graphicspath{{../figures/}}
+
+\begin{document}
+
+\title{Is the Transfer Function Needed? Static, Time-Varying, and No Transfer Function in the Binary Komodo Mlipir Algorithm for Feature Selection}
+
+\author{Author~One and Author~Two% \note{authors, affiliations}
+\thanks{Manuscript draft, \today.}}
+
+\markboth{Draft}{Is the Transfer Function Needed?}
+
+\maketitle
+
+\begin{abstract}
+Binary versions of continuous metaheuristics for wrapper feature selection are usually built with a transfer function that maps each continuous coordinate to a bit probability, and a growing body of work replaces the static S- and V-shaped functions with time-varying (TV) ones whose shrinking temperature is meant to move the search from exploration to exploitation. We test how much the transfer function matters in the Binary Komodo Mlipir Algorithm (BKMA), a velocity-free, two-stage metaheuristic. We compare the eight static functions of BKMA with eight TV counterparts and with no transfer function at all (the position used directly as the bit probability), under the Standard and Elitist binarization rules, on 27 datasets (up to 7129 features), 30 paired runs each, and a fixed budget of 1000 fitness evaluations, with validation-based fitness and a separate test split. TV functions were statistically equivalent to their static twins in three of four rule--family pairs; only Elitist with V-shaped functions gained, by 0.005 test accuracy (Holm-adjusted $p = 0.007$). Removing the transfer function did not lower test accuracy against any of the 16 functions under either rule (all Holm-adjusted $p \geq 0.91$), and under the Standard rule it gave higher validation accuracy than every S-shaped function. Trajectory diagnostics show why: in KMA the input to the transfer function does not shrink over the run, so dividing it by a decreasing temperature raises bit probabilities late in the search, the reverse of the intended schedule. Subset size depended on the rule and curve family, not on the schedule: the Standard rule with S-shaped functions kept about half of the features on high-dimensional data. The best BKMA configuration was statistically equivalent to BPSO, BGWO, BHHO-TV and BDA-TV under the same protocol.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Feature selection, binary metaheuristic, transfer function, time-varying transfer function, binarization rule, Komodo Mlipir Algorithm.
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introduction}
+\IEEEPARstart{W}{rapper} feature selection searches the $2^n$ subsets of $n$ features for one that keeps a classifier accurate while using few features. Population-based metaheuristics are a common choice for this search because they need only a fitness value. Many of them were designed for continuous spaces, so a binary version needs a binarization scheme. The usual scheme has two steps: a transfer function $\Tf(d)$ maps each continuous coordinate $d$ to a probability, and a binarization rule turns the probability into a bit~\cite{mirjalili2013svshaped,lemusromani2023binarization}.
+
+The transfer function has received most of the attention. S-shaped and V-shaped families were compared first for binary particle swarm optimization (BPSO)~\cite{mirjalili2013svshaped} and then for many other algorithms~\cite{mafarja2017antlion,emary2016bgwo}. Time-varying (TV) transfer functions followed~\cite{islam2017tvtf}: dividing the input by a temperature $\tau$ that falls over the run makes the curve flat early and steep late, which is argued to favour exploration first and exploitation later. TV functions have since been attached to the dragonfly algorithm~\cite{mafarja2018bda}, Harris hawks optimization~\cite{chantar2021bhhotvs}, the marine predators algorithm~\cite{beheshti2022bmpa}, QUATRE~\cite{chu_bquatre} and the grasshopper optimization algorithm~\cite{li2024bgoatvg}, and combined with reinforcement-learning selectors~\cite{mehrabi2025q2ho}.
+
+Two observations motivate this study. First, the exploration-to-exploitation argument was developed for BPSO, where $\Tf$ acts on a velocity whose magnitude is large early and small late. Many newer host algorithms have no velocity, and papers that port TV functions rarely check whether the bit probabilities actually fall over the run. Second, work on set covering found that the binarization rule matters more than the transfer function~\cite{lemusromani2023binarization}, and that a selector which adapts the scheme online is not better than a fixed V-shaped function with the Elitist rule~\cite{becerrarozas2022bqsa}. Whether the same holds for feature selection, and for a velocity-free host, is open.
+
+The Komodo Mlipir Algorithm (KMA)~\cite{suyanto2022kma} is such a host. Its moves are differences between individuals of three groups (big males, a female, small males), it runs in two stages with different population sizes, and it has no velocity. Its binary version, BKMA~\cite{haikal_bkma}, uses the eight static S- and V-shaped functions with the Standard and Elitist rules. We ask:
+\begin{itemize}
+\item \textbf{RQ1}: Does replacing each static function of BKMA with its TV counterpart improve accuracy, under the same rule?
+\item \textbf{RQ2}: Does BKMA need a transfer function at all, or is the position itself an adequate bit probability?
+\item \textbf{RQ3}: How do the rule and curve family affect accuracy and subset size compared with the choice of function?
+\item \textbf{RQ4}: Do the bit probabilities in BKMA follow the exploration-to-exploitation pattern assumed by TV schedules?
+\end{itemize}
+We also place BKMA against BPSO, BGWO and two TV algorithms from the literature, reimplemented under the same protocol.
+
+The contributions are:
+\begin{enumerate}
+\item A controlled comparison of 16 static, 16 TV and two no-transfer-function BKMA variants on 27 datasets with 30 runs each, with seeds and data splits paired across variants and Holm-corrected Wilcoxon tests~\cite{derrac2011tutorial,holm1979}.
+\item Evidence that the transfer function is not needed in BKMA: using the position directly as the bit probability is as accurate on the test split as the best transfer function under both rules.
+\item A diagnosis of why TV schedules do not carry over: the input of $\Tf$ in KMA has no large-to-small magnitude pattern, so a falling $\tau$ raises $\Tf$ late in the run. Further attempts to repair the schedule (a step-calibrated $\tau$, a step-based input, and a schedule on the rule instead of the function) gave no accuracy gain.
+\item An evaluation protocol that separates the split used for fitness from the split used for reporting, fixes the settings on four tuning datasets before the confirmation runs, and chooses the representative BKMA variant on one half of the seeds before comparing it with other algorithms~\cite{kohavi1995wrapper,reunanen2003overfitting}.
+\end{enumerate}
+
+Section~\ref{sec:related} reviews related work, Section~\ref{sec:method} describes BKMA and the variants, Section~\ref{sec:setup} the protocol, Section~\ref{sec:results} the results, Section~\ref{sec:discussion} discusses them, and Section~\ref{sec:conclusion} concludes.
+
+% =====================================================================
+\section{Related Work}\label{sec:related}
+
+\subsection{Transfer functions and binarization rules}
+Kennedy and Eberhart binarized PSO with a sigmoid of the velocity~\cite{kennedy1997discrete}. Mirjalili and Lewis defined four S-shaped and four V-shaped functions and found V-shaped functions with a complement rule better for BPSO~\cite{mirjalili2013svshaped}; the same families were later used for ant lion optimization~\cite{mafarja2017antlion}, grey wolf optimization~\cite{emary2016bgwo} and many others. Lemus-Romani et al.\ separated the transfer function from the binarization rule (Standard, Complement, Static Probability, Elitist, Roulette Elitist) and found on the set covering problem that the rule has the larger effect, with the Elitist rules best~\cite{lemusromani2023binarization}. Thaher et al.\ reached a similar conclusion with rules guided by a reference solution~\cite{thaher2021tlbo}. The name ``Elitist'' is not used consistently: in~\cite{thaher2021tlbo} it denotes the complement of the best bit, whereas in~\cite{lemusromani2023binarization} and BKMA it copies the best bit with probability $\Tf$ and returns 0 otherwise. We use the latter.
+
+\subsection{Time-varying transfer functions}
+Islam et al.\ introduced a TV sigmoid for BPSO~\cite{islam2017tvtf}. Mafarja et al.\ defined TV versions of the four S-shaped and four V-shaped functions for the binary dragonfly algorithm (BDA) and found TVS3 best~\cite{mafarja2018bda}; Chantar et al.\ did the same for Harris hawks optimization (BHHO-TVS), where TV4 was best~\cite{chantar2021bhhotvs}. Beheshti~\cite{beheshti2022bmpa}, Li et al.~\cite{li2024bgoatvg} and the binary QUATRE~\cite{chu_bquatre} add further shapes (sine, Gaussian). All of them schedule $\tau$ by iteration, and the meaning of the input $d$ differs: a velocity or step in BPSO and BDA, the continuous position in BHHO-TVS and BMPA. None pairs a TV function with the Elitist rule. Chaudhuri and Sahu vary a parameter of the crow search algorithm over time rather than the transfer function~\cite{chaudhuri2021bcsa}; we do not count it as a TV transfer function. \note{the claim ``none pairs TV with Elitist'' must state the search scope: 19-paper corpus plus 8 web queries, 2026-11-17 (docs/literature\_review.md section 5).}
+
+\subsection{Adaptive binarization}
+Crawford et al.\ let Q-learning choose one of 40 transfer-function--rule pairs per iteration~\cite{crawford2021qlearn}, and Becerra-Rozas et al.\ extended the selector to 80 actions and backward Q-learning~\cite{becerrarozas2022bqsa}. On the set covering problem, with 40\,000 evaluations, no selector differed significantly from the fixed V4--Elitist scheme~\cite{becerrarozas2022bqsa}, and the selector multiplied run time by 2 to 4.5~\cite{crawford2021qlearn}. In feature selection, Q2HO-MFTV combines per-agent Q-learning with fuzzy TV functions~\cite{mehrabi2025q2ho}, but its protocol does not separate the split that drives the search from the one used for reporting.
+
+\subsection{Binarization without a transfer function}
+Binary restructuring PSO compares the position directly with a uniform random number~\cite{zhu2023brpso}. On positions in $[0, 1]$ this is the Standard rule with the identity as transfer function, which is our no-transfer-function ablation.
+
+\subsection{Evaluation of wrapper methods}
+An accuracy estimate that guides the search is optimistic, especially with few samples and intensive search, so the final accuracy must come from data the search never saw~\cite{kohavi1995wrapper,reunanen2003overfitting,loughrey_earlystop}. Stochastic binarization rules also make the fitness noisy: the same continuous position can give different masks~\cite{shashaani2022sofs,imani_nmfsga}.
+
+% =====================================================================
+\section{Method}\label{sec:method}
+
+\subsection{Komodo Mlipir Algorithm}
+KMA~\cite{suyanto2022kma} sorts the population by fitness and splits it into big males (the best fraction), one female, and small males. Big males move towards better big males and away from worse ones; the female either mates with the best big male or reproduces by parthenogenesis (a small random perturbation); small males follow the big males along a random subset of dimensions (\emph{mlipir}). Stage~1 runs with a small fixed population; stage~2 adapts the population size between bounds and repositions stagnant individuals. \note{add the movement equations from~\cite{suyanto2022kma}.} We use a Python implementation verified against the original MATLAB code on 23 benchmark functions with 30 runs each. \note{cite repository / Zenodo DOI.}
+
+Two properties matter here. KMA has no velocity: every move is a difference between individuals, so step sizes shrink as the population converges. And stage~1 does not check the evaluation budget, so a run ends slightly above it (about 1043 evaluations for a budget of 1000).
+
+\subsection{Binarization}
+Positions stay continuous in $[0, 1]^n$. To evaluate an individual, each coordinate $d_j$ is mapped to $\Tf(d_j)$ and turned into bit $b_j$ by one of two rules (with $r \sim U(0,1)$ drawn per bit):
+\begin{align}
+\text{Standard:}\quad b_j &= \begin{cases}1 & r \le \Tf(d_j)\\ 0 & \text{otherwise}\end{cases} \label{eq:standard}\\
+\text{Elitist:}\quad b_j &= \begin{cases}X^{\text{best}}_j & r < \Tf(d_j)\\ 0 & \text{otherwise}\end{cases} \label{eq:elitist}
+\end{align}
+$X^{\text{best}}$ is the best mask of the current generation. The best mask over the whole run collapsed to about two features in preliminary runs, so we do not use it. The mask is used only for evaluation; the continuous position is not replaced. Following BKMA and BHHO-TVS, $d$ is the position.
+
+The fitness, minimized, is~\cite{haikal_bkma}
+\begin{equation}
+f(\mathbf{b}) = \alpha\, \mathrm{ER}(\mathbf{b}) + (1-\alpha)\,\frac{|S|}{|T|}, \qquad \alpha = 0.99,
+\end{equation}
+with $\mathrm{ER}$ the error rate of the classifier on the validation split, $|S|$ the number of selected features and $|T|$ the total.
+
+\subsection{Transfer functions}
+Table~\ref{tab:tf} lists the eight static functions of BKMA and their TV counterparts. TVS$k$ is S$k$ with $d$ divided by $\tau$; TVV$k$ follows~\cite{mafarja2018bda,lemusromani2023binarization}. The temperature falls linearly with the fraction of the evaluation budget used,
+\begin{equation}
+\tau(t) = (1-t)\,\tau_{\max} + t\,\tau_{\min}, \qquad t = \min\!\left(\frac{n_{\text{eval}}}{N_{\text{eval}}}, 1\right),
+\end{equation}
+with $\tau_{\min} = 0.01$. We use evaluations rather than iterations because KMA's two stages have different population sizes, and clip $t$ because stage~1 can run past the budget.
+
+With $d \in [0, 1]$, every S-shaped function gives $\Tf(d) \ge 0.5$, so under the Standard rule each feature is selected with probability at least one half. V-shaped functions give $\Tf(0) = 0$. A TV function with $\tau < 1$ pushes $\Tf$ towards 1 for every $d > 0$.
+
+\input{../tables/tf}
+
+\subsection{No transfer function}
+The ablation uses the position itself as the bit probability, $\Tf(d) = \min(\max(d, 0), 1)$, under both rules (BKMA-SID and BKMA-EID). With the Standard rule this is the rule of binary restructuring PSO~\cite{zhu2023brpso}.
+
+\subsection{Variants and naming}
+Variants follow the BKMA convention: the first letter is the rule (S Standard, E Elitist), then the function, e.g.\ BKMA-SS1, BKMA-EV4, BKMA-STVS1, BKMA-ETVV2, BKMA-SID. There are 16 static, 16 TV and 2 no-transfer-function variants, plus KNN on all features. RQ1 pairs each static function with its TV counterpart under the same rule (S$k$ with TVS$k$, V$k$ with TVV$k$); we do not compare across rules for RQ1, because the rule has the larger effect~\cite{lemusromani2023binarization}. \note{naming convention not yet confirmed.}
+
+% =====================================================================
+\section{Experimental Setup}\label{sec:setup}
+
+\subsection{Datasets}
+Table~\ref{tab:datasets} lists the 27 datasets: the 12 of BKMA~\cite{haikal_bkma}, seven UCI datasets that complete the 18 of~\cite{mafarja2018bda}, and eight high-dimensional datasets with 100 to 7129 features. BreastCancer has its ID column removed (9 features). PenglungEW and Zoo have seven classes, following UCI, not the counts in~\cite{haikal_bkma}.
+
+\input{../tables/datasets}
+
+\subsection{Protocol}
+Table~\ref{tab:params} summarizes the settings. Each run splits the data at random into equal thirds for training, validation and testing. The classifier is KNN ($k = 5$, Euclidean distance) on features scaled to $[0, 1]$ with the training split. The fitness uses validation accuracy; we report test accuracy of the best stored mask, not of a re-binarized position. The budget is 1000 fitness evaluations without early stopping, and every configuration has 30 runs (seeds 30--59) whose splits are shared by all variants and algorithms.
+
+The KMA population and stage settings, and $\tau_{\max}$, were chosen on four tuning datasets (Sonar, Ionosphere, BreastEW, Exactly) with seeds 0--9 and then frozen before the confirmation runs: population 5, 40 generations of stage~1, then stage~2 with an adaptive population of 4--8 for 20--40 generations. This departs from BKMA (population 10, 100 generations, stage~1 only); Section~\ref{sec:replication} shows that the departure does not change BKMA's results. We use $\tau_{\max} = 0.5$ instead of the value 4 of~\cite{mafarja2018bda,lemusromani2023binarization}: in preliminary runs on the 12 BKMA datasets, TVV functions with $\tau_{\max} = 4$ were worse than their static twins (Elitist validation accuracy $-0.017$), and the gap closed as $\tau_{\max}$ fell to 0.5, a result we confirmed on fresh seeds. We also report results without the four tuning datasets.
+
+\input{../tables/params}
+
+\subsection{Comparison algorithms}
+BPSO (S2, population 30)~\cite{kennedy1997discrete,mirjalili2013svshaped}, bGWO2 (population 8)~\cite{emary2016bgwo}, BHHO-TV4 (V-shaped TV function with complement rule, population 10)~\cite{chantar2021bhhotvs} and BDA-TVS3 (population 10)~\cite{mafarja2018bda} were reimplemented with the same splits, fitness and an exact budget of 1000 evaluations. Populations follow the source papers; $\tau$ falls from 4 to 0.01 with the fraction of the budget used. The swarm weights of BDA are taken from the reference DA code because~\cite{mafarja2018bda} defers to it. \note{verify DA weights against the source code.}
+
+\subsection{Statistics}
+For each comparison we average the 30 runs per dataset and apply the Wilcoxon signed-rank test over datasets ($n = 27$), with Holm correction~\cite{holm1979} within each family of tests~\cite{derrac2011tutorial}; we also report wins out of 27. Within a dataset, pairs of variants are compared with the Wilcoxon test over the 30 paired runs, with Holm correction over the eight pairs of that dataset and rule. The Friedman test ranks the 16 functions per rule.
+
+\subsection{Platform}
+All runs used Kaggle CPU sessions with 4 vCPUs (Intel Xeon @ 2.2 GHz or AMD EPYC 7B12, depending on the session). Runs are deterministic given the seed: four runs repeated on a laptop gave identical accuracies, subset sizes and evaluation counts. Run times are comparable only within one CPU type.
+
+% =====================================================================
+\section{Results}\label{sec:results}
+
+\subsection{BKMA as written}\label{sec:replication}
+We first ran BKMA as published (population 10, 100 generations, stage~1 only) with S1 under both rules on all 27 datasets (Table~\ref{tab:orig}). Our population-5 setting gave the same test accuracy for the same function and rule ($-0.0008$ for SS1 and $+0.0013$ for ES1, Holm-adjusted $p = 0.28$), so the remaining results are not an artifact of the setting. BKMA-SV1, chosen in Section~\ref{sec:compare}, was more accurate than both published variants ($+0.006$, Holm-adjusted $p \le 0.034$).
+
+\input{../tables/orig}
+
+\subsection{RQ1: time-varying versus static}
+Table~\ref{tab:rq1} gives, for each rule and family, the TV-minus-static difference averaged over the four functions. Under the Standard rule TV made no difference (test $-0.0006$ for S, $-0.0013$ for V). Under the Elitist rule, S-shaped TV functions gained $+0.0030$ (16/27 datasets, not significant), and V-shaped ones gained $+0.0051$ in test accuracy (22/27, Holm-adjusted $p = 0.007$) and $+0.0053$ in validation accuracy ($p = 0.021$). Without the four tuning datasets the Elitist V gain remained ($+0.0043$, 18/23, $p = 0.048$). On the eight high-dimensional datasets no difference was significant, and TV functions selected 1 to 4 percentage points more features.
+
+Per dataset (Tables~\ref{tab:pairs_standard_s}--\ref{tab:pairs_elitist_v} in the Appendix), 21 of the 216 static--TV pairs differed after correction; nine were Elitist S-shaped pairs, seven of them on M-of-n and WaveformEW, all in favour of TV. The Friedman ranks (Table~\ref{tab:friedman}) were significant for the Standard rule only ($p = 0.045$), with static V1 ranked first; under the Elitist rule TVV1 ranked first but the test was not significant ($p = 0.098$).
+
+\input{../tables/rq1}
+\input{../tables/friedman}
+
+\subsection{RQ2: no transfer function}
+Table~\ref{tab:ablation_id} compares the no-transfer-function variants with each of the 16 functions under the same rule. In test accuracy, no function was better than the identity under either rule; the largest difference in favour of a function was $0.0024$ (static V1, Standard), and every Holm-adjusted $p$ was at least 0.91. In validation accuracy, BKMA-SID was better than all eight S-shaped and TVS functions ($+0.027$ to $+0.030$, Holm-adjusted $p \le 0.025$) and than V4 and TVV4, while selecting about a quarter of the features instead of about half; BKMA-EID was better than V2, V3 and V4 ($+0.004$ to $+0.007$). The position in $[0, 1]$ is therefore already an adequate bit probability for BKMA, and the shape of the function adds nothing measurable on unseen data.
+
+\input{../tables/ablation_id}
+
+\subsection{RQ3: rule and curve family}
+The rule and the family determined subset size far more than the schedule. On the high-dimensional datasets the Standard rule with any S-shaped function, static or TV, kept 49\% to 54\% of the features and reached test accuracy 0.675--0.681, the same as KNN on all features (0.675). Every Elitist variant and every Standard V-shaped variant kept 2\% to 14\%, and the 21 most accurate variants all came from this group (best: BKMA-SV1, 0.694 with 7.6\% of the features). This follows from $\Tf(d) \ge 0.5$ for S-shaped functions on positions in $[0, 1]$. The comparison algorithms show the same split: BPSO (S2) and BDA-TVS3 kept 47\% to 48\% of the high-dimensional features, BHHO-TV4 (V-shaped with complement) kept 3.7\%.
+
+\subsection{RQ4: trajectory of the bit probabilities}
+Fig.~\ref{fig:traj} shows the mean $\Tf(d)$ and the density of the evaluated masks over the run, for S1, V1 and their TV counterparts on the four tuning datasets (10 seeds, population 10, stage 1). \note{confirm the dpilot setup.} Static functions stay flat or decline slightly. TV functions do the opposite of the intended schedule: TVV1 with $\tau_{\max} = 4$ starts at $\Tf \approx 0.12$ and ends at 0.73 under both rules, and mask density rises from 0.03 to 0.62 under the Elitist rule. The cause is the input. In BPSO the velocity is large early and small late, so the growing factor $1/\tau$ is offset by the shrinking input. In KMA the position stays in $[0, 1]$ and its distribution changes little over the run, so dividing by a temperature that falls by a factor of 400 (or 50 with $\tau_{\max} = 0.5$) only raises $\Tf$.
+
+Interpreting $d$ differently does not change the picture. With $d$ as the KMA step (difference between a child and its parent, with V-shaped functions flipping the parent bit with probability $\Tf$), TVV1 flip probabilities still rose at the end of the run (Elitist, $\tau_{\max} = 4$: 0.06 $\to$ 0.32), whereas static V1 fell (0.23 $\to$ 0.06), because KMA steps shrink as the population converges. S-shaped functions on steps gave $\Tf \approx 0.5$ throughout, i.e.\ random bits. In both readings it is the static function, not the TV one, that produces a falling bit probability.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{t_trajectory}
+\caption{Mean transfer-function value (top) and density of the evaluated masks (bottom) over the run, $d$ = position. Mean over Sonar, Ionosphere, BreastEW and Exactly, 10 seeds each.}
+\label{fig:traj}
+\end{figure}
+
+Three attempts to repair the schedule (Appendix~\ref{app:repair}) gave no accuracy gain, including one that does make the flip probability fall over the run.
+
+\subsection{Comparison with other algorithms}\label{sec:compare}
+To avoid selection bias, the representative BKMA variant was chosen by mean validation accuracy on seeds 30--44 only: BKMA-SV1. Table~\ref{tab:compare} gives test accuracy and run time over all 30 runs. Mean test accuracy was 0.7925 for BKMA-SV1, 0.7964 for BPSO, 0.7947 for BGWO, 0.7948 for BHHO-TV4 and 0.7933 for BDA-TVS3, against 0.7746 for KNN on all features. No difference with BKMA-SV1 was significant (Holm-adjusted $p = 1.0$, also on the held-out seeds 45--59), and the Friedman test over the five algorithms gave $p = 0.55$. BKMA-SV1 selected 27\% of the features on average, fewer than BPSO (44\%) and BDA-TVS3 (46\%), similar to BGWO (25\%), and more than BHHO-TV4 (21\%) (Table~\ref{tab:frac}).
+
+On the same CPU (Xeon, 17 datasets) mean run time per run was 14.6~s for BHHO-TV4, 15.4~s for BGWO, 16.3~s for BKMA-EV4, 16.6~s for BPSO, 17.6~s for BDA-TVS3 and 21.2~s for BKMA-ES1. KMA's own overhead was about 1~s, roughly 5\% of the run time; the rest is KNN, whose cost depends on mask size during the search.
+
+\input{../tables/compare}
+\input{../tables/frac}
+
+% =====================================================================
+\section{Discussion}\label{sec:discussion}
+
+\paragraph*{Why TV functions do not help in BKMA}
+A TV schedule assumes that the input of the transfer function shrinks over the run. That holds for the velocity of BPSO but not for the position or the step of KMA. With the position as input, a falling $\tau$ only raises $\Tf$; with the step as input, KMA's shrinking steps already make a static V-shaped function move from exploration to exploitation, and the schedule works against them. Before porting a TV function to a new host, the trajectory of $\Tf$ should be checked, not only the final accuracy.
+
+\paragraph*{Why Elitist V is the exception}
+Under the Elitist rule a bit can only be 1 if it is 1 in $X^{\text{best}}$, and $\Tf$ sets the probability of copying it. A rising $\Tf$ late in the run therefore copies more of the best mask, which is exploitation, so the side effect of the schedule happens to point the right way. Under the Standard rule a rising $\Tf$ adds features. \note{check with mask density per rule; this is an interpretation.}
+
+\paragraph*{The transfer function is not where the leverage is}
+The no-transfer-function ablation and the TV comparison point the same way: on unseen data neither the shape nor the schedule of $\Tf$ changed BKMA's accuracy measurably, whereas the rule and the family changed subset size by an order of magnitude on high-dimensional data. This agrees with~\cite{lemusromani2023binarization,thaher2021tlbo} on other problems and with the finding that adaptive scheme selectors do not beat a fixed V4--Elitist scheme~\cite{becerrarozas2022bqsa}. For practice: choose the rule and the family first; a schedule or selector adds complexity for little or no gain.
+
+\paragraph*{The meaning of $d$ is a hidden design choice}
+The literature uses the velocity, the step and the position as input without always saying so. With the position, S-shaped functions under the Standard rule cannot select fewer than about half of the features, in BKMA as well as in BPSO and BDA under our protocol. Reports of TV and static functions should state which input is used.
+
+\paragraph*{Protocol}
+On the microarray datasets validation accuracy was about 0.81 and test accuracy about 0.69, the optimism expected when the estimate that guides the search is reused~\cite{kohavi1995wrapper,reunanen2003overfitting}. Comparisons between methods are valid only under the same protocol; this is why we reimplemented the comparison algorithms instead of quoting published numbers.
+
+% =====================================================================
+\section{Threats to Validity}\label{sec:threats}
+\begin{itemize}
+\item The population, stage settings and $\tau_{\max}$ were chosen on four tuning datasets with separate seeds; we report results with and without them.
+\item One budget (1000 evaluations). The original KMA uses much larger budgets for multimodal problems, and the adaptive population of stage~2 barely changes at this budget.
+\item Stochastic rules make the fitness noisy; we use no per-evaluation seed.
+\item Only eight high-dimensional datasets, with test splits of 16--34 samples on microarray data, where one sample changes accuracy by 3--6 points.
+\item One classifier (KNN, $k = 5$) and one hold-out split per run, not cross-validation inside the fitness.
+\item The comparison algorithms are reimplementations; the BDA weights come from reference code.
+\item Run times depend on the Kaggle CPU of each session.
+\end{itemize}
+
+% =====================================================================
+\section{Conclusion}\label{sec:conclusion}
+In BKMA the transfer function is not where accuracy is decided. TV functions matched their static twins in three of four rule--family pairs and gained 0.005 test accuracy only under the Elitist rule with V-shaped functions (RQ1). Using the position directly as the bit probability was as accurate on the test split as any of the 16 functions (RQ2). The rule and curve family set the subset size, and the Standard rule with S-shaped functions failed to reduce high-dimensional data (RQ3). The TV schedule raised bit probabilities late in the run instead of lowering them, because KMA has no shrinking velocity for the temperature to act on (RQ4). The best BKMA configuration was statistically equivalent to BPSO, BGWO, BHHO-TV4 and BDA-TVS3.
+
+Future work: binarization designed for a velocity-free host (operators on bits rather than a transfer function), filter guidance for high-dimensional data computed on the training split only~\cite{wang2025rretso,yong2022ifa}, larger budgets with an active stage~2~\cite{loughrey_earlystop}, and cross-validation inside the fitness.
+
+\section*{Data and Code Availability}
+\note{repository URL, commit, Kaggle notebooks, result CSVs.}
+
+\appendix
+\section{Attempts to repair the schedule}\label{app:repair}
+We tried three repairs, each with a pass criterion fixed before the run.
+\begin{itemize}
+\item \emph{Step-calibrated temperature.} $\tau$ was recomputed each generation so that a step of median size had a flip probability falling linearly from 0.4 to 0.05 (V-shaped, step input, complement rule). The flip probability now fell as intended (0.33 $\to$ 0.08), but on the 23 non-tuning datasets (Elitist, seeds 30--44) test accuracy equalled static V1 on steps ($+0.0010$, 11/23, $p = 0.88$) with 17 more features on average.
+\item \emph{Step input with the Standard rule.} V1 on steps with the Standard rule was not better than V1 on positions on the 23 non-tuning datasets ($-0.0022$, 8/23) and selected 2.6 times as many features.
+\item \emph{Schedule on the rule.} Each bit used the Elitist rule with probability $t$ and the Standard rule otherwise. On the tuning datasets its accuracy lay between those of the two rules and never above the better one.
+\end{itemize}
+A schedule that does make the bit probability fall therefore brings no accuracy gain either.
+
+\section{Per-dataset results}
+\input{../tables/pairs_standard_s}
+\input{../tables/pairs_standard_v}
+\input{../tables/pairs_elitist_s}
+\input{../tables/pairs_elitist_v}
+
+\bibliographystyle{IEEEtran}
+\bibliography{../references}
+
+\end{document}

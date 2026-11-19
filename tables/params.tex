@@ -1,0 +1,26 @@
+\begin{table}[!t]
+\centering
+\scriptsize
+\caption{Experimental settings}
+\label{tab:params}
+\begin{tabular}{lp{0.6\linewidth}}
+\toprule
+Parameter & Value \\
+\midrule
+Fitness & 0.99 ER + 0.01 \textbar{}S\textbar{}/\textbar{}T\textbar{} (minimised, validation split) \\
+Classifier & KNN, k = 5, Minkowski p = 2, MinMax fitted on train \\
+Data split & random thirds (train / validation / test), paired across variants \\
+Budget & 1000 fitness evaluations, no early stop \\
+Runs & 30 (seeds 30-59) \\
+KMA population & 5; stage 1: 40 generations; stage 2: adaptive 4-8, 20-40 generations \\
+TV schedule & tau = (1 - t) tau\_max + t tau\_min, t = min(evals / budget, 1) \\
+tau\_max, tau\_min & 0.5, 0.01 \\
+d in T(d) & KMA position in [0, 1] \\
+Elitist X\_best & best mask of the current generation \\
+BPSO & S2, population 30 \\
+BGWO & bGWO2, population 8 \\
+BHHO-TV4 & TV4 + complement, population 10, tau 4 $\rightarrow$ 0.01 \\
+BDA-TVS3 & TVS3, population 10, tau 4 $\rightarrow$ 0.01 \\
+\bottomrule
+\end{tabular}
+\end{table}

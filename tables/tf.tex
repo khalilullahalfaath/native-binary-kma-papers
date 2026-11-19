@@ -1,0 +1,20 @@
+\begin{table}[!t]
+\centering
+\scriptsize
+\caption{Static and time-varying transfer functions}
+\label{tab:tf}
+\begin{tabular}{lll}
+\toprule
+Name & Static $T(d)$ & Time-varying $T(d,\tau)$ \\
+\midrule
+S1 / TVS1 & $\frac{1}{1+e^{-2d}}$ & $\frac{1}{1+e^{-2d/\tau}}$ \\
+S2 / TVS2 & $\frac{1}{1+e^{-d}}$ & $\frac{1}{1+e^{-d/\tau}}$ \\
+S3 / TVS3 & $\frac{1}{1+e^{-d/2}}$ & $\frac{1}{1+e^{-d/(2\tau)}}$ \\
+S4 / TVS4 & $\frac{1}{1+e^{-d/3}}$ & $\frac{1}{1+e^{-d/(3\tau)}}$ \\
+V1 / TVV1 & $\left|\operatorname{erf}\left(\frac{\sqrt{\pi}}{2}d\right)\right|$ & $\left|\frac{2}{1+e^{-2d/\tau}}-1\right|$ \\
+V2 / TVV2 & $\left|\tanh(d)\right|$ & $\left|\frac{2}{1+e^{-d/\tau}}-1\right|$ \\
+V3 / TVV3 & $\left|\frac{d}{\sqrt{1+d^2}}\right|$ & $\left|\frac{2}{1+e^{-d/(2\tau)}}-1\right|$ \\
+V4 / TVV4 & $\left|\frac{2}{\pi}\arctan\left(\frac{\pi}{2}d\right)\right|$ & $\left|\frac{2}{1+e^{-d/(3\tau)}}-1\right|$ \\
+\bottomrule
+\end{tabular}
+\end{table}

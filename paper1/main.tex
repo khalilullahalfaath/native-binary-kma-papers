@@ -102,26 +102,28 @@ Two properties of KMA matter for this study. It has no velocity: every move is a
 \begin{figure*}[!t]
 \centering
 \begin{tikzpicture}[font=\scriptsize,
-  box/.style={draw, rounded corners=1.5pt, align=flush center, text width=3.1cm, minimum height=1.75cm, inner sep=2.5pt},
+  box/.style={draw, rounded corners=1.5pt, align=flush center, text width=3.6cm, minimum height=1.7cm, inner sep=2.5pt},
   var/.style={box, fill=black!5},
-  dec/.style={draw, diamond, aspect=2.2, align=center, inner sep=0.5pt},
+  dec/.style={draw, diamond, aspect=2.4, align=center, inner sep=0.5pt},
   ar/.style={-{Stealth[length=1.8mm]}}]
-\node[box] (data) at (1.55,0) {Dataset, seed $s$:\\ random split into train / validation / test (thirds);\\ MinMax fitted on train};
-\node[box] (init) at (5.25,0) {KMA population of\\ continuous positions\\ $\mathbf{x} \in [0,1]^n$};
-\node[box] (move) at (8.95,0) {KMA moves\\ big males, female,\\ small males (mlipir);\\ stage~1: pop.~5, 40 gen.;\\ stage~2: pop.~20--40};
-\node[var] (tf) at (12.65,0) {Transfer function\\ $p_j = \Tf(x_j)$: static,\\ or TV with falling $\tau(t)$,\\ or none ($p_j = x_j$)};
-\node[var] (rule) at (16.35,0) {Binarization rule $\rightarrow$ mask $\mathbf{b}$\\ Standard: $b_j = 1$ if $r \le p_j$\\ Elitist: $b_j = X^{\text{best}}_j$\\ if $r < p_j$, else 0};
-\node[box, text width=3.7cm] (fit) at (16.05,-2.7) {KNN ($k = 5$): train $\rightarrow$ validation\\ $f = \alpha\,\mathrm{ER} + (1-\alpha)\,|S|/|T|$\\ store best mask};
-\node[dec] (bud) at (8.95,-2.7) {budget\\ used?};
-\node[box, text width=6.8cm] (test) at (3.4,-2.7) {Best stored mask:\\ KNN trained on train, accuracy on test};
+% four columns; top row left to right, bottom row right to left
+\node[box] (data) at (1.9,0) {Dataset, seed $s$: random split into train / validation / test (thirds); MinMax fitted on train};
+\node[box] (init) at (6.6,0) {KMA population of\\ continuous positions\\ $\mathbf{x} \in [0,1]^n$};
+\node[box] (move) at (11.3,0) {KMA moves: big males, female, small males (mlipir)\\ stage~1: pop.~5, 40 generations\\ stage~2: pop.~20--40 (adaptive)};
+\node[var] (tf) at (16.0,0) {Transfer function $p_j = \Tf(x_j)$:\\ static, or TV with falling $\tau(t)$,\\ or none ($p_j = x_j$)};
+\node[var] (rule) at (16.0,-2.9) {Binarization rule $\rightarrow$ mask $\mathbf{b}$\\ Standard: $b_j = 1$ if $r \le p_j$\\ Elitist: $b_j = X^{\text{best}}_j$\\ if $r < p_j$, else 0};
+\node[box] (fit) at (11.3,-2.9) {KNN ($k = 5$): train $\rightarrow$ validation\\ $f = \alpha\,\mathrm{ER} + (1-\alpha)\,|S|/|T|$\\ store best mask};
+\node[dec] (bud) at (6.6,-2.9) {$n_{\text{eval}} \ge N_{\text{eval}}$?};
+\node[box] (test) at (1.9,-2.9) {Best stored mask:\\ KNN trained on train,\\ accuracy on test};
 \draw[ar] (data) -- (init);
 \draw[ar] (init) -- (move);
 \draw[ar] (move) -- (tf);
 \draw[ar] (tf) -- (rule);
-\draw[ar] ([xshift=-4mm]rule.south) -- ([xshift=-4mm]rule.south |- fit.north);
-\draw[ar, dashed] ([xshift=4mm]rule.south |- fit.north) -- node[right] {$X^{\text{best}}$} ([xshift=4mm]rule.south);
+\draw[ar] ([yshift=2mm]rule.west) -- ([yshift=2mm]rule.west -| fit.east);
+\draw[ar, dashed] ([yshift=-2mm]rule.west -| fit.east) -- node[below] {$X^{\text{best}}$} ([yshift=-2mm]rule.west);
 \draw[ar] (fit) -- node[above] {$f$} (bud);
-\draw[ar] (bud) -- node[right] {no} (move);
+\draw[ar] (bud.north) |- ([xshift=-10mm]move.south |- 0,-1.45) -- ([xshift=-10mm]move.south);
+\node[left] at ([yshift=2.5mm]bud.north) {no};
 \draw[ar] (bud) -- node[above] {yes} (test);
 \end{tikzpicture}
 \caption{Evaluation of one BKMA variant in one run. Grey boxes are the parts varied in this study (transfer function and rule); $X^{\text{best}}$ is the best mask of the current generation, used only by the Elitist rule. The mask is used only to compute the fitness and never replaces the continuous position. All variants and algorithms share the split of a given seed.}
@@ -242,7 +244,7 @@ The rule and the family determined subset size far more than the schedule (Fig.~
 \subsection{RQ4: trajectory of the bit probabilities}
 Fig.~\ref{fig:traj} shows the mean $\Tf(d)$ and the density of the evaluated masks over the run, for S1, V1 and their TV counterparts on the four tuning datasets (seeds 0--9, population 10, 100 generations of stage~1 only, as in BKMA, with the generation best as Elitist reference). Static functions stay flat or decline slightly. TV functions do the opposite of the intended schedule: TVV1 with $\tau_{\max} = 4$ starts at $\Tf \approx 0.12$ and ends at 0.73 under both rules, and mask density rises from 0.03 to 0.62 under the Elitist rule. The difference from BPSO lies in the input. In BPSO the velocity is large early and small late, so the growing factor $1/\tau$ is offset by the shrinking input; in KMA the position stays in $[0, 1]$ and its distribution changes little over the run, so dividing by a temperature that falls by a factor of 400 (or 50 with $\tau_{\max} = 0.5$) only raises $\Tf$.
 
-Reading $d$ as the KMA step (the difference between a child and its parent, with V-shaped functions flipping the parent bit with probability $\Tf$) gives the same result: TVV1 flip probabilities still rose at the end of the run (Elitist, $\tau_{\max} = 4$: 0.06 $\to$ 0.32), whereas static V1 fell (0.23 $\to$ 0.06), because KMA steps shrink as the population converges. S-shaped functions on steps gave $\Tf \approx 0.5$ throughout, i.e.\ random bits. In both readings it is the static function, not the TV one, that produces a falling bit probability.
+Reading $d$ as the KMA step (the difference between a child and its parent, with V-shaped functions flipping the parent bit with probability $\Tf$) gives the same result: TVV1 flip probabilities still rose at the end of the run (Elitist, $\tau_{\max} = 4$: 0.06 $\to$ 0.32), whereas static V1 fell (0.23 $\to$ 0.06), because KMA steps shrink as the population converges. S-shaped functions on steps gave $\Tf \approx 0.5$ throughout, i.e.\ random bits. In both readings it is the static function, not the TV one, that produces a falling bit probability. A third reading keeps $d$ as the position but on the signed domain $[-1, 1]$, so that S-shaped functions can give $\Tf < 0.5$. In the same pilot (40 paired runs per variant) its test accuracy differed from the position reading by $-0.016$ to $+0.025$ across the 12 function--rule--$\tau_{\max}$ settings, none significant (Wilcoxon, Holm-adjusted $p \ge 0.26$), so we keep the position in $[0, 1]$ as in BKMA.
 
 \begin{figure}[!t]
 \centering

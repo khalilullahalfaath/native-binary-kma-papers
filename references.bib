@@ -1,6 +1,6 @@
 % Referensi untuk paper BKMA time-varying (IEEEtran, \bibliographystyle{IEEEtran}).
-% Sumber metadata: halaman judul/sitasi di references/*.md. Field yang tidak terbaca dari
-% sumber sengaja dikosongkan; yang bertanda note "verify" harus dicek sebelum submit.
+% Metadata diverifikasi 2026-11-21 terhadap Crossref (lewat DOI atau judul, skrip tmp/check_bib.py di repo kode);
+% entri tanpa DOI Crossref dicek di situs penerbit/repositori (catatan per entri).
 
 @article{suyanto2022kma,
   author  = {Suyanto, Suyanto and Ariyanto, Alifya Aisyah and Ariyanto, Alifya Fatimah},
@@ -9,7 +9,7 @@
   volume  = {114},
   pages   = {108043},
   year    = {2022},
-  note    = {verify: volume and article number come from a web search snippet}
+  doi     = {10.1016/j.asoc.2021.108043}
 }
 
 @inproceedings{haikal_bkma,
@@ -17,9 +17,9 @@
   title     = {Binary {Komodo} {Mlipir} Algorithm for Feature Selection},
   booktitle = {Proc. Int. Conf. Artificial Intelligence, Blockchain, Cloud Computing, and Data Analytics (ICoABCD)},
   publisher = {IEEE},
+  pages     = {255--260},
   year      = {2024},
-  doi       = {10.1109/ICoABCD63526.2024.10704264},
-  note      = {verify pages}
+  doi       = {10.1109/ICoABCD63526.2024.10704264}
 }
 
 @article{lemusromani2023binarization,
@@ -37,8 +37,10 @@
   author  = {Islam, Md. Jakirul and Li, Xiaodong and Mei, Yi},
   title   = {A time-varying transfer function for balancing the exploration and exploitation ability of a binary {PSO}},
   journal = {Applied Soft Computing},
+  volume  = {59},
+  pages   = {182--196},
   year    = {2017},
-  note    = {verify: volume and pages}
+  doi     = {10.1016/j.asoc.2017.04.050}
 }
 
 @article{mafarja2018bda,
@@ -80,41 +82,49 @@
   volume  = {252},
   pages   = {109446},
   year    = {2022},
-  note    = {verify: volume and article number come from the reference list of the BGOA-TVG paper}
+  doi     = {10.1016/j.knosys.2022.109446}
 }
 
+% not in Crossref by title; checked on the journal site (jit.ndhu.edu.tw/article/view/2688)
 @article{chu_bquatre,
-  author  = {{Authors to verify}},
-  title   = {Binary {QUATRE} algorithm using time-varying transfer functions for feature selection},
+  author  = {Chu, Shu-Chuan and Zhuang, Zhongjie and Hu, Chia-Cheng and Pan, Jeng-Shyang},
+  title   = {Binary {QUATRE} Using Time-varying Transfer Functions},
   journal = {Journal of Internet Technology},
-  note    = {verify: authors, exact title, year, volume; the local copy has no title page. Corresponding authors appear to be Chu, Zhuang, Hu, Pan}
+  volume  = {23},
+  number  = {3},
+  pages   = {425--435},
+  year    = {2022},
+  doi     = {10.53106/160792642022052303001}
 }
 
 @article{chaudhuri2021bcsa,
   author  = {Chaudhuri, Abhilasha and Sahu, Tirath Prasad},
   title   = {Feature selection using Binary Crow Search Algorithm with time varying flight length},
   journal = {Expert Systems with Applications},
-  note    = {verify: year, volume, pages}
+  volume  = {168},
+  pages   = {114288},
+  year    = {2021},
+  doi     = {10.1016/j.eswa.2020.114288}
 }
 
 @article{thaher2021tlbo,
   author  = {Thaher, Thaer and Mafarja, Majdi and Turabieh, Hamza and Castillo, Pedro A. and Faris, Hossam and Aljarah, Ibrahim},
   title   = {Teaching Learning-Based Optimization With Evolutionary Binarization Schemes for Tackling Feature Selection Problems},
   journal = {IEEE Access},
+  volume  = {9},
+  pages   = {41082--41103},
   year    = {2021},
-  doi     = {10.1109/ACCESS.2021.3064799},
-  note    = {verify: volume and pages}
+  doi     = {10.1109/ACCESS.2021.3064799}
 }
 
-@article{kennedy1997discrete,
+@inproceedings{kennedy1997discrete,
   author    = {Kennedy, James and Eberhart, Russell C.},
   title     = {A discrete binary version of the particle swarm algorithm},
   booktitle = {Proc. IEEE Int. Conf. Systems, Man, and Cybernetics},
-  journal   = {Proc. IEEE Int. Conf. Syst., Man, Cybern.},
   volume    = {5},
   pages     = {4104--4108},
   year      = {1997},
-  note      = {verify: published as conference paper}
+  doi       = {10.1109/ICSMC.1997.637339}
 }
 
 @article{mirjalili2013svshaped,
@@ -123,16 +133,18 @@
   journal = {Swarm and Evolutionary Computation},
   volume  = {9},
   pages   = {1--14},
-  year    = {2013}
+  year    = {2013},
+  doi     = {10.1016/j.swevo.2012.09.002}
 }
 
-@misc{mafarja2017antlion,
-  author        = {Mafarja, Majdi and Eleyan, Derar and Jaber, Iyad and Hammouri, Abdelaziz and Mirjalili, Seyedali},
-  title         = {S-Shaped vs. {V}-Shaped Transfer Functions for Ant Lion Optimization Algorithm in Feature Selection Problem},
-  year          = {2017},
-  eprint        = {1712.03223},
-  archiveprefix = {arXiv},
-  note          = {verify: author list beyond the first three; conference proceedings version}
+@inproceedings{mafarja2017antlion,
+  author    = {Mafarja, Majdi and Eleyan, Derar and Abdullah, Salwani and Mirjalili, Seyedali},
+  title     = {S-Shaped vs. {V}-Shaped Transfer Functions for Ant Lion Optimization Algorithm in Feature Selection Problem},
+  booktitle = {Proc. Int. Conf. Future Networks and Distributed Systems (ICFNDS)},
+  publisher = {ACM},
+  pages     = {1--7},
+  year      = {2017},
+  doi       = {10.1145/3102304.3102325}
 }
 
 @article{emary2016bgwo,
@@ -141,29 +153,40 @@
   journal = {Neurocomputing},
   volume  = {172},
   pages   = {371--381},
-  year    = {2016}
+  year    = {2016},
+  doi     = {10.1016/j.neucom.2015.06.083}
 }
 
 @article{shashaani2022sofs,
   author  = {Shashaani, Sara and Vahdat, Kimia},
   title   = {Improved feature selection with simulation optimization},
   journal = {Optimization and Engineering},
-  year    = {2022},
-  note    = {verify: journal, volume, pages; the local copy only shows Springer Nature 2022}
+  volume  = {24},
+  number  = {2},
+  pages   = {1183--1223},
+  year    = {2023},
+  doi     = {10.1007/s11081-022-09726-3}
 }
 
-@misc{imani_nmfsga,
-  author = {Imani, Vandad and Moradi, Elaheh and Sevilla-Salcedo, Carlos and Fortino, Vittorio and Tohka, Jussi},
-  title  = {Optimizing Feature Selection for Binary Classification with Noisy Labels: A Genetic Algorithm Approach},
-  note   = {verify: venue and year}
+@inproceedings{imani_nmfsga,
+  author    = {Imani, Vandad and Moradi, Elaheh and Sevilla-Salcedo, Carlos and Fortino, Vittorio and Tohka, Jussi},
+  title     = {Optimizing Feature Selection for Binary Classification with Noisy Labels: A Genetic Algorithm Approach},
+  booktitle = {Proc. 2nd Int. Conf. Advances in Computing Research (ACR'24)},
+  series    = {Lecture Notes in Networks and Systems},
+  publisher = {Springer},
+  pages     = {392--403},
+  year      = {2024},
+  doi       = {10.1007/978-3-031-56950-0_33}
 }
 
 @article{xue2023nsga2relieff,
   author  = {Xue, Yu and Zhu, Haokai and Neri, Ferrante},
   title   = {A feature selection approach based on {NSGA-II} with {ReliefF}},
   journal = {Applied Soft Computing},
+  volume  = {134},
+  pages   = {109987},
   year    = {2023},
-  note    = {verify: volume and article number}
+  doi     = {10.1016/j.asoc.2023.109987}
 }
 
 @article{derrac2011tutorial,
@@ -173,28 +196,31 @@
   volume  = {1},
   number  = {1},
   pages   = {3--18},
-  year    = {2011}
+  year    = {2011},
+  doi     = {10.1016/j.swevo.2011.02.002}
 }
 
-% --- round 3 (docs/literature_review.md section 9); metadata partly unverified ---
+% --- round 3 (docs/literature_review.md section 9) ---
 
 @article{mehrabi2025q2ho,
-  author  = {Mehrabi Hashjin, N. and Amiri, M. and Beheshti, Zahra and Khanian Najafabadi, M.},
-  title   = {{Q2HO-MFTV}: binary hippopotamus optimization with {Q}-learning and fuzzy time-varying transfer functions for feature selection},
+  author  = {Mehrabi Hashjin, Nastaran and Amiri, Mohammad Hussein and Beheshti, Amin and Khanian Najafabadi, Maryam},
+  title   = {{Q2HO-MFTV}: A binary hippopotamus optimization algorithm for feature selection with a brief review of binary optimization},
   journal = {Knowledge-Based Systems},
+  volume  = {327},
+  pages   = {114119},
   year    = {2025},
-  note    = {verify: exact title, author initials, volume, article number}
+  doi     = {10.1016/j.knosys.2025.114119}
 }
 
 @article{crawford2021qlearn,
-  author  = {Crawford, Broderick and Soto, Ricardo and Lemus-Romani, Jos{\'e} and Becerra-Rozas, Marcelo and others},
+  author  = {Crawford, Broderick and Soto, Ricardo and Lemus-Romani, Jos{\'e} and Becerra-Rozas, Marcelo and Lanza-Guti{\'e}rrez, Jos{\'e} M. and Caball{\'e}, Nuria and Castillo, Mauricio and Tapia, Diego and Cisternas-Caneo, Felipe and Garc{\'i}a, Jos{\'e} and Astorga, Gino and Castro, Carlos and Rubio, Jos{\'e}-Miguel},
   title   = {Q-Learnheuristics: Towards Data-Driven Balanced Metaheuristics},
   journal = {Mathematics},
   volume  = {9},
   number  = {16},
   pages   = {1839},
   year    = {2021},
-  note    = {verify: full author list}
+  doi     = {10.3390/math9161839}
 }
 
 @article{becerrarozas2022bqsa,
@@ -204,58 +230,72 @@
   volume  = {10},
   number  = {24},
   pages   = {4776},
-  year    = {2022}
+  year    = {2022},
+  doi     = {10.3390/math10244776}
 }
 
 @article{wang2025rretso,
-  author  = {Wang and others},
+  author  = {Wang, Yu-Cai and Wang, Jie-Sheng and Zhang, Min and Song, Hao-Ming and Hou, Jia-Ning and Qi, Yu-Liang and Song, Yu-Wei},
   title   = {{ReliefF} guided variable spiral tuna swarm optimization algorithm with somersault foraging for feature selection},
   journal = {Alexandria Engineering Journal},
+  volume  = {119},
+  pages   = {168--188},
   year    = {2025},
-  note    = {verify: authors, volume, pages}
+  doi     = {10.1016/j.aej.2025.01.107}
 }
 
 @article{yong2022ifa,
-  author  = {Yong, Xu and Gao, Yue-lin},
+  author  = {Yong, Xin and Gao, Yue-lin},
   title   = {Improved firefly algorithm for feature selection with the {ReliefF}-based initialization and the weighted voting mechanism},
   journal = {Neural Computing and Applications},
-  year    = {2022},
-  note    = {verify: author names, volume, pages}
+  volume  = {35},
+  number  = {1},
+  pages   = {275--301},
+  year    = {2023},
+  doi     = {10.1007/s00521-022-07755-8}
 }
 
 @article{zhu2023brpso,
   author  = {Zhu, Jian and Liu, Jianhua and Chen, Yuxiang and Xue, Xingsi and Sun, Shuihua},
   title   = {Binary Restructuring Particle Swarm Optimization and Its Application},
   journal = {Biomimetics},
+  volume  = {8},
+  number  = {2},
+  pages   = {266},
   year    = {2023},
-  note    = {verify: venue, volume, article number (PMC10296588)}
+  doi     = {10.3390/biomimetics8020266}
 }
 
+% KDD-95 proceedings (AAAI), no Crossref DOI
 @inproceedings{kohavi1995wrapper,
   author    = {Kohavi, Ron and Sommerfield, Dan},
   title     = {Feature Subset Selection Using the Wrapper Method: Overfitting and Dynamic Search Space Topology},
   booktitle = {Proc. 1st Int. Conf. Knowledge Discovery and Data Mining (KDD-95)},
+  publisher = {AAAI Press},
   pages     = {192--197},
-  year      = {1995},
-  note      = {verify: pages}
+  year      = {1995}
 }
 
+% JMLR, no Crossref DOI
 @article{reunanen2003overfitting,
   author  = {Reunanen, Juha},
   title   = {Overfitting in Making Comparisons Between Variable Selection Methods},
   journal = {Journal of Machine Learning Research},
   volume  = {3},
   pages   = {1371--1382},
-  year    = {2003},
-  note    = {verify: pages}
+  year    = {2003}
 }
 
-@misc{loughrey_earlystop,
-  author = {Loughrey, John and Cunningham, P{\'a}draig},
-  title  = {Using Early Stopping to Reduce Overfitting in Wrapper-Based Feature Weighting},
-  note   = {Trinity College Dublin technical report; verify venue and year}
+% checked on the TCD repository (publications.scss.tcd.ie/tech-reports/reports.05/TCD-CS-2005-41.pdf)
+@techreport{loughrey_earlystop,
+  author      = {Loughrey, John and Cunningham, P{\'a}draig},
+  title       = {Using Early Stopping to Reduce Overfitting in Wrapper-Based Feature Weighting},
+  institution = {Trinity College Dublin, Department of Computer Science},
+  number      = {TCD-CS-2005-41},
+  year        = {2005}
 }
 
+% Scand. J. Stat., no Crossref DOI (JSTOR 4615733)
 @article{holm1979,
   author  = {Holm, Sture},
   title   = {A Simple Sequentially Rejective Multiple Test Procedure},
@@ -282,27 +322,30 @@
   author  = {Baizal, Z. K. Abdurahman and Gumilang, Soni Fajar Surya and Nurtantyana, Rio and Hendrawan, Rahmat},
   title   = {{KomoTrip}: a multi-day travel itinerary recommendation method based on the discrete komodo mlipir algorithm},
   journal = {PeerJ Computer Science},
+  volume  = {11},
+  pages   = {e3350},
   year    = {2025},
-  doi     = {10.7717/peerj-cs.3350},
-  note    = {verify: volume and article number}
+  doi     = {10.7717/peerj-cs.3350}
 }
 
 @article{ananda2026kmarbi,
-  author  = {Ananda, R. and Mohd Daud, K. and Zainudin, S.},
+  author  = {Ananda, Ridho and Mohd Daud, Kauthar and Zainudin, Suhaila},
   title   = {Enhanced integrated reliability-based algorithm for identifying the optimal gene knockout in strain optimization},
   journal = {Systems Microbiology and Biomanufacturing},
+  volume  = {6},
+  number  = {2},
+  pages   = {37},
   year    = {2026},
-  doi     = {10.1007/s43393-025-00431-7},
-  note    = {verify: full author names, volume, pages}
+  doi     = {10.1007/s43393-025-00431-7}
 }
 
 @article{zhang2026dkma,
-  author  = {Zhang, Q.},
+  author  = {Zhang, Qin},
   title   = {Application of an improved vision transformer and optical flow fusion algorithm for human action recognition in human--computer interaction systems},
   journal = {Discover Artificial Intelligence},
   volume  = {6},
+  number  = {1},
   pages   = {794},
   year    = {2026},
-  doi     = {10.1007/s44163-026-01512-9},
-  note    = {verify: author full name}
+  doi     = {10.1007/s44163-026-01512-9}
 }

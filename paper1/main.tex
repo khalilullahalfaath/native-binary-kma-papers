@@ -301,9 +301,7 @@ On the microarray datasets validation accuracy was about 0.81 and test accuracy 
 \item Unequal call counts: BKMA variants made about 1210 fitness calls (1110 for BKMA as written) and the comparison algorithms exactly 1000, because we kept KMA's original evaluation counter. Comparisons among BKMA variants are unaffected; the comparison with other algorithms favours BKMA, which nevertheless was not more accurate.
 \item The equivalence margin ($\pm 0.01$) was fixed after the results were known. We report the 90\% intervals and the conclusions at margins from 0.005 to 0.02 (Table~\ref{tab:margins}).
 \item Robustness to the KMA setting was checked only for two population settings (5 and 10).
-\item One velocity-free host. The trajectory argument (a non-shrinking input makes a falling $\tau$ raise $\Tf$) applies to any host that feeds positions to the transfer function, but we tested it only in KMA.
-\item The trajectory diagnostics (RQ4) and the alternative readings of $d$ were run on the four tuning datasets with seeds 0--9, not on the confirmation runs.
-\item One budget (1000 evaluations). The original KMA uses much larger budgets for multimodal problems, and the adaptive population of stage~2 barely changes at this budget.
+\item One velocity-free host. The trajectory argument (a non-shrinking input makes a falling $\tau$ raise $\Tf$) applies to any host that feeds positions to the transfer function, but we tested it only in KMA.\item One budget (1000 evaluations). The original KMA uses much larger budgets for multimodal problems, and the adaptive population of stage~2 barely changes at this budget.
 \item Stochastic rules make the fitness noisy; we use no per-evaluation seed.
 \item Only eight high-dimensional datasets, with test splits of 16--34 samples on microarray data, where one sample changes accuracy by 3--6 points.
 \item One classifier (KNN, $k = 5$) and one hold-out split per run, not cross-validation inside the fitness.

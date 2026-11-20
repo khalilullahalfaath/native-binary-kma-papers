@@ -318,7 +318,11 @@ Future work: binarization designed for a velocity-free host (operators on bits r
 \section*{Data and Code Availability}
 \note{repository URL, commit, Kaggle notebooks, result CSVs.}
 
-\appendix
+% References before the appendices: the four full-width appendix tables would otherwise float into the reference list.
+\bibliographystyle{IEEEtran}
+\bibliography{../references}
+
+\appendices
 \section{Attempts to repair the schedule}\label{app:repair}
 We tried three repairs, each with a pass criterion fixed before the run.
 \begin{itemize}
@@ -333,9 +337,5 @@ Tables~\ref{tab:pairs_standard_s}--\ref{tab:pairs_elitist_v} give the mean test 
 \input{../tables/pairs_standard_v}
 \input{../tables/pairs_elitist_s}
 \input{../tables/pairs_elitist_v}
-\clearpage % flush the appendix tables so the references are not split between them
-
-\bibliographystyle{IEEEtran}
-\bibliography{../references}
 
 \end{document}

@@ -10,6 +10,9 @@
 \usepackage{xcolor}
 \usepackage{cite}
 \usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\usepackage[hidelinks]{hyperref} % load last: clickable citations, references and URLs
 \newcommand{\note}[1]{\textcolor{red}{[NOTE: #1]}}
 \newcommand{\Tf}{T}
 \graphicspath{{../figures/}}
@@ -98,8 +101,30 @@ Two properties of KMA matter for this study. It has no velocity: every move is a
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{method_flow}
-\caption{Evaluation of one BKMA variant in one run. Blue boxes are the parts varied in this study (transfer function and binarization rule); $X^{\text{best}}$ is the best mask of the current generation, used only by the Elitist rule. The KMA search runs on continuous positions; the mask is used only to compute the fitness and never replaces the position. All variants and algorithms share the split of a given seed.}
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw, rounded corners=1.5pt, align=flush center, text width=3.1cm, minimum height=1.75cm, inner sep=2.5pt},
+  var/.style={box, fill=black!5},
+  dec/.style={draw, diamond, aspect=2.2, align=center, inner sep=0.5pt},
+  ar/.style={-{Stealth[length=1.8mm]}}]
+\node[box] (data) at (1.55,0) {Dataset, seed $s$:\\ random split into train / validation / test (thirds);\\ MinMax fitted on train};
+\node[box] (init) at (5.25,0) {KMA population of\\ continuous positions\\ $\mathbf{x} \in [0,1]^n$};
+\node[box] (move) at (8.95,0) {KMA moves\\ big males, female,\\ small males (mlipir);\\ stage~1: pop.~5, 40 gen.;\\ stage~2: pop.~20--40};
+\node[var] (tf) at (12.65,0) {Transfer function\\ $p_j = \Tf(x_j)$: static,\\ or TV with falling $\tau(t)$,\\ or none ($p_j = x_j$)};
+\node[var] (rule) at (16.35,0) {Binarization rule $\rightarrow$ mask $\mathbf{b}$\\ Standard: $b_j = 1$ if $r \le p_j$\\ Elitist: $b_j = X^{\text{best}}_j$\\ if $r < p_j$, else 0};
+\node[box, text width=3.7cm] (fit) at (16.05,-2.7) {KNN ($k = 5$): train $\rightarrow$ validation\\ $f = \alpha\,\mathrm{ER} + (1-\alpha)\,|S|/|T|$\\ store best mask};
+\node[dec] (bud) at (8.95,-2.7) {budget\\ used?};
+\node[box, text width=6.8cm] (test) at (3.4,-2.7) {Best stored mask:\\ KNN trained on train, accuracy on test};
+\draw[ar] (data) -- (init);
+\draw[ar] (init) -- (move);
+\draw[ar] (move) -- (tf);
+\draw[ar] (tf) -- (rule);
+\draw[ar] ([xshift=-4mm]rule.south) -- ([xshift=-4mm]rule.south |- fit.north);
+\draw[ar, dashed] ([xshift=4mm]rule.south |- fit.north) -- node[right] {$X^{\text{best}}$} ([xshift=4mm]rule.south);
+\draw[ar] (fit) -- node[above] {$f$} (bud);
+\draw[ar] (bud) -- node[right] {no} (move);
+\draw[ar] (bud) -- node[above] {yes} (test);
+\end{tikzpicture}
+\caption{Evaluation of one BKMA variant in one run. Grey boxes are the parts varied in this study (transfer function and rule); $X^{\text{best}}$ is the best mask of the current generation, used only by the Elitist rule. The mask is used only to compute the fitness and never replaces the continuous position. All variants and algorithms share the split of a given seed.}
 \label{fig:flow}
 \end{figure*}
 

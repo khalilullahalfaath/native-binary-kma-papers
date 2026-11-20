@@ -12,7 +12,7 @@ Classifier & KNN, k = 5, Minkowski p = 2, MinMax fitted on train \\
 Data split & random thirds (train / validation / test), paired across variants \\
 Budget & 1000 fitness evaluations, no early stop \\
 Runs & 30 (seeds 30-59) \\
-KMA population & 5; stage 1: 40 generations; stage 2: adaptive 4-8, 20-40 generations \\
+KMA population & 5; stage 1: 40 generations; stage 2: adaptive population 20-40 (micro-swarms of 5, starts at 40) until the budget is used \\
 TV schedule & tau = (1 - t) tau\_max + t tau\_min, t = min(evals / budget, 1) \\
 tau\_max, tau\_min & 0.5, 0.01 \\
 d in T(d) & KMA position in [0, 1] \\

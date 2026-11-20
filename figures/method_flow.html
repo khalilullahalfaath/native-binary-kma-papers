@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BKMA evaluation pipeline</title>
+  <!-- profile: paper-ieee (white print skin, system fonts, accent = matplotlib C0) -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:  #ffffff;
+      --color-ink:    #1a1a1a;
+      --color-muted:  #4d4d4d;
+      --color-accent: #1f77b4;
+      --font-sans:    'Geist', Arial, Helvetica, sans-serif;
+      --font-serif:   'Instrument Serif', 'Times New Roman', serif;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink);
+           display: flex; justify-content: center; padding: 2rem 1rem; }
+    .frame { max-width: 1100px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 840px; display: block; }
+    @media print {
+      @page { size: 840px 352px; margin: 0; }
+      body { padding: 0; display: block; }
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; width: 840px; height: 352px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="diagram-container">
+      <svg viewBox="0 0 840 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="method-flow-title method-flow-desc"
+           font-family="'Geist', Arial, Helvetica, sans-serif">
+        <title id="method-flow-title">BKMA evaluation pipeline</title>
+        <desc id="method-flow-desc">One run of a BKMA variant: the data split, the continuous KMA search, the transfer function and binarization rule that turn a position into a feature mask, the KNN fitness on the validation split, the budget check that loops back to the KMA moves, and the final test evaluation of the best stored mask.</desc>
+        <defs>
+          <marker id="mf-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4d4d4d"/></marker>
+          <marker id="mf-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1f77b4"/></marker>
+        </defs>
+
+        <rect width="840" height="352" fill="#ffffff"/>
+
+        <!-- ============ Arrows (behind nodes) ============ -->
+        <!-- row 1, left to right, y = 80 -->
+        <line x1="156" y1="80" x2="179" y2="80" stroke="#4d4d4d" stroke-width="1.2" marker-end="url(#mf-arrow)"/>
+        <line x1="324" y1="80" x2="347" y2="80" stroke="#4d4d4d" stroke-width="1.2" marker-end="url(#mf-arrow)"/>
+        <line x1="492" y1="80" x2="515" y2="80" stroke="#4d4d4d" stroke-width="1.2" marker-end="url(#mf-arrow)"/>
+        <line x1="660" y1="80" x2="683" y2="80" stroke="#1f77b4" stroke-width="1.4" marker-end="url(#mf-arrow-accent)"/>
+        <!-- rule -> fitness (down), X_best feedback (up, dashed) -->
+        <line x1="732" y1="136" x2="732" y2="183" stroke="#4d4d4d" stroke-width="1.2" marker-end="url(#mf-arrow)"/>
+        <line x1="780" y1="184" x2="780" y2="137" stroke="#4d4d4d" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#mf-arrow)"/>
+        <!-- fitness -> budget check -->
+        <line x1="684" y1="240" x2="485" y2="240" stroke="#4d4d4d" stroke-width="1.2" marker-end="url(#mf-arrow)"/>
+        <!-- budget: no -> KMA moves (next generation) -->
+        <line x1="420" y1="200" x2="420" y2="137" stroke="#4d4d4d" stroke-width="1.2" marker-end="url(#mf-arrow)"/>
+        <!-- budget: yes -> report -->
+        <line x1="356" y1="240" x2="325" y2="240" stroke="#4d4d4d" stroke-width="1.2" marker-end="url(#mf-arrow)"/>
+
+        <!-- ============ Arrow labels (masked) ============ -->
+        <rect x="428" y="162" width="20" height="12" rx="2" fill="#ffffff"/>
+        <text x="438" y="171" fill="#4d4d4d" font-size="9" text-anchor="middle" letter-spacing="0.08em">NO</text>
+        <rect x="324" y="220" width="32" height="12" rx="2" fill="#ffffff"/>
+        <text x="340" y="229" fill="#4d4d4d" font-size="9" text-anchor="middle" letter-spacing="0.08em">YES</text>
+        <rect x="788" y="152" width="36" height="16" rx="2" fill="#ffffff"/>
+        <text x="806" y="164" fill="#4d4d4d" font-size="10" text-anchor="middle" font-style="italic">X<tspan font-size="7" dy="-3.5">best</tspan></text>
+        <rect x="556" y="220" width="64" height="12" rx="2" fill="#ffffff"/>
+        <text x="588" y="229" fill="#4d4d4d" font-size="9" text-anchor="middle" letter-spacing="0.08em">FITNESS</text>
+
+        <!-- callout below the fitness arrow -->
+        <text x="588" y="268" fill="#4d4d4d" font-size="11" font-style="italic" text-anchor="middle" font-family="'Instrument Serif', 'Times New Roman', serif">The mask only scores x;</text>
+        <text x="588" y="282" fill="#4d4d4d" font-size="11" font-style="italic" text-anchor="middle" font-family="'Instrument Serif', 'Times New Roman', serif">x is never replaced by it.</text>
+
+        <!-- ============ Nodes ============ -->
+        <!-- 1 Dataset and split -->
+        <rect x="12" y="24" width="144" height="112" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/>
+        <g transform="translate(22,32)" color="#1a1a1a"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" /> <path d="M4 6v6a8 3 0 0 0 16 0v-6" /> <path d="M4 12v6a8 3 0 0 0 16 0v-6" /></svg></g>
+        <rect x="128" y="32" width="20" height="16" rx="2" fill="none" stroke="rgba(26,26,26,0.30)"/>
+        <text x="138" y="44" fill="#4d4d4d" font-size="9" text-anchor="middle">1</text>
+        <text x="22" y="76" fill="#1a1a1a" font-size="13" font-weight="600">Dataset &amp; split</text>
+        <text x="22" y="94" fill="#4d4d4d" font-size="10">27 datasets, 30 seeds</text>
+        <text x="22" y="108" fill="#4d4d4d" font-size="10">train/val/test, ⅓ each</text>
+        <text x="22" y="122" fill="#4d4d4d" font-size="10">MinMax fitted on train</text>
+
+        <!-- 2 KMA population -->
+        <rect x="180" y="24" width="144" height="112" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/>
+        <g transform="translate(190,32)" color="#1a1a1a"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /> <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></svg></g>
+        <rect x="296" y="32" width="20" height="16" rx="2" fill="none" stroke="rgba(26,26,26,0.30)"/>
+        <text x="306" y="44" fill="#4d4d4d" font-size="9" text-anchor="middle">2</text>
+        <text x="190" y="76" fill="#1a1a1a" font-size="13" font-weight="600">KMA population</text>
+        <text x="190" y="94" fill="#4d4d4d" font-size="10">positions x ∈ [0, 1]<tspan font-size="7" dy="-4">n</tspan></text>
+        <text x="190" y="108" fill="#4d4d4d" font-size="10">continuous throughout</text>
+        <text x="190" y="122" fill="#4d4d4d" font-size="10">stage 1: pop 5, 40 gen</text>
+
+        <!-- 3 KMA moves -->
+        <rect x="348" y="24" width="144" height="112" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/>
+        <g transform="translate(358,32)" color="#1a1a1a"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" /> <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /></svg></g>
+        <rect x="464" y="32" width="20" height="16" rx="2" fill="none" stroke="rgba(26,26,26,0.30)"/>
+        <text x="474" y="44" fill="#4d4d4d" font-size="9" text-anchor="middle">3</text>
+        <text x="358" y="76" fill="#1a1a1a" font-size="13" font-weight="600">KMA moves</text>
+        <text x="358" y="94" fill="#4d4d4d" font-size="10">big males, female,</text>
+        <text x="358" y="108" fill="#4d4d4d" font-size="10">small males (mlipir)</text>
+        <text x="358" y="122" fill="#4d4d4d" font-size="10">stage 2: pop 20–40</text>
+
+        <!-- 4 Transfer function (varied: accent) -->
+        <rect x="516" y="24" width="144" height="112" rx="6" fill="rgba(31,119,180,0.08)" stroke="#1f77b4" stroke-width="1.2"/>
+        <g transform="translate(526,32)" color="#1f77b4"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18" /> <path d="M3 21v-18" /> <path d="M5 18c7 0 7 -12 15 -12" /></svg></g>
+        <rect x="632" y="32" width="20" height="16" rx="2" fill="none" stroke="#1f77b4"/>
+        <text x="642" y="44" fill="#1f77b4" font-size="9" text-anchor="middle">4</text>
+        <text x="526" y="76" fill="#1a1a1a" font-size="13" font-weight="600">Transfer function</text>
+        <text x="526" y="94" fill="#4d4d4d" font-size="10">p = T(x), static S/V</text>
+        <text x="526" y="108" fill="#4d4d4d" font-size="10">or TV: τ(t) decreasing</text>
+        <text x="526" y="122" fill="#4d4d4d" font-size="10">or none: p = x</text>
+
+        <!-- 5 Binarization rule (varied: accent) -->
+        <rect x="684" y="24" width="144" height="112" rx="6" fill="rgba(31,119,180,0.08)" stroke="#1f77b4" stroke-width="1.2"/>
+        <g transform="translate(694,32)" color="#1f77b4"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="5" width="4.5" height="14" rx="0.8" /> <rect x="7.2" y="5" width="4.5" height="14" rx="0.8" fill="currentColor" /> <rect x="12.9" y="5" width="4.5" height="14" rx="0.8" fill="currentColor" /> <rect x="18.6" y="5" width="4" height="14" rx="0.8" /></svg></g>
+        <rect x="800" y="32" width="20" height="16" rx="2" fill="none" stroke="#1f77b4"/>
+        <text x="810" y="44" fill="#1f77b4" font-size="9" text-anchor="middle">5</text>
+        <text x="694" y="76" fill="#1a1a1a" font-size="13" font-weight="600">Binarization rule</text>
+        <text x="694" y="94" fill="#4d4d4d" font-size="10">Standard: 1 if r ≤ p</text>
+        <text x="694" y="108" fill="#4d4d4d" font-size="10">Elitist: X<tspan font-size="7" dy="-3.5">best</tspan><tspan dy="3.5"> bit if r &lt; p</tspan></text>
+        <text x="694" y="122" fill="#4d4d4d" font-size="10">→ mask b ∈ {0, 1}<tspan font-size="7" dy="-4">n</tspan></text>
+
+        <!-- 6 KNN fitness -->
+        <rect x="684" y="184" width="144" height="112" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/>
+        <g transform="translate(694,192)" color="#1a1a1a"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7" stroke-dasharray="2.5 2" /> <circle cx="12" cy="12" r="1.6" fill="currentColor" /> <circle cx="9" cy="9" r="1" fill="currentColor" /> <circle cx="15.5" cy="10" r="1" fill="currentColor" /> <circle cx="10.5" cy="15.5" r="1" fill="currentColor" /> <circle cx="3.5" cy="4" r="1" /> <circle cx="20.5" cy="20" r="1" /> <circle cx="21" cy="5" r="1" /></svg></g>
+        <rect x="800" y="192" width="20" height="16" rx="2" fill="none" stroke="rgba(26,26,26,0.30)"/>
+        <text x="810" y="204" fill="#4d4d4d" font-size="9" text-anchor="middle">6</text>
+        <text x="694" y="236" fill="#1a1a1a" font-size="13" font-weight="600">KNN fitness</text>
+        <text x="694" y="254" fill="#4d4d4d" font-size="10">k = 5, train → val</text>
+        <text x="694" y="268" fill="#4d4d4d" font-size="10">f = αER + (1−α)|S|/|T|</text>
+        <text x="694" y="282" fill="#4d4d4d" font-size="10">α = 0.99, keep best</text>
+
+        <!-- 7 Budget check (decision) -->
+        <polygon points="420,200 484,240 420,280 356,240" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/>
+        <text x="420" y="237" fill="#1a1a1a" font-size="11" font-weight="600" text-anchor="middle">Budget</text>
+        <text x="420" y="251" fill="#1a1a1a" font-size="11" font-weight="600" text-anchor="middle">used?</text>
+
+        <!-- 8 Report on unseen data -->
+        <rect x="12" y="184" width="312" height="112" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/>
+        <g transform="translate(22,192)" color="#1a1a1a"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l16 0" /> <path d="M4 15l4 -6l4 2l4 -5l4 4" /></svg></g>
+        <rect x="296" y="192" width="20" height="16" rx="2" fill="none" stroke="rgba(26,26,26,0.30)"/>
+        <text x="306" y="204" fill="#4d4d4d" font-size="9" text-anchor="middle">7</text>
+        <text x="22" y="236" fill="#1a1a1a" font-size="13" font-weight="600">Report on unseen data</text>
+        <text x="22" y="254" fill="#4d4d4d" font-size="10">best stored mask → KNN on train → test accuracy</text>
+        <text x="22" y="268" fill="#4d4d4d" font-size="10">plus subset size |S|/|T| and run time</text>
+        <text x="22" y="282" fill="#4d4d4d" font-size="10">Wilcoxon + Holm and TOST (±0.01) over 27 datasets</text>
+
+        <!-- ============ Legend strip ============ -->
+        <line x1="12" y1="316" x2="828" y2="316" stroke="rgba(26,26,26,0.14)" stroke-width="0.8"/>
+        <rect x="12" y="330" width="24" height="12" rx="2" fill="rgba(31,119,180,0.08)" stroke="#1f77b4" stroke-width="1"/>
+        <text x="44" y="340" fill="#4d4d4d" font-size="10">varied in this study</text>
+        <line x1="176" y1="336" x2="204" y2="336" stroke="#4d4d4d" stroke-width="1.2" marker-end="url(#mf-arrow)"/>
+        <text x="212" y="340" fill="#4d4d4d" font-size="10">evaluation flow</text>
+        <line x1="324" y1="336" x2="352" y2="336" stroke="#4d4d4d" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#mf-arrow)"/>
+        <text x="360" y="340" fill="#4d4d4d" font-size="10">best mask of the generation (Elitist rule only)</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

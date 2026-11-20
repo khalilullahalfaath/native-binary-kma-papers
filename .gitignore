@@ -10,3 +10,4 @@ ieeetran-template/
 
 # arXiv bundles (python make_arxiv.py <paper>)
 arxiv/
+!figures/*.pdf

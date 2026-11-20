@@ -59,7 +59,8 @@ def main():
     for t in re.findall(r"\\input\{tables/([^}]+)\}", tex):
         shutil.copy(ROOT / "tables" / (t if t.endswith(".tex") else t + ".tex"), out / "tables")
     for g in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex):
-        hits = [p for p in (ROOT / "figures").glob(g + "*") if p.stem == Path(g).stem]
+        hits = [p for p in (ROOT / "figures").glob(g + "*") if p.stem == Path(g).stem
+                and p.suffix in (".pdf", ".png", ".jpg")]  # figures/ also holds .html diagram sources
         if not hits:
             sys.exit(f"figure not found: {g}")
         shutil.copy(hits[0], out / "figures")

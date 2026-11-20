@@ -10,8 +10,6 @@
 \usepackage{xcolor}
 \usepackage{cite}
 \usepackage{url}
-\usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
 \newcommand{\note}[1]{\textcolor{red}{[NOTE: #1]}}
 \newcommand{\Tf}{T}
 \graphicspath{{../figures/}}
@@ -98,35 +96,12 @@ where, as in the original code, the random factor multiplies only the followed m
 
 Two properties of KMA matter for this study. It has no velocity: every move is a difference between individuals, so step sizes shrink as the population converges. Its evaluation counter, which we keep as in the original code, also undercounts the fitness calls: it skips the initial population, counts the two offspring of the female as one evaluation, and stage~1 does not check the budget. With our setting a budget of 1000 ends at about 1040 counted evaluations and about 1210 actual fitness calls (1188--1256, measured on Wine and Sonar for S1, V1, TVS1, TVV1 and the identity under both rules); BKMA as written (population 10, 100 generations) makes 1084--1110 calls. The count is the same for all transfer functions (1207--1217 on average), so comparisons between BKMA variants use equal budgets.
 
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
-\begin{tikzpicture}[font=\scriptsize, node distance=3.2mm,
-  box/.style={draw, rounded corners=1.5pt, align=flush center, text width=0.8\linewidth, inner sep=2.5pt},
-  dec/.style={draw, diamond, aspect=2.6, align=center, inner sep=0.5pt},
-  ar/.style={-{Stealth[length=1.8mm]}}]
-\node[box] (data) {Dataset, seed $s$: random split into train / validation / test (thirds);\\ MinMax scaling fitted on train};
-\node[box, below=of data] (init) {KMA population of continuous positions $\mathbf{x} \in [0,1]^n$};
-\node[box, below=of init] (move) {KMA moves: big males, female, small males (mlipir)\\ stage 1: population 5, 40 generations; stage 2: adaptive 20--40};
-\node[box, below=of move, fill=black!5] (tf) {Transfer function $p_j = \Tf(x_j)$: static, TV with $\tau(t)$,\\ $t = \min(n_{\text{eval}}/N_{\text{eval}}, 1)$, or none ($p_j = x_j$)};
-\node[box, below=of tf, fill=black!5] (rule) {Binarization rule $\rightarrow$ mask $\mathbf{b}$: Standard ($b_j = 1$ if $r \le p_j$) or\\ Elitist ($b_j = X^{\text{best}}_j$ if $r < p_j$, else 0)};
-\node[box, below=of rule] (fit) {KNN ($k = 5$) trained on train, error on validation:\\ $f(\mathbf{b}) = \alpha\,\mathrm{ER} + (1-\alpha)|S|/|T|$; store best mask};
-\node[dec, below=of fit] (bud) {budget\\ used?};
-\node[box, below=of bud] (test) {Best stored mask: KNN trained on train, accuracy on test};
-\draw[ar] (data) -- (init);
-\draw[ar] (init) -- (move);
-\draw[ar] (move) -- (tf);
-\draw[ar] (tf) -- (rule);
-\draw[ar] (rule) -- (fit);
-\draw[ar] (fit) -- (bud);
-\draw[ar] (bud) -- node[right] {yes} (test);
-\draw[ar] (bud.west) -| ([xshift=-3mm]fit.west) |- (move.west);
-\node[above left] at (bud.west) {no};
-\draw[ar, dashed] (fit.east) -- ++(3mm,0) |- node[pos=0.25, right] {$f$} (move.east);
-\draw[ar, dashed] ([xshift=-6mm]fit.north east) -- ([xshift=-6mm]rule.south east) node[pos=0.5, right] {$X^{\text{best}}$};
-\end{tikzpicture}
-\caption{Evaluation of one BKMA variant in one run. Grey boxes are the parts varied in this study (transfer function and rule); $X^{\text{best}}$ is the best mask of the current generation. The mask is used only for evaluation and never replaces the continuous position. All variants and algorithms share the split of a given seed.}
+\includegraphics[width=\textwidth]{method_flow}
+\caption{Evaluation of one BKMA variant in one run. Blue boxes are the parts varied in this study (transfer function and binarization rule); $X^{\text{best}}$ is the best mask of the current generation, used only by the Elitist rule. The KMA search runs on continuous positions; the mask is used only to compute the fitness and never replaces the position. All variants and algorithms share the split of a given seed.}
 \label{fig:flow}
-\end{figure}
+\end{figure*}
 
 \subsection{Binarization}
 Fig.~\ref{fig:flow} summarizes one run. Positions stay continuous in $[0, 1]^n$. To evaluate an individual, each coordinate $d_j$ is mapped to $\Tf(d_j)$ and turned into bit $b_j$ by one of two rules (with $r \sim U(0,1)$ drawn per bit):
@@ -217,7 +192,7 @@ Per dataset (Tables~\ref{tab:pairs_standard_s}--\ref{tab:pairs_elitist_v} in the
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.85\linewidth]{forest}
+\includegraphics[width=0.8\linewidth]{forest}
 \caption{Mean difference in test accuracy over the 27 datasets with its 90\% $t$-interval (unadjusted), per rule. (a) TV minus static for each function and averaged over the four functions of a family. (b) No transfer function minus each of the 16 functions. Grey band: $\pm 0.01$ margin; an interval inside it means equivalence within $\pm 0.01$ (two one-sided tests at $\alpha = 0.05$), and a lower end above $-0.01$ in (b) means no TF is not worse by more than 0.01.}
 \label{fig:forest}
 \end{figure*}

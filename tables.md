@@ -848,16 +848,16 @@ Mean & 0.268 & 0.444 & 0.249 & 0.210 & 0.461 \\
 
 ## Sensitivity of the equivalence conclusions to the margin
 
-| Comparison | ±0.005 | ±0.01 | ±0.015 | ±0.02 | Max |bound| |
-|---|---|---|---|---|---|
-| RQ1, rule x family (TV - static) | 2/4 (4/4) | 4/4 (4/4) | 4/4 (4/4) | 4/4 (4/4) | 0.0086 |
-| RQ1, single functions (TV - static) | 4/16 (9/16) | 12/16 (16/16) | 16/16 (16/16) | 16/16 (16/16) | 0.0115 |
-| RQ2, no TF - TF (non-inferiority) | 24/32 (32/32) | 32/32 (32/32) | 32/32 (32/32) | 32/32 (32/32) | 0.0082 |
-| RQ2, no TF - TF (equivalence) | 5/32 (10/32) | 29/32 (29/32) | 32/32 (32/32) | 32/32 (32/32) | 0.0120 |
-| Population 5 - 10 (S1) | 1/2 (1/2) | 2/2 (2/2) | 2/2 (2/2) | 2/2 (2/2) | 0.0054 |
-| BKMA-SV1 - other algorithms | 0/4 (1/4) | 2/4 (4/4) | 3/4 (4/4) | 4/4 (4/4) | 0.0169 |
+| Comparison | ±0.005 | ±0.01 | ±0.015 | ±0.02 | ±0.01 Bonf. | Max |bound| |
+|---|---|---|---|---|---|---|
+| RQ1, rule x family (TV - static) | 2/4 (4/4) | 4/4 (4/4) | 4/4 (4/4) | 4/4 (4/4) | 4/4 | 0.0086 |
+| RQ1, single functions (TV - static) | 4/16 (9/16) | 12/16 (16/16) | 16/16 (16/16) | 16/16 (16/16) | 9/16 | 0.0115 |
+| RQ2, no TF - TF (non-inferiority) | 24/32 (32/32) | 32/32 (32/32) | 32/32 (32/32) | 32/32 (32/32) | 27/32 | 0.0082 |
+| RQ2, no TF - TF (equivalence) | 5/32 (10/32) | 29/32 (29/32) | 32/32 (32/32) | 32/32 (32/32) | 10/32 | 0.0120 |
+| Population 5 - 10 (S1) | 1/2 (1/2) | 2/2 (2/2) | 2/2 (2/2) | 2/2 (2/2) | 2/2 | 0.0054 |
+| BKMA-SV1 - other algorithms | 0/4 (1/4) | 2/4 (4/4) | 3/4 (4/4) | 4/4 (4/4) | 0/4 | 0.0169 |
 
-Number of comparisons whose 90% t-interval of the mean per-dataset test-accuracy difference (n = 27 datasets, each the mean of 30 paired runs) lies inside ±margin (equivalence, two one-sided tests at alpha = 0.05), or above -margin (non-inferiority of no TF). In parentheses: the same count with the 90% Hodges-Lehmann interval of the Wilcoxon signed-rank test, a robustness check for skewed differences. Max |bound|: smallest margin at which every comparison of the row passes (t-interval). The paper uses ±0.01 and the t-interval.
+Number of comparisons whose 90% t-interval of the mean per-dataset test-accuracy difference (n = 27 datasets, each the mean of 30 paired runs) lies inside ±margin (equivalence, two one-sided tests at alpha = 0.05), or above -margin (non-inferiority of no TF). In parentheses: the same count with the 90% Hodges-Lehmann interval of the Wilcoxon signed-rank test, a robustness check for skewed differences. Intervals are not adjusted for multiplicity; ±0.01 Bonf.: the same count at ±0.01 with each one-sided test at 0.05/k (k = comparisons in the row), for claims about individual comparisons. Max |bound|: smallest margin at which every comparison of the row passes (unadjusted t-interval). The paper uses ±0.01 and the t-interval.
 
 ```latex
 \begin{table*}[!t]
@@ -865,19 +865,19 @@ Number of comparisons whose 90% t-interval of the mean per-dataset test-accuracy
 \scriptsize
 \caption{Sensitivity of the equivalence conclusions to the margin}
 \label{tab:margins}
-\begin{tabular}{lrrrrr}
+\begin{tabular}{lrrrrrr}
 \toprule
-Comparison & $\pm$0.005 & $\pm$0.01 & $\pm$0.015 & $\pm$0.02 & Max \textbar{}bound\textbar{} \\
+Comparison & $\pm$0.005 & $\pm$0.01 & $\pm$0.015 & $\pm$0.02 & $\pm$0.01 Bonf. & Max \textbar{}bound\textbar{} \\
 \midrule
-RQ1, rule x family (TV - static) & 2/4 (4/4) & 4/4 (4/4) & 4/4 (4/4) & 4/4 (4/4) & 0.0086 \\
-RQ1, single functions (TV - static) & 4/16 (9/16) & 12/16 (16/16) & 16/16 (16/16) & 16/16 (16/16) & 0.0115 \\
-RQ2, no TF - TF (non-inferiority) & 24/32 (32/32) & 32/32 (32/32) & 32/32 (32/32) & 32/32 (32/32) & 0.0082 \\
-RQ2, no TF - TF (equivalence) & 5/32 (10/32) & 29/32 (29/32) & 32/32 (32/32) & 32/32 (32/32) & 0.0120 \\
-Population 5 - 10 (S1) & 1/2 (1/2) & 2/2 (2/2) & 2/2 (2/2) & 2/2 (2/2) & 0.0054 \\
-BKMA-SV1 - other algorithms & 0/4 (1/4) & 2/4 (4/4) & 3/4 (4/4) & 4/4 (4/4) & 0.0169 \\
+RQ1, rule x family (TV - static) & 2/4 (4/4) & 4/4 (4/4) & 4/4 (4/4) & 4/4 (4/4) & 4/4 & 0.0086 \\
+RQ1, single functions (TV - static) & 4/16 (9/16) & 12/16 (16/16) & 16/16 (16/16) & 16/16 (16/16) & 9/16 & 0.0115 \\
+RQ2, no TF - TF (non-inferiority) & 24/32 (32/32) & 32/32 (32/32) & 32/32 (32/32) & 32/32 (32/32) & 27/32 & 0.0082 \\
+RQ2, no TF - TF (equivalence) & 5/32 (10/32) & 29/32 (29/32) & 32/32 (32/32) & 32/32 (32/32) & 10/32 & 0.0120 \\
+Population 5 - 10 (S1) & 1/2 (1/2) & 2/2 (2/2) & 2/2 (2/2) & 2/2 (2/2) & 2/2 & 0.0054 \\
+BKMA-SV1 - other algorithms & 0/4 (1/4) & 2/4 (4/4) & 3/4 (4/4) & 4/4 (4/4) & 0/4 & 0.0169 \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\scriptsize Number of comparisons whose 90\% t-interval of the mean per-dataset test-accuracy difference (n = 27 datasets, each the mean of 30 paired runs) lies inside $\pm$margin (equivalence, two one-sided tests at alpha = 0.05), or above -margin (non-inferiority of no TF). In parentheses: the same count with the 90\% Hodges-Lehmann interval of the Wilcoxon signed-rank test, a robustness check for skewed differences. Max \textbar{}bound\textbar{}: smallest margin at which every comparison of the row passes (t-interval). The paper uses $\pm$0.01 and the t-interval.}
+\par\smallskip\parbox{\linewidth}{\scriptsize Number of comparisons whose 90\% t-interval of the mean per-dataset test-accuracy difference (n = 27 datasets, each the mean of 30 paired runs) lies inside $\pm$margin (equivalence, two one-sided tests at alpha = 0.05), or above -margin (non-inferiority of no TF). In parentheses: the same count with the 90\% Hodges-Lehmann interval of the Wilcoxon signed-rank test, a robustness check for skewed differences. Intervals are not adjusted for multiplicity; $\pm$0.01 Bonf.: the same count at $\pm$0.01 with each one-sided test at 0.05/k (k = comparisons in the row), for claims about individual comparisons. Max \textbar{}bound\textbar{}: smallest margin at which every comparison of the row passes (unadjusted t-interval). The paper uses $\pm$0.01 and the t-interval.}
 \end{table*}
 ```
 
@@ -939,5 +939,38 @@ SV1 - BDA-TVS3 & -0.0008 & [-0.0109, +0.0093] & +0.0023 & [-0.0099, +0.0171] & +
 \bottomrule
 \end{tabular}
 \par\smallskip\parbox{\linewidth}{\scriptsize n = 27 per-dataset means of 30 paired runs. RQ1 and RQ2 rows average the four functions of a family (k = 1-4) per dataset. Mean-based: mean difference and its 90\% t-interval (the primary TOST criterion). Median-based: median and interquartile range of the 27 differences, Hodges-Lehmann estimate (median of the Walsh averages, a pseudo-median, not the mean) and its 90\% interval from the Wilcoxon signed-rank test. The two kinds of interval estimate different quantities and are not interchangeable.}
+\end{table*}
+```
+
+## Exactly: the 30 paired runs (within-dataset case study)
+
+| Algorithm | Test mean | Test min-max | |S| min-max | W/T/L vs SV1 | p Wilcoxon | p sign |
+|---|---|---|---|---|---|---|
+| BKMA-SV1 | 0.775 | 0.641-0.970 | 4-11 |  |  |  |
+| BPSO | 0.951 | 0.862-1.000 | 6-6 | 24/6/0 | <0.001 | <0.001 |
+| BGWO | 0.791 | 0.644-0.994 | 1-9 | 16/1/13 | 0.673 | 0.711 |
+| BHHO-TV4 | 0.804 | 0.629-1.000 | 4-9 | 11/4/15 | 0.517 | 0.557 |
+| BDA-TVS3 | 0.898 | 0.683-1.000 | 5-12 | 21/6/3 | <0.001 | <0.001 |
+
+Test accuracy and number of selected features |S| over the 30 runs (seeds 30-59) on Exactly (13 features). W/T/L: runs where the algorithm is more accurate than / ties with / is less accurate than BKMA-SV1 on the same seed and split. p Wilcoxon: signed-rank test on the 30 paired differences, zero differences dropped (Wilcoxon's method), mid-ranks for tied absolute differences, normal approximation without continuity correction (SciPy 1.16). p sign: exact two-sided sign test on the non-zero differences. Unadjusted; this table answers a within-dataset question and is not part of the across-dataset tests.
+
+```latex
+\begin{table*}[!t]
+\centering
+\scriptsize
+\caption{Exactly: the 30 paired runs (within-dataset case study)}
+\label{tab:exactly}
+\begin{tabular}{lrrrrrr}
+\toprule
+Algorithm & Test mean & Test min-max & \textbar{}S\textbar{} min-max & W/T/L vs SV1 & p Wilcoxon & p sign \\
+\midrule
+BKMA-SV1 & 0.775 & 0.641-0.970 & 4-11 &  &  &  \\
+BPSO & 0.951 & 0.862-1.000 & 6-6 & 24/6/0 & $<$0.001 & $<$0.001 \\
+BGWO & 0.791 & 0.644-0.994 & 1-9 & 16/1/13 & 0.673 & 0.711 \\
+BHHO-TV4 & 0.804 & 0.629-1.000 & 4-9 & 11/4/15 & 0.517 & 0.557 \\
+BDA-TVS3 & 0.898 & 0.683-1.000 & 5-12 & 21/6/3 & $<$0.001 & $<$0.001 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize Test accuracy and number of selected features \textbar{}S\textbar{} over the 30 runs (seeds 30-59) on Exactly (13 features). W/T/L: runs where the algorithm is more accurate than / ties with / is less accurate than BKMA-SV1 on the same seed and split. p Wilcoxon: signed-rank test on the 30 paired differences, zero differences dropped (Wilcoxon's method), mid-ranks for tied absolute differences, normal approximation without continuity correction (SciPy 1.16). p sign: exact two-sided sign test on the non-zero differences. Unadjusted; this table answers a within-dataset question and is not part of the across-dataset tests.}
 \end{table*}
 ```

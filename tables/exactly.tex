@@ -1,0 +1,18 @@
+\begin{table*}[!t]
+\centering
+\scriptsize
+\caption{Exactly: the 30 paired runs (within-dataset case study)}
+\label{tab:exactly}
+\begin{tabular}{lrrrrrr}
+\toprule
+Algorithm & Test mean & Test min-max & \textbar{}S\textbar{} min-max & W/T/L vs SV1 & p Wilcoxon & p sign \\
+\midrule
+BKMA-SV1 & 0.775 & 0.641-0.970 & 4-11 &  &  &  \\
+BPSO & 0.951 & 0.862-1.000 & 6-6 & 24/6/0 & $<$0.001 & $<$0.001 \\
+BGWO & 0.791 & 0.644-0.994 & 1-9 & 16/1/13 & 0.673 & 0.711 \\
+BHHO-TV4 & 0.804 & 0.629-1.000 & 4-9 & 11/4/15 & 0.517 & 0.557 \\
+BDA-TVS3 & 0.898 & 0.683-1.000 & 5-12 & 21/6/3 & $<$0.001 & $<$0.001 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize Test accuracy and number of selected features \textbar{}S\textbar{} over the 30 runs (seeds 30-59) on Exactly (13 features). W/T/L: runs where the algorithm is more accurate than / ties with / is less accurate than BKMA-SV1 on the same seed and split. p Wilcoxon: signed-rank test on the 30 paired differences, zero differences dropped (Wilcoxon's method), mid-ranks for tied absolute differences, normal approximation without continuity correction (SciPy 1.16). p sign: exact two-sided sign test on the non-zero differences. Unadjusted; this table answers a within-dataset question and is not part of the across-dataset tests.}
+\end{table*}

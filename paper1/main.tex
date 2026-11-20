@@ -36,6 +36,13 @@ Binary metaheuristics for wrapper feature selection usually map each continuous 
 Feature selection, binary metaheuristic, transfer function, time-varying transfer function, binarization rule, Komodo Mlipir Algorithm.
 \end{IEEEkeywords}
 
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{graphical_abstract}
+\caption{Graphical abstract.}
+\label{fig:ga}
+\end{figure*}
+
 % =====================================================================
 \section{Introduction}
 \IEEEPARstart{W}{rapper} feature selection searches the $2^n$ subsets of $n$ features for one that keeps a classifier accurate while using few features. Population-based metaheuristics are a common choice for this search because they need only a fitness value. Many of them were designed for continuous spaces, so a binary version needs a binarization scheme. The usual scheme has two steps: a transfer function $\Tf(d)$ maps each continuous coordinate $d$ to a probability, and a binarization rule turns the probability into a bit~\cite{mirjalili2013svshaped,lemusromani2023binarization}.
@@ -328,10 +335,12 @@ We tried three repairs, each with a pass criterion fixed before the run.
 \end{itemize}
 
 \section{Per-dataset results}
+Tables~\ref{tab:pairs_standard_s}--\ref{tab:pairs_elitist_v} give the mean test accuracy of every static and TV function on each dataset.
 \input{../tables/pairs_standard_s}
 \input{../tables/pairs_standard_v}
 \input{../tables/pairs_elitist_s}
 \input{../tables/pairs_elitist_v}
+\clearpage % flush the appendix tables so the references are not split between them
 
 \bibliographystyle{IEEEtran}
 \bibliography{../references}

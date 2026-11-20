@@ -1,0 +1,33 @@
+\begin{table*}[!t]
+\centering
+\scriptsize
+\caption{Mean-based and median-based summaries of the per-dataset test-accuracy differences}
+\label{tab:robust}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Mean-based} & \multicolumn{4}{c}{Median-based} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-7}
+Comparison & Mean & 90\% $t$-CI & Median & IQR & HL & 90\% HL-CI \\
+\midrule
+RQ1 Standard TVS - S & -0.0006 & [-0.0028, +0.0016] & +0.0003 & [-0.0011, +0.0028] & +0.0006 & [-0.0005, +0.0017] \\
+RQ1 Standard TVV - V & -0.0013 & [-0.0038, +0.0012] & -0.0007 & [-0.0062, +0.0027] & -0.0013 & [-0.0040, +0.0010] \\
+RQ1 Elitist TVS - S & +0.0030 & [-0.0014, +0.0075] & +0.0006 & [-0.0025, +0.0045] & +0.0010 & [-0.0009, +0.0035] \\
+RQ1 Elitist TVV - V & +0.0051 & [+0.0016, +0.0086] & +0.0027 & [+0.0004, +0.0054] & +0.0028 & [+0.0014, +0.0047] \\
+RQ2 Standard no TF - S & +0.0037 & [-0.0016, +0.0090] & +0.0039 & [-0.0040, +0.0159] & +0.0046 & [-0.0014, +0.0094] \\
+RQ2 Standard no TF - TVS & +0.0043 & [-0.0009, +0.0095] & +0.0030 & [-0.0085, +0.0154] & +0.0041 & [-0.0015, +0.0095] \\
+RQ2 Standard no TF - V & +0.0001 & [-0.0025, +0.0026] & +0.0007 & [-0.0048, +0.0037] & +0.0001 & [-0.0023, +0.0023] \\
+RQ2 Standard no TF - TVV & +0.0013 & [-0.0016, +0.0042] & +0.0011 & [-0.0012, +0.0049] & +0.0016 & [-0.0004, +0.0041] \\
+RQ2 Elitist no TF - S & +0.0033 & [-0.0006, +0.0071] & +0.0019 & [-0.0017, +0.0072] & +0.0025 & [-0.0001, +0.0060] \\
+RQ2 Elitist no TF - TVS & +0.0003 & [-0.0056, +0.0061] & +0.0024 & [-0.0044, +0.0093] & +0.0019 & [-0.0021, +0.0059] \\
+RQ2 Elitist no TF - V & +0.0045 & [+0.0006, +0.0084] & +0.0029 & [-0.0009, +0.0075] & +0.0033 & [+0.0005, +0.0060] \\
+RQ2 Elitist no TF - TVV & -0.0006 & [-0.0039, +0.0027] & +0.0003 & [-0.0030, +0.0049] & +0.0007 & [-0.0023, +0.0029] \\
+Standard S1, pop 5 - pop 10 & -0.0008 & [-0.0032, +0.0016] & -0.0015 & [-0.0048, +0.0009] & -0.0015 & [-0.0037, +0.0002] \\
+Elitist S1, pop 5 - pop 10 & +0.0013 & [-0.0029, +0.0054] & +0.0015 & [-0.0041, +0.0068] & +0.0017 & [-0.0010, +0.0051] \\
+SV1 - BPSO & -0.0039 & [-0.0169, +0.0090] & +0.0015 & [-0.0078, +0.0143] & +0.0019 & [-0.0049, +0.0084] \\
+SV1 - BGWO & -0.0023 & [-0.0083, +0.0038] & -0.0002 & [-0.0101, +0.0112] & -0.0004 & [-0.0066, +0.0045] \\
+SV1 - BHHO-TV4 & -0.0023 & [-0.0096, +0.0049] & +0.0017 & [-0.0083, +0.0083] & +0.0004 & [-0.0045, +0.0048] \\
+SV1 - BDA-TVS3 & -0.0008 & [-0.0109, +0.0093] & +0.0023 & [-0.0099, +0.0171] & +0.0027 & [-0.0041, +0.0098] \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize n = 27 per-dataset means of 30 paired runs. RQ1 and RQ2 rows average the four functions of a family (k = 1-4) per dataset. Mean-based: mean difference and its 90\% t-interval (the primary TOST criterion). Median-based: median and interquartile range of the 27 differences, Hodges-Lehmann estimate (median of the Walsh averages, a pseudo-median, not the mean) and its 90\% interval from the Wilcoxon signed-rank test. The two kinds of interval estimate different quantities and are not interchangeable.}
+\end{table*}

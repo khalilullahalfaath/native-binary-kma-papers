@@ -10,6 +10,8 @@
 \usepackage{xcolor}
 \usepackage{cite}
 \usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
 \newcommand{\note}[1]{\textcolor{red}{[NOTE: #1]}}
 \newcommand{\Tf}{T}
 \graphicspath{{../figures/}}
@@ -96,8 +98,38 @@ where, as in the original code, the random factor multiplies only the followed m
 
 Two properties of KMA matter for this study. It has no velocity: every move is a difference between individuals, so step sizes shrink as the population converges. Its evaluation counter, which we keep as in the original code, also undercounts the fitness calls: it skips the initial population, counts the two offspring of the female as one evaluation, and stage~1 does not check the budget. With our setting a budget of 1000 ends at about 1040 counted evaluations and about 1210 actual fitness calls (1188--1256, measured on Wine and Sonar for S1, V1, TVS1, TVV1 and the identity under both rules); BKMA as written (population 10, 100 generations) makes 1084--1110 calls. The count is the same for all transfer functions (1207--1217 on average), so comparisons between BKMA variants use equal budgets.
 
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=3.2mm,
+  box/.style={draw, rounded corners=1.5pt, align=flush center, text width=0.8\linewidth, inner sep=2.5pt},
+  dec/.style={draw, diamond, aspect=2.6, align=center, inner sep=0.5pt},
+  ar/.style={-{Stealth[length=1.8mm]}}]
+\node[box] (data) {Dataset, seed $s$: random split into train / validation / test (thirds);\\ MinMax scaling fitted on train};
+\node[box, below=of data] (init) {KMA population of continuous positions $\mathbf{x} \in [0,1]^n$};
+\node[box, below=of init] (move) {KMA moves: big males, female, small males (mlipir)\\ stage 1: population 5, 40 generations; stage 2: adaptive 20--40};
+\node[box, below=of move, fill=black!5] (tf) {Transfer function $p_j = \Tf(x_j)$: static, TV with $\tau(t)$,\\ $t = \min(n_{\text{eval}}/N_{\text{eval}}, 1)$, or none ($p_j = x_j$)};
+\node[box, below=of tf, fill=black!5] (rule) {Binarization rule $\rightarrow$ mask $\mathbf{b}$: Standard ($b_j = 1$ if $r \le p_j$) or\\ Elitist ($b_j = X^{\text{best}}_j$ if $r < p_j$, else 0)};
+\node[box, below=of rule] (fit) {KNN ($k = 5$) trained on train, error on validation:\\ $f(\mathbf{b}) = \alpha\,\mathrm{ER} + (1-\alpha)|S|/|T|$; store best mask};
+\node[dec, below=of fit] (bud) {budget\\ used?};
+\node[box, below=of bud] (test) {Best stored mask: KNN trained on train, accuracy on test};
+\draw[ar] (data) -- (init);
+\draw[ar] (init) -- (move);
+\draw[ar] (move) -- (tf);
+\draw[ar] (tf) -- (rule);
+\draw[ar] (rule) -- (fit);
+\draw[ar] (fit) -- (bud);
+\draw[ar] (bud) -- node[right] {yes} (test);
+\draw[ar] (bud.west) -| ([xshift=-3mm]fit.west) |- (move.west);
+\node[above left] at (bud.west) {no};
+\draw[ar, dashed] (fit.east) -- ++(3mm,0) |- node[pos=0.25, right] {$f$} (move.east);
+\draw[ar, dashed] ([xshift=-6mm]fit.north east) -- ([xshift=-6mm]rule.south east) node[pos=0.5, right] {$X^{\text{best}}$};
+\end{tikzpicture}
+\caption{Evaluation of one BKMA variant in one run. Grey boxes are the parts varied in this study (transfer function and rule); $X^{\text{best}}$ is the best mask of the current generation. The mask is used only for evaluation and never replaces the continuous position. All variants and algorithms share the split of a given seed.}
+\label{fig:flow}
+\end{figure}
+
 \subsection{Binarization}
-Positions stay continuous in $[0, 1]^n$. To evaluate an individual, each coordinate $d_j$ is mapped to $\Tf(d_j)$ and turned into bit $b_j$ by one of two rules (with $r \sim U(0,1)$ drawn per bit):
+Fig.~\ref{fig:flow} summarizes one run. Positions stay continuous in $[0, 1]^n$. To evaluate an individual, each coordinate $d_j$ is mapped to $\Tf(d_j)$ and turned into bit $b_j$ by one of two rules (with $r \sim U(0,1)$ drawn per bit):
 \begin{align}
 \text{Standard:}\quad b_j &= \begin{cases}1 & r \le \Tf(d_j)\\ 0 & \text{otherwise}\end{cases} \label{eq:standard}\\
 \text{Elitist:}\quad b_j &= \begin{cases}X^{\text{best}}_j & r < \Tf(d_j)\\ 0 & \text{otherwise}\end{cases} \label{eq:elitist}
@@ -117,9 +149,17 @@ Table~\ref{tab:tf} lists the eight static functions of BKMA and their TV counter
 \end{equation}
 with $\tau_{\min} = 0.01$. We use evaluations rather than iterations because KMA's two stages have different population sizes, and clip $t$ because stage~1 can run past the budget.
 
-With $d \in [0, 1]$, every S-shaped function gives $\Tf(d) \ge 0.5$, so under the Standard rule each feature is selected with probability at least one half. V-shaped functions give $\Tf(0) = 0$. A TV function with $\tau < 1$ pushes $\Tf$ towards 1 for every $d > 0$.
+With $d \in [0, 1]$, every S-shaped function gives $\Tf(d) \ge 0.5$, so under the Standard rule each feature is selected with probability at least one half. V-shaped functions give $\Tf(0) = 0$. A TV function with $\tau < 1$ pushes $\Tf$ towards 1 for every $d > 0$ (Fig.~\ref{fig:tf}).
 
 \input{../tables/tf}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\linewidth]{tf_curves}
+\caption{Transfer functions on the position domain $d \in [0, 1]$. Left: the eight static functions and no transfer function; every S-shaped function gives $\Tf \ge 0.5$. Middle and right: TVS1 and TVV1 with $\tau_{\max} = 0.5$ at several points $t$ of the run; as $\tau$ falls, $\Tf$ approaches 1 for almost every $d > 0$.}
+\label{fig:tf}
+\end{figure*}
+
 
 \subsection{No transfer function}
 The ablation uses the position itself as the bit probability, $\Tf(d) = \min(\max(d, 0), 1)$, under both rules (BKMA-SID and BKMA-EID). With the Standard rule this is the rule of binary restructuring PSO~\cite{zhu2023brpso}.
@@ -168,20 +208,36 @@ We first ran BKMA as published (population 10, 100 generations, stage~1 only) wi
 \input{../tables/orig}
 
 \subsection{RQ1: time-varying versus static}
-Table~\ref{tab:rq1} gives, for each rule and family, the TV-minus-static difference averaged over the four functions. In all four rule--family pairs the 90\% interval of the test difference lay inside $\pm 0.01$ (widest bound 0.0086), so TV and static functions are equivalent within that margin in every pair (an intersection--union claim; the four pairs also pass with Bonferroni-adjusted intervals). Under the Standard rule TV made no significant difference (test $-0.0006$ for S, $-0.0013$ for V). Under the Elitist rule, S-shaped TV functions gained $+0.0030$ (16/27 datasets, not significant), and V-shaped ones gained $+0.0051$ in test accuracy (22/27, Holm-adjusted $p = 0.007$) and $+0.0053$ in validation accuracy ($p = 0.021$). This gain is both significant and inside the margin: a real but small effect. Without the four tuning datasets the Elitist V gain remained ($+0.0043$, 18/23, $p = 0.048$). For single functions, 12 of the 16 pairs were equivalent within $\pm 0.01$ without adjustment (9 with Bonferroni-adjusted intervals), so the aggregate result does not carry over to every function; the four that were not (Elitist S2, S3, V1, V2) had TV ahead, with upper bounds of 0.010 to 0.012. On the eight high-dimensional datasets no difference was significant, and TV functions selected 1 to 4 percentage points more features.
+Table~\ref{tab:rq1} and Fig.~\ref{fig:forest}a give, for each rule and family, the TV-minus-static difference averaged over the four functions. In all four rule--family pairs the 90\% interval of the test difference lay inside $\pm 0.01$ (widest bound 0.0086), so TV and static functions are equivalent within that margin in every pair (an intersection--union claim; the four pairs also pass with Bonferroni-adjusted intervals). Under the Standard rule TV made no significant difference (test $-0.0006$ for S, $-0.0013$ for V). Under the Elitist rule, S-shaped TV functions gained $+0.0030$ (16/27 datasets, not significant), and V-shaped ones gained $+0.0051$ in test accuracy (22/27, Holm-adjusted $p = 0.007$) and $+0.0053$ in validation accuracy ($p = 0.021$). This gain is both significant and inside the margin: a real but small effect. Without the four tuning datasets the Elitist V gain remained ($+0.0043$, 18/23, $p = 0.048$). For single functions, 12 of the 16 pairs were equivalent within $\pm 0.01$ without adjustment (9 with Bonferroni-adjusted intervals), so the aggregate result does not carry over to every function; the four that were not (Elitist S2, S3, V1, V2) had TV ahead, with upper bounds of 0.010 to 0.012. On the eight high-dimensional datasets no difference was significant, and TV functions selected 1 to 4 percentage points more features.
 
 Per dataset (Tables~\ref{tab:pairs_standard_s}--\ref{tab:pairs_elitist_v} in the Appendix), 21 of the 216 static--TV pairs differed after correction; nine were Elitist S-shaped pairs, seven of them on M-of-n and WaveformEW, all in favour of TV. The Friedman ranks (Table~\ref{tab:friedman}) were significant for the Standard rule only ($p = 0.045$), with static V1 ranked first; under the Elitist rule TVV1 ranked first but the test was not significant ($p = 0.098$).
 
 \input{../tables/rq1}
 \input{../tables/friedman}
 
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\linewidth]{forest}
+\caption{Mean difference in test accuracy over the 27 datasets with its 90\% $t$-interval (unadjusted), per rule. (a) TV minus static for each function and averaged over the four functions of a family. (b) No transfer function minus each of the 16 functions. Grey band: $\pm 0.01$ margin; an interval inside it means equivalence within $\pm 0.01$ (two one-sided tests at $\alpha = 0.05$), and a lower end above $-0.01$ in (b) means no TF is not worse by more than 0.01.}
+\label{fig:forest}
+\end{figure*}
+
+
 \subsection{RQ2: no transfer function}
-Table~\ref{tab:ablation_id} compares the no-transfer-function variants with each of the 16 functions under the same rule. In test accuracy, no function was better than the identity under either rule; the largest difference in favour of a function was $0.0024$ (static V1, Standard), and every Holm-adjusted $p$ was at least 0.91. For all 32 comparisons the lower end of the 90\% interval of no TF minus the function lay above $-0.01$ (lowest $-0.0082$), so no TF is not worse than any of the 16 functions by more than 0.01 under either rule; this universal claim is an intersection--union test and needs no multiplicity adjustment. Two-sided equivalence is a weaker result here: 29 of the 32 comparisons are equivalent within $\pm 0.01$ unadjusted (10 with Bonferroni-adjusted intervals), and the three that are not (Standard S1 and TVS1, Elitist V4) fail because no TF is ahead. In validation accuracy, BKMA-SID was better than all eight S-shaped and TVS functions ($+0.027$ to $+0.030$, Holm-adjusted $p \le 0.025$) and than V4 and TVV4, while selecting about a quarter of the features instead of about half; BKMA-EID was better than V2, V3 and V4 ($+0.004$ to $+0.007$). The position in $[0, 1]$ is therefore already an adequate bit probability for BKMA, and the shape of the function adds nothing measurable on unseen data.
+Table~\ref{tab:ablation_id} and Fig.~\ref{fig:forest}b compare the no-transfer-function variants with each of the 16 functions under the same rule. In test accuracy, no function was better than the identity under either rule; the largest difference in favour of a function was $0.0024$ (static V1, Standard), and every Holm-adjusted $p$ was at least 0.91. For all 32 comparisons the lower end of the 90\% interval of no TF minus the function lay above $-0.01$ (lowest $-0.0082$), so no TF is not worse than any of the 16 functions by more than 0.01 under either rule; this universal claim is an intersection--union test and needs no multiplicity adjustment. Two-sided equivalence is a weaker result here: 29 of the 32 comparisons are equivalent within $\pm 0.01$ unadjusted (10 with Bonferroni-adjusted intervals), and the three that are not (Standard S1 and TVS1, Elitist V4) fail because no TF is ahead. In validation accuracy, BKMA-SID was better than all eight S-shaped and TVS functions ($+0.027$ to $+0.030$, Holm-adjusted $p \le 0.025$) and than V4 and TVV4, while selecting about a quarter of the features instead of about half; BKMA-EID was better than V2, V3 and V4 ($+0.004$ to $+0.007$). The position in $[0, 1]$ is therefore already an adequate bit probability for BKMA, and the shape of the function adds nothing measurable on unseen data.
 
 \input{../tables/ablation_id}
 
 \subsection{RQ3: rule and curve family}
-The rule and the family determined subset size far more than the schedule. On the high-dimensional datasets the Standard rule with any S-shaped function, static or TV, kept 49\% to 54\% of the features and reached test accuracy 0.675--0.681, the same as KNN on all features (0.675). Every Elitist variant and every Standard V-shaped variant kept 2\% to 14\%, and the 21 most accurate variants all came from this group (best: BKMA-SV1, 0.694 with 7.6\% of the features). This follows from $\Tf(d) \ge 0.5$ for S-shaped functions on positions in $[0, 1]$. The comparison algorithms show the same split: BPSO (S2) and BDA-TVS3 kept 47\% to 48\% of the high-dimensional features, BHHO-TV4 (V-shaped with complement) kept 3.7\%.
+The rule and the family determined subset size far more than the schedule (Fig.~\ref{fig:highdim}). On the high-dimensional datasets the Standard rule with any S-shaped function, static or TV, kept 49\% to 54\% of the features and reached test accuracy 0.675--0.681, the same as KNN on all features (0.675). Every Elitist variant and every Standard V-shaped variant kept 2\% to 14\%, and the 21 most accurate variants all came from this group (best: BKMA-SV1, 0.694 with 7.6\% of the features). This follows from $\Tf(d) \ge 0.5$ for S-shaped functions on positions in $[0, 1]$. The comparison algorithms show the same split: BPSO (S2) and BDA-TVS3 kept 47\% to 48\% of the high-dimensional features, BHHO-TV4 (V-shaped with complement) kept 3.7\%.
+
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{highdim_scatter}
+\caption{Mean selected fraction against mean test accuracy on the eight high-dimensional datasets (30 runs each), for the 34 BKMA variants and the four comparison algorithms. The Standard rule with S-shaped functions (blue circles, right) keeps about half of the features and is no more accurate than KNN on all features.}
+\label{fig:highdim}
+\end{figure}
 
 \subsection{RQ4: trajectory of the bit probabilities}
 Fig.~\ref{fig:traj} shows the mean $\Tf(d)$ and the density of the evaluated masks over the run, for S1, V1 and their TV counterparts on the four tuning datasets (seeds 0--9, population 10, 100 generations of stage~1 only, as in BKMA, with the generation best as Elitist reference). Static functions stay flat or decline slightly. TV functions do the opposite of the intended schedule: TVV1 with $\tau_{\max} = 4$ starts at $\Tf \approx 0.12$ and ends at 0.73 under both rules, and mask density rises from 0.03 to 0.62 under the Elitist rule. The difference from BPSO lies in the input. In BPSO the velocity is large early and small late, so the growing factor $1/\tau$ is offset by the shrinking input; in KMA the position stays in $[0, 1]$ and its distribution changes little over the run, so dividing by a temperature that falls by a factor of 400 (or 50 with $\tau_{\max} = 0.5$) only raises $\Tf$.

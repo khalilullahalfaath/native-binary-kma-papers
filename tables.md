@@ -86,7 +86,7 @@ Prostate\_GE & High-dim & 102 & 5966 & 2 \\
 | Fitness | 0.99 ER + 0.01 \|S\|/\|T\| (minimised, validation split) |
 | Classifier | KNN, k = 5, Minkowski p = 2, MinMax fitted on train |
 | Data split | random thirds (train / validation / test), paired across variants |
-| Budget | 1000 fitness evaluations, no early stop |
+| Budget | 1000 evaluations as counted by KMA (about 1210 fitness calls; comparison algorithms exactly 1000 calls), no early stop |
 | Runs | 30 (seeds 30-59) |
 | KMA population | 5; stage 1: 40 generations; stage 2: adaptive population 20-40 (micro-swarms of 5, starts at 40) until the budget is used |
 | TV schedule | tau = (1 - t) tau_max + t tau_min, t = min(evals / budget, 1) |
@@ -113,7 +113,7 @@ Parameter & Value \\
 Fitness & 0.99 ER + 0.01 \textbar{}S\textbar{}/\textbar{}T\textbar{} (minimised, validation split) \\
 Classifier & KNN, k = 5, Minkowski p = 2, MinMax fitted on train \\
 Data split & random thirds (train / validation / test), paired across variants \\
-Budget & 1000 fitness evaluations, no early stop \\
+Budget & 1000 evaluations as counted by KMA (about 1210 fitness calls; comparison algorithms exactly 1000 calls), no early stop \\
 Runs & 30 (seeds 30-59) \\
 KMA population & 5; stage 1: 40 generations; stage 2: adaptive population 20-40 (micro-swarms of 5, starts at 40) until the budget is used \\
 TV schedule & tau = (1 - t) tau\_max + t tau\_min, t = min(evals / budget, 1) \\
@@ -686,7 +686,7 @@ No TF (abs.) & 0.7901 &  & 0.8681 &  & 0.267 & 0.7875 &  & 0.8638 &  & 0.247 \\
 | W/T/L of SV1 |  |  | 15/1/11 |  | 13/0/14 |  | 15/0/12 |  | 16/0/11 |  |  |
 | p_Holm |  |  | 1.000 |  | 1.000 |  | 1.000 |  | 1.000 |  |  |
 
-Mean of 30 runs (seeds 30-59), same splits, fitness and 1000-evaluation budget. BKMA-SV1 (Standard, V1) was chosen as the BKMA representative by validation accuracy on seeds 30-44. p_Holm: Wilcoxon over per-dataset means of all 30 runs, Holm over 4; restricted to the held-out seeds 45-59 it is BPSO 1.000, BGWO 1.000, BHHO-TV4 1.000, BDA-TVS3 1.000. Friedman over the five algorithms p = 0.549. Bold: best accuracy. t(s): mean wall time per run on Kaggle CPU (4 vCPU, Intel Xeon @ 2.2 GHz); ‡ BKMA runs of seeds 30-44 on AMD EPYC 7B12, so BKMA time there is not comparable.
+Mean of 30 runs (seeds 30-59), same splits and fitness; budget 1000 evaluations (BKMA about 1210 fitness calls by its own counter, the others exactly 1000). BKMA-SV1 (Standard, V1) was chosen as the BKMA representative by validation accuracy on seeds 30-44. p_Holm: Wilcoxon over per-dataset means of all 30 runs, Holm over 4; restricted to the held-out seeds 45-59 it is BPSO 1.000, BGWO 1.000, BHHO-TV4 1.000, BDA-TVS3 1.000. Friedman over the five algorithms p = 0.549. Bold: best accuracy. t(s): mean wall time per run on Kaggle CPU (4 vCPU, Intel Xeon @ 2.2 GHz); ‡ BKMA runs of seeds 30-44 on AMD EPYC 7B12, so BKMA time there is not comparable.
 
 ```latex
 \begin{table*}[!t]
@@ -733,7 +733,7 @@ W/T/L of SV1 &  &  & 15/1/11 &  & 13/0/14 &  & 15/0/12 &  & 16/0/11 &  &  \\
 p\_Holm &  &  & 1.000 &  & 1.000 &  & 1.000 &  & 1.000 &  &  \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\scriptsize Mean of 30 runs (seeds 30-59), same splits, fitness and 1000-evaluation budget. BKMA-SV1 (Standard, V1) was chosen as the BKMA representative by validation accuracy on seeds 30-44. p\_Holm: Wilcoxon over per-dataset means of all 30 runs, Holm over 4; restricted to the held-out seeds 45-59 it is BPSO 1.000, BGWO 1.000, BHHO-TV4 1.000, BDA-TVS3 1.000. Friedman over the five algorithms p = 0.549. Bold: best accuracy. t(s): mean wall time per run on Kaggle CPU (4 vCPU, Intel Xeon @ 2.2 GHz); $^\ddagger$ BKMA runs of seeds 30-44 on AMD EPYC 7B12, so BKMA time there is not comparable.}
+\par\smallskip\parbox{\linewidth}{\scriptsize Mean of 30 runs (seeds 30-59), same splits and fitness; budget 1000 evaluations (BKMA about 1210 fitness calls by its own counter, the others exactly 1000). BKMA-SV1 (Standard, V1) was chosen as the BKMA representative by validation accuracy on seeds 30-44. p\_Holm: Wilcoxon over per-dataset means of all 30 runs, Holm over 4; restricted to the held-out seeds 45-59 it is BPSO 1.000, BGWO 1.000, BHHO-TV4 1.000, BDA-TVS3 1.000. Friedman over the five algorithms p = 0.549. Bold: best accuracy. t(s): mean wall time per run on Kaggle CPU (4 vCPU, Intel Xeon @ 2.2 GHz); $^\ddagger$ BKMA runs of seeds 30-44 on AMD EPYC 7B12, so BKMA time there is not comparable.}
 \end{table*}
 ```
 

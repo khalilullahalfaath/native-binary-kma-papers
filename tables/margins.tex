@@ -1,0 +1,19 @@
+\begin{table*}[!t]
+\centering
+\scriptsize
+\caption{Sensitivity of the equivalence conclusions to the margin}
+\label{tab:margins}
+\begin{tabular}{lrrrrr}
+\toprule
+Comparison & $\pm$0.005 & $\pm$0.01 & $\pm$0.015 & $\pm$0.02 & Max \textbar{}bound\textbar{} \\
+\midrule
+RQ1, rule x family (TV - static) & 2/4 (4/4) & 4/4 (4/4) & 4/4 (4/4) & 4/4 (4/4) & 0.0086 \\
+RQ1, single functions (TV - static) & 4/16 (9/16) & 12/16 (16/16) & 16/16 (16/16) & 16/16 (16/16) & 0.0115 \\
+RQ2, no TF - TF (non-inferiority) & 24/32 (32/32) & 32/32 (32/32) & 32/32 (32/32) & 32/32 (32/32) & 0.0082 \\
+RQ2, no TF - TF (equivalence) & 5/32 (10/32) & 29/32 (29/32) & 32/32 (32/32) & 32/32 (32/32) & 0.0120 \\
+Population 5 - 10 (S1) & 1/2 (1/2) & 2/2 (2/2) & 2/2 (2/2) & 2/2 (2/2) & 0.0054 \\
+BKMA-SV1 - other algorithms & 0/4 (1/4) & 2/4 (4/4) & 3/4 (4/4) & 4/4 (4/4) & 0.0169 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize Number of comparisons whose 90\% t-interval of the mean per-dataset test-accuracy difference (n = 27 datasets, each the mean of 30 paired runs) lies inside $\pm$margin (equivalence, two one-sided tests at alpha = 0.05), or above -margin (non-inferiority of no TF). In parentheses: the same count with the 90\% Hodges-Lehmann interval of the Wilcoxon signed-rank test, a robustness check for skewed differences. Max \textbar{}bound\textbar{}: smallest margin at which every comparison of the row passes (t-interval). The paper uses $\pm$0.01 and the t-interval.}
+\end{table*}

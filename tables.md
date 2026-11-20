@@ -169,22 +169,22 @@ V4 / TVV4 & $\left|\frac{2}{\pi}\arctan\left(\frac{\pi}{2}d\right)\right|$ & $\l
 
 ## TV minus static (same rule), Wilcoxon over per-dataset means
 
-| Subset | Rule | Family | ΔTest | Wins | p_Holm | ΔVal | Wins  | p_Holm  |
-|---|---|---|---|---|---|---|---|---|
-| All (27) | Standard | S | -0.0006 | 16/27 | 1.000 | -0.0017 | 7/27 | 0.124 |
-| All (27) | Standard | V | -0.0013 | 10/27 | 1.000 | -0.0017 | 14/27 | 1.000 |
-| All (27) | Elitist | S | +0.0030 | 16/27 | 1.000 | +0.0025 | 16/27 | 1.000 |
-| All (27) | Elitist | V | +0.0051 | 22/27 | **0.007** | +0.0053 | 21/27 | **0.021** |
-| Non-tuning (23) | Standard | S | +0.0004 | 14/23 | 1.000 | -0.0009 | 6/23 | 0.439 |
-| Non-tuning (23) | Standard | V | -0.0015 | 8/23 | 1.000 | -0.0018 | 13/23 | 1.000 |
-| Non-tuning (23) | Elitist | S | +0.0013 | 13/23 | 1.000 | +0.0013 | 13/23 | 1.000 |
-| Non-tuning (23) | Elitist | V | +0.0043 | 18/23 | **0.048** | +0.0045 | 18/23 | 0.071 |
-| High-dim (8) | Standard | S | -0.0005 | 2/8 | 1.000 | -0.0010 | 2/8 | 1.000 |
-| High-dim (8) | Standard | V | -0.0070 | 1/8 | 0.141 | -0.0069 | 1/8 | 0.109 |
-| High-dim (8) | Elitist | S | -0.0038 | 2/8 | 1.000 | -0.0054 | 0/8 | 0.062 |
-| High-dim (8) | Elitist | V | +0.0031 | 5/8 | 1.000 | -0.0017 | 3/8 | 1.000 |
+| Subset | Rule | Family | ΔTest | 90% CI | Wins | p_Holm | ΔVal | Wins  | p_Holm  |
+|---|---|---|---|---|---|---|---|---|---|
+| All (27) | Standard | S | -0.0006 | [-0.0028, +0.0016]* | 16/27 | 1.000 | -0.0017 | 7/27 | 0.124 |
+| All (27) | Standard | V | -0.0013 | [-0.0038, +0.0012]* | 10/27 | 1.000 | -0.0017 | 14/27 | 1.000 |
+| All (27) | Elitist | S | +0.0030 | [-0.0014, +0.0075]* | 16/27 | 1.000 | +0.0025 | 16/27 | 1.000 |
+| All (27) | Elitist | V | +0.0051 | [+0.0016, +0.0086]* | 22/27 | **0.007** | +0.0053 | 21/27 | **0.021** |
+| Non-tuning (23) | Standard | S | +0.0004 | [-0.0015, +0.0022]* | 14/23 | 1.000 | -0.0009 | 6/23 | 0.439 |
+| Non-tuning (23) | Standard | V | -0.0015 | [-0.0043, +0.0012]* | 8/23 | 1.000 | -0.0018 | 13/23 | 1.000 |
+| Non-tuning (23) | Elitist | S | +0.0013 | [-0.0027, +0.0054]* | 13/23 | 1.000 | +0.0013 | 13/23 | 1.000 |
+| Non-tuning (23) | Elitist | V | +0.0043 | [+0.0006, +0.0080]* | 18/23 | **0.048** | +0.0045 | 18/23 | 0.071 |
+| High-dim (8) | Standard | S | -0.0005 | [-0.0016, +0.0006]* | 2/8 | 1.000 | -0.0010 | 2/8 | 1.000 |
+| High-dim (8) | Standard | V | -0.0070 | [-0.0112, -0.0028] | 1/8 | 0.141 | -0.0069 | 1/8 | 0.109 |
+| High-dim (8) | Elitist | S | -0.0038 | [-0.0106, +0.0030] | 2/8 | 1.000 | -0.0054 | 0/8 | 0.062 |
+| High-dim (8) | Elitist | V | +0.0031 | [-0.0009, +0.0071]* | 5/8 | 1.000 | -0.0017 | 3/8 | 1.000 |
 
-Mean over k = 1-4 of TVk - static k per dataset, 30 runs. Holm over the 8 tests (2 rules x 2 families x test/val) within each subset. Bold: p_Holm < 0.05.
+Mean over k = 1-4 of TVk - static k per dataset, 30 runs. Holm over the 8 tests (2 rules x 2 families x test/val) within each subset. Bold: p_Holm < 0.05. 90% CI: t-interval of the mean test difference over datasets; *: inside ±0.01, i.e. equivalent within ±0.01 by two one-sided tests at alpha = 0.05.
 
 ```latex
 \begin{table*}[!t]
@@ -192,25 +192,25 @@ Mean over k = 1-4 of TVk - static k per dataset, 30 runs. Holm over the 8 tests 
 \scriptsize
 \caption{TV minus static (same rule), Wilcoxon over per-dataset means}
 \label{tab:rq1}
-\begin{tabular}{lllrrrrrr}
+\begin{tabular}{lllrrrrrrr}
 \toprule
-Subset & Rule & Family & $\Delta$Test & Wins & p\_Holm & $\Delta$Val & Wins  & p\_Holm  \\
+Subset & Rule & Family & $\Delta$Test & 90\% CI & Wins & p\_Holm & $\Delta$Val & Wins  & p\_Holm  \\
 \midrule
-All (27) & Standard & S & -0.0006 & 16/27 & 1.000 & -0.0017 & 7/27 & 0.124 \\
-All (27) & Standard & V & -0.0013 & 10/27 & 1.000 & -0.0017 & 14/27 & 1.000 \\
-All (27) & Elitist & S & +0.0030 & 16/27 & 1.000 & +0.0025 & 16/27 & 1.000 \\
-All (27) & Elitist & V & +0.0051 & 22/27 & \textbf{0.007} & +0.0053 & 21/27 & \textbf{0.021} \\
-Non-tuning (23) & Standard & S & +0.0004 & 14/23 & 1.000 & -0.0009 & 6/23 & 0.439 \\
-Non-tuning (23) & Standard & V & -0.0015 & 8/23 & 1.000 & -0.0018 & 13/23 & 1.000 \\
-Non-tuning (23) & Elitist & S & +0.0013 & 13/23 & 1.000 & +0.0013 & 13/23 & 1.000 \\
-Non-tuning (23) & Elitist & V & +0.0043 & 18/23 & \textbf{0.048} & +0.0045 & 18/23 & 0.071 \\
-High-dim (8) & Standard & S & -0.0005 & 2/8 & 1.000 & -0.0010 & 2/8 & 1.000 \\
-High-dim (8) & Standard & V & -0.0070 & 1/8 & 0.141 & -0.0069 & 1/8 & 0.109 \\
-High-dim (8) & Elitist & S & -0.0038 & 2/8 & 1.000 & -0.0054 & 0/8 & 0.062 \\
-High-dim (8) & Elitist & V & +0.0031 & 5/8 & 1.000 & -0.0017 & 3/8 & 1.000 \\
+All (27) & Standard & S & -0.0006 & [-0.0028, +0.0016]* & 16/27 & 1.000 & -0.0017 & 7/27 & 0.124 \\
+All (27) & Standard & V & -0.0013 & [-0.0038, +0.0012]* & 10/27 & 1.000 & -0.0017 & 14/27 & 1.000 \\
+All (27) & Elitist & S & +0.0030 & [-0.0014, +0.0075]* & 16/27 & 1.000 & +0.0025 & 16/27 & 1.000 \\
+All (27) & Elitist & V & +0.0051 & [+0.0016, +0.0086]* & 22/27 & \textbf{0.007} & +0.0053 & 21/27 & \textbf{0.021} \\
+Non-tuning (23) & Standard & S & +0.0004 & [-0.0015, +0.0022]* & 14/23 & 1.000 & -0.0009 & 6/23 & 0.439 \\
+Non-tuning (23) & Standard & V & -0.0015 & [-0.0043, +0.0012]* & 8/23 & 1.000 & -0.0018 & 13/23 & 1.000 \\
+Non-tuning (23) & Elitist & S & +0.0013 & [-0.0027, +0.0054]* & 13/23 & 1.000 & +0.0013 & 13/23 & 1.000 \\
+Non-tuning (23) & Elitist & V & +0.0043 & [+0.0006, +0.0080]* & 18/23 & \textbf{0.048} & +0.0045 & 18/23 & 0.071 \\
+High-dim (8) & Standard & S & -0.0005 & [-0.0016, +0.0006]* & 2/8 & 1.000 & -0.0010 & 2/8 & 1.000 \\
+High-dim (8) & Standard & V & -0.0070 & [-0.0112, -0.0028] & 1/8 & 0.141 & -0.0069 & 1/8 & 0.109 \\
+High-dim (8) & Elitist & S & -0.0038 & [-0.0106, +0.0030] & 2/8 & 1.000 & -0.0054 & 0/8 & 0.062 \\
+High-dim (8) & Elitist & V & +0.0031 & [-0.0009, +0.0071]* & 5/8 & 1.000 & -0.0017 & 3/8 & 1.000 \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\scriptsize Mean over k = 1-4 of TVk - static k per dataset, 30 runs. Holm over the 8 tests (2 rules x 2 families x test/val) within each subset. Bold: p\_Holm $<$ 0.05.}
+\par\smallskip\parbox{\linewidth}{\scriptsize Mean over k = 1-4 of TVk - static k per dataset, 30 runs. Holm over the 8 tests (2 rules x 2 families x test/val) within each subset. Bold: p\_Holm $<$ 0.05. 90\% CI: t-interval of the mean test difference over datasets; *: inside $\pm$0.01, i.e. equivalent within $\pm$0.01 by two one-sided tests at alpha = 0.05.}
 \end{table*}
 ```
 
@@ -595,58 +595,59 @@ TVV4 & 0.7855 & 9.19 & 0.7864 & 7.87 \\
 
 ## Ablation without transfer function: no TF minus each TF (same rule)
 
-| TF | Sta. ΔTest | Sta. p_Holm | Sta. ΔVal | Sta. p_Holm  | Sta. ΔFrac | Eli. ΔTest | Eli. p_Holm | Eli. ΔVal | Eli. p_Holm  | Eli. ΔFrac |
+| TF | Sta. ΔTest (low) | Sta. p_Holm | Sta. ΔVal | Sta. p_Holm  | Sta. ΔFrac | Eli. ΔTest (low) | Eli. p_Holm | Eli. ΔVal | Eli. p_Holm  | Eli. ΔFrac |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S1 | +0.0048 | 1.000 | +0.0273 | **0.024** | -0.254 | -0.0002 | 1.000 | -0.0006 | 1.000 | -0.016 |
-| S2 | +0.0036 | 1.000 | +0.0271 | **0.008** | -0.237 | +0.0039 | 1.000 | +0.0020 | 1.000 | -0.012 |
-| S3 | +0.0031 | 1.000 | +0.0267 | **0.016** | -0.224 | +0.0050 | 1.000 | +0.0034 | 1.000 | -0.003 |
-| S4 | +0.0034 | 1.000 | +0.0279 | **0.002** | -0.219 | +0.0045 | 1.000 | +0.0032 | 1.000 | +0.003 |
-| TVS1 | +0.0062 | 1.000 | +0.0300 | **0.001** | -0.306 | +0.0005 | 1.000 | +0.0015 | 1.000 | -0.059 |
-| TVS2 | +0.0045 | 1.000 | +0.0294 | **<0.001** | -0.278 | -0.0014 | 1.000 | -0.0017 | 1.000 | -0.037 |
-| TVS3 | +0.0032 | 1.000 | +0.0282 | **0.025** | -0.266 | +0.0010 | 1.000 | -0.0013 | 1.000 | -0.028 |
-| TVS4 | +0.0031 | 1.000 | +0.0282 | **0.004** | -0.254 | +0.0010 | 1.000 | -0.0008 | 1.000 | -0.020 |
-| V1 | -0.0024 | 1.000 | +0.0010 | 1.000 | -0.000 | +0.0044 | 1.000 | +0.0026 | 1.000 | +0.009 |
-| V2 | +0.0003 | 1.000 | +0.0021 | 0.483 | +0.001 | +0.0043 | 1.000 | +0.0045 | **0.005** | +0.014 |
-| V3 | +0.0006 | 1.000 | +0.0014 | 0.543 | -0.002 | +0.0037 | 1.000 | +0.0051 | **0.004** | +0.015 |
-| V4 | +0.0017 | 1.000 | +0.0048 | **0.003** | +0.010 | +0.0056 | 1.000 | +0.0066 | **0.029** | +0.019 |
-| TVV1 | -0.0006 | 1.000 | +0.0013 | 1.000 | -0.072 | -0.0014 | 1.000 | -0.0032 | 1.000 | -0.021 |
-| TVV2 | -0.0001 | 1.000 | +0.0037 | 0.993 | -0.052 | -0.0005 | 1.000 | -0.0032 | 0.950 | -0.007 |
-| TVV3 | +0.0014 | 1.000 | +0.0044 | 0.071 | -0.034 | -0.0015 | 1.000 | +0.0009 | 1.000 | -0.017 |
-| TVV4 | +0.0045 | 0.911 | +0.0068 | **<0.001** | -0.022 | +0.0011 | 1.000 | +0.0032 | 0.085 | -0.005 |
+| S1 | +0.0048 (-0.0012) | 1.000 | +0.0273 | **0.024** | -0.254 | -0.0002 (-0.0056) | 1.000 | -0.0006 | 1.000 | -0.016 |
+| S2 | +0.0036 (-0.0023) | 1.000 | +0.0271 | **0.008** | -0.237 | +0.0039 (-0.0006) | 1.000 | +0.0020 | 1.000 | -0.012 |
+| S3 | +0.0031 (-0.0030) | 1.000 | +0.0267 | **0.016** | -0.224 | +0.0050 (-0.0000) | 1.000 | +0.0034 | 1.000 | -0.003 |
+| S4 | +0.0034 (-0.0011) | 1.000 | +0.0279 | **0.002** | -0.219 | +0.0045 (-0.0006) | 1.000 | +0.0032 | 1.000 | +0.003 |
+| TVS1 | +0.0062 (+0.0005) | 1.000 | +0.0300 | **0.001** | -0.306 | +0.0005 (-0.0057) | 1.000 | +0.0015 | 1.000 | -0.059 |
+| TVS2 | +0.0045 (-0.0009) | 1.000 | +0.0294 | **<0.001** | -0.278 | -0.0014 (-0.0082) | 1.000 | -0.0017 | 1.000 | -0.037 |
+| TVS3 | +0.0032 (-0.0025) | 1.000 | +0.0282 | **0.025** | -0.266 | +0.0010 (-0.0046) | 1.000 | -0.0013 | 1.000 | -0.028 |
+| TVS4 | +0.0031 (-0.0019) | 1.000 | +0.0282 | **0.004** | -0.254 | +0.0010 (-0.0057) | 1.000 | -0.0008 | 1.000 | -0.020 |
+| V1 | -0.0024 (-0.0060) | 1.000 | +0.0010 | 1.000 | -0.000 | +0.0044 (-0.0005) | 1.000 | +0.0026 | 1.000 | +0.009 |
+| V2 | +0.0003 (-0.0030) | 1.000 | +0.0021 | 0.483 | +0.001 | +0.0043 (+0.0003) | 1.000 | +0.0045 | **0.005** | +0.014 |
+| V3 | +0.0006 (-0.0031) | 1.000 | +0.0014 | 0.543 | -0.002 | +0.0037 (-0.0006) | 1.000 | +0.0051 | **0.004** | +0.015 |
+| V4 | +0.0017 (-0.0024) | 1.000 | +0.0048 | **0.003** | +0.010 | +0.0056 (+0.0002) | 1.000 | +0.0066 | **0.029** | +0.019 |
+| TVV1 | -0.0006 (-0.0047) | 1.000 | +0.0013 | 1.000 | -0.072 | -0.0014 (-0.0061) | 1.000 | -0.0032 | 1.000 | -0.021 |
+| TVV2 | -0.0001 (-0.0033) | 1.000 | +0.0037 | 0.993 | -0.052 | -0.0005 (-0.0055) | 1.000 | -0.0032 | 0.950 | -0.007 |
+| TVV3 | +0.0014 (-0.0016) | 1.000 | +0.0044 | 0.071 | -0.034 | -0.0015 (-0.0055) | 1.000 | +0.0009 | 1.000 | -0.017 |
+| TVV4 | +0.0045 (-0.0005) | 0.911 | +0.0068 | **<0.001** | -0.022 | +0.0011 (-0.0032) | 1.000 | +0.0032 | 0.085 | -0.005 |
 | No TF (abs.) | 0.7901 |  | 0.8681 |  | 0.267 | 0.7875 |  | 0.8638 |  | 0.247 |
 
-No TF: the position in [0, 1] is used directly as the bit probability, T(d) = d, with the same rule. Δ = no TF - TF, mean over 27 datasets of per-dataset means (30 paired runs, seeds 30-59). Wilcoxon over per-dataset means; Holm over the 32 tests (16 TFs x test/val) of each rule. Frac = |S|/|T|. Last row: absolute values of no TF. Bold: p_Holm < 0.05.
+No TF: the position in [0, 1] is used directly as the bit probability, T(d) = d, with the same rule. Δ = no TF - TF, mean over 27 datasets of per-dataset means (30 paired runs, seeds 30-59). Wilcoxon over per-dataset means; Holm over the 32 tests (16 TFs x test/val) of each rule. Frac = |S|/|T|. Last row: absolute values of no TF. Bold: p_Holm < 0.05. (low): lower end of the 90% t-interval of ΔTest over datasets; above -0.01 means no TF is not worse than that TF by more than 0.01 (one-sided test at alpha = 0.05).
 
 ```latex
 \begin{table*}[!t]
 \centering
 \scriptsize
+\setlength{\tabcolsep}{4pt}
 \caption{Ablation without transfer function: no TF minus each TF (same rule)}
 \label{tab:ablation_id}
 \begin{tabular}{lrrrrrrrrrr}
 \toprule
-TF & Sta. $\Delta$Test & Sta. p\_Holm & Sta. $\Delta$Val & Sta. p\_Holm  & Sta. $\Delta$Frac & Eli. $\Delta$Test & Eli. p\_Holm & Eli. $\Delta$Val & Eli. p\_Holm  & Eli. $\Delta$Frac \\
+TF & Sta. $\Delta$Test (low) & Sta. p\_Holm & Sta. $\Delta$Val & Sta. p\_Holm  & Sta. $\Delta$Frac & Eli. $\Delta$Test (low) & Eli. p\_Holm & Eli. $\Delta$Val & Eli. p\_Holm  & Eli. $\Delta$Frac \\
 \midrule
-S1 & +0.0048 & 1.000 & +0.0273 & \textbf{0.024} & -0.254 & -0.0002 & 1.000 & -0.0006 & 1.000 & -0.016 \\
-S2 & +0.0036 & 1.000 & +0.0271 & \textbf{0.008} & -0.237 & +0.0039 & 1.000 & +0.0020 & 1.000 & -0.012 \\
-S3 & +0.0031 & 1.000 & +0.0267 & \textbf{0.016} & -0.224 & +0.0050 & 1.000 & +0.0034 & 1.000 & -0.003 \\
-S4 & +0.0034 & 1.000 & +0.0279 & \textbf{0.002} & -0.219 & +0.0045 & 1.000 & +0.0032 & 1.000 & +0.003 \\
-TVS1 & +0.0062 & 1.000 & +0.0300 & \textbf{0.001} & -0.306 & +0.0005 & 1.000 & +0.0015 & 1.000 & -0.059 \\
-TVS2 & +0.0045 & 1.000 & +0.0294 & \textbf{$<$0.001} & -0.278 & -0.0014 & 1.000 & -0.0017 & 1.000 & -0.037 \\
-TVS3 & +0.0032 & 1.000 & +0.0282 & \textbf{0.025} & -0.266 & +0.0010 & 1.000 & -0.0013 & 1.000 & -0.028 \\
-TVS4 & +0.0031 & 1.000 & +0.0282 & \textbf{0.004} & -0.254 & +0.0010 & 1.000 & -0.0008 & 1.000 & -0.020 \\
-V1 & -0.0024 & 1.000 & +0.0010 & 1.000 & -0.000 & +0.0044 & 1.000 & +0.0026 & 1.000 & +0.009 \\
-V2 & +0.0003 & 1.000 & +0.0021 & 0.483 & +0.001 & +0.0043 & 1.000 & +0.0045 & \textbf{0.005} & +0.014 \\
-V3 & +0.0006 & 1.000 & +0.0014 & 0.543 & -0.002 & +0.0037 & 1.000 & +0.0051 & \textbf{0.004} & +0.015 \\
-V4 & +0.0017 & 1.000 & +0.0048 & \textbf{0.003} & +0.010 & +0.0056 & 1.000 & +0.0066 & \textbf{0.029} & +0.019 \\
-TVV1 & -0.0006 & 1.000 & +0.0013 & 1.000 & -0.072 & -0.0014 & 1.000 & -0.0032 & 1.000 & -0.021 \\
-TVV2 & -0.0001 & 1.000 & +0.0037 & 0.993 & -0.052 & -0.0005 & 1.000 & -0.0032 & 0.950 & -0.007 \\
-TVV3 & +0.0014 & 1.000 & +0.0044 & 0.071 & -0.034 & -0.0015 & 1.000 & +0.0009 & 1.000 & -0.017 \\
-TVV4 & +0.0045 & 0.911 & +0.0068 & \textbf{$<$0.001} & -0.022 & +0.0011 & 1.000 & +0.0032 & 0.085 & -0.005 \\
+S1 & +0.0048 (-0.0012) & 1.000 & +0.0273 & \textbf{0.024} & -0.254 & -0.0002 (-0.0056) & 1.000 & -0.0006 & 1.000 & -0.016 \\
+S2 & +0.0036 (-0.0023) & 1.000 & +0.0271 & \textbf{0.008} & -0.237 & +0.0039 (-0.0006) & 1.000 & +0.0020 & 1.000 & -0.012 \\
+S3 & +0.0031 (-0.0030) & 1.000 & +0.0267 & \textbf{0.016} & -0.224 & +0.0050 (-0.0000) & 1.000 & +0.0034 & 1.000 & -0.003 \\
+S4 & +0.0034 (-0.0011) & 1.000 & +0.0279 & \textbf{0.002} & -0.219 & +0.0045 (-0.0006) & 1.000 & +0.0032 & 1.000 & +0.003 \\
+TVS1 & +0.0062 (+0.0005) & 1.000 & +0.0300 & \textbf{0.001} & -0.306 & +0.0005 (-0.0057) & 1.000 & +0.0015 & 1.000 & -0.059 \\
+TVS2 & +0.0045 (-0.0009) & 1.000 & +0.0294 & \textbf{$<$0.001} & -0.278 & -0.0014 (-0.0082) & 1.000 & -0.0017 & 1.000 & -0.037 \\
+TVS3 & +0.0032 (-0.0025) & 1.000 & +0.0282 & \textbf{0.025} & -0.266 & +0.0010 (-0.0046) & 1.000 & -0.0013 & 1.000 & -0.028 \\
+TVS4 & +0.0031 (-0.0019) & 1.000 & +0.0282 & \textbf{0.004} & -0.254 & +0.0010 (-0.0057) & 1.000 & -0.0008 & 1.000 & -0.020 \\
+V1 & -0.0024 (-0.0060) & 1.000 & +0.0010 & 1.000 & -0.000 & +0.0044 (-0.0005) & 1.000 & +0.0026 & 1.000 & +0.009 \\
+V2 & +0.0003 (-0.0030) & 1.000 & +0.0021 & 0.483 & +0.001 & +0.0043 (+0.0003) & 1.000 & +0.0045 & \textbf{0.005} & +0.014 \\
+V3 & +0.0006 (-0.0031) & 1.000 & +0.0014 & 0.543 & -0.002 & +0.0037 (-0.0006) & 1.000 & +0.0051 & \textbf{0.004} & +0.015 \\
+V4 & +0.0017 (-0.0024) & 1.000 & +0.0048 & \textbf{0.003} & +0.010 & +0.0056 (+0.0002) & 1.000 & +0.0066 & \textbf{0.029} & +0.019 \\
+TVV1 & -0.0006 (-0.0047) & 1.000 & +0.0013 & 1.000 & -0.072 & -0.0014 (-0.0061) & 1.000 & -0.0032 & 1.000 & -0.021 \\
+TVV2 & -0.0001 (-0.0033) & 1.000 & +0.0037 & 0.993 & -0.052 & -0.0005 (-0.0055) & 1.000 & -0.0032 & 0.950 & -0.007 \\
+TVV3 & +0.0014 (-0.0016) & 1.000 & +0.0044 & 0.071 & -0.034 & -0.0015 (-0.0055) & 1.000 & +0.0009 & 1.000 & -0.017 \\
+TVV4 & +0.0045 (-0.0005) & 0.911 & +0.0068 & \textbf{$<$0.001} & -0.022 & +0.0011 (-0.0032) & 1.000 & +0.0032 & 0.085 & -0.005 \\
 No TF (abs.) & 0.7901 &  & 0.8681 &  & 0.267 & 0.7875 &  & 0.8638 &  & 0.247 \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\scriptsize No TF: the position in [0, 1] is used directly as the bit probability, T(d) = d, with the same rule. $\Delta$ = no TF - TF, mean over 27 datasets of per-dataset means (30 paired runs, seeds 30-59). Wilcoxon over per-dataset means; Holm over the 32 tests (16 TFs x test/val) of each rule. Frac = \textbar{}S\textbar{}/\textbar{}T\textbar{}. Last row: absolute values of no TF. Bold: p\_Holm $<$ 0.05.}
+\par\smallskip\parbox{\linewidth}{\scriptsize No TF: the position in [0, 1] is used directly as the bit probability, T(d) = d, with the same rule. $\Delta$ = no TF - TF, mean over 27 datasets of per-dataset means (30 paired runs, seeds 30-59). Wilcoxon over per-dataset means; Holm over the 32 tests (16 TFs x test/val) of each rule. Frac = \textbar{}S\textbar{}/\textbar{}T\textbar{}. Last row: absolute values of no TF. Bold: p\_Holm $<$ 0.05. (low): lower end of the 90\% t-interval of $\Delta$Test over datasets; above -0.01 means no TF is not worse than that TF by more than 0.01 (one-sided test at alpha = 0.05).}
 \end{table*}
 ```
 
@@ -685,8 +686,9 @@ No TF (abs.) & 0.7901 &  & 0.8681 &  & 0.267 & 0.7875 &  & 0.8638 &  & 0.247 \\
 | Avg. rank | 2.80 |  | 3.00 |  | 2.69 |  | 3.31 |  | 3.20 |  |  |
 | W/T/L of SV1 |  |  | 15/1/11 |  | 13/0/14 |  | 15/0/12 |  | 16/0/11 |  |  |
 | p_Holm |  |  | 1.000 |  | 1.000 |  | 1.000 |  | 1.000 |  |  |
+| 90% CI |  |  | [-0.0169, +0.0090] |  | [-0.0083, +0.0038]* |  | [-0.0096, +0.0049]* |  | [-0.0109, +0.0093] |  |  |
 
-Mean of 30 runs (seeds 30-59), same splits and fitness; budget 1000 evaluations (BKMA about 1210 fitness calls by its own counter, the others exactly 1000). BKMA-SV1 (Standard, V1) was chosen as the BKMA representative by validation accuracy on seeds 30-44. p_Holm: Wilcoxon over per-dataset means of all 30 runs, Holm over 4; restricted to the held-out seeds 45-59 it is BPSO 1.000, BGWO 1.000, BHHO-TV4 1.000, BDA-TVS3 1.000. Friedman over the five algorithms p = 0.549. Bold: best accuracy. t(s): mean wall time per run on Kaggle CPU (4 vCPU, Intel Xeon @ 2.2 GHz); ‡ BKMA runs of seeds 30-44 on AMD EPYC 7B12, so BKMA time there is not comparable.
+Mean of 30 runs (seeds 30-59), same splits and fitness; budget 1000 evaluations (BKMA about 1210 fitness calls by its own counter, the others exactly 1000). BKMA-SV1 (Standard, V1) was chosen as the BKMA representative by validation accuracy on seeds 30-44. p_Holm: Wilcoxon over per-dataset means of all 30 runs, Holm over 4; restricted to the held-out seeds 45-59 it is BPSO 1.000, BGWO 1.000, BHHO-TV4 1.000, BDA-TVS3 1.000. Friedman over the five algorithms p = 0.549. 90% CI: t-interval of the mean difference SV1 - algorithm over datasets; *: inside ±0.01 (equivalent by two one-sided tests at alpha = 0.05). Bold: best accuracy. t(s): mean wall time per run on Kaggle CPU (4 vCPU, Intel Xeon @ 2.2 GHz); ‡ BKMA runs of seeds 30-44 on AMD EPYC 7B12, so BKMA time there is not comparable.
 
 ```latex
 \begin{table*}[!t]
@@ -731,20 +733,21 @@ Mean & 0.7925 &  & 0.7964 &  & 0.7947 &  & 0.7948 &  & 0.7933 &  & 0.7746 \\
 Avg. rank & 2.80 &  & 3.00 &  & 2.69 &  & 3.31 &  & 3.20 &  &  \\
 W/T/L of SV1 &  &  & 15/1/11 &  & 13/0/14 &  & 15/0/12 &  & 16/0/11 &  &  \\
 p\_Holm &  &  & 1.000 &  & 1.000 &  & 1.000 &  & 1.000 &  &  \\
+90\% CI &  &  & [-0.0169, +0.0090] &  & [-0.0083, +0.0038]* &  & [-0.0096, +0.0049]* &  & [-0.0109, +0.0093] &  &  \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\scriptsize Mean of 30 runs (seeds 30-59), same splits and fitness; budget 1000 evaluations (BKMA about 1210 fitness calls by its own counter, the others exactly 1000). BKMA-SV1 (Standard, V1) was chosen as the BKMA representative by validation accuracy on seeds 30-44. p\_Holm: Wilcoxon over per-dataset means of all 30 runs, Holm over 4; restricted to the held-out seeds 45-59 it is BPSO 1.000, BGWO 1.000, BHHO-TV4 1.000, BDA-TVS3 1.000. Friedman over the five algorithms p = 0.549. Bold: best accuracy. t(s): mean wall time per run on Kaggle CPU (4 vCPU, Intel Xeon @ 2.2 GHz); $^\ddagger$ BKMA runs of seeds 30-44 on AMD EPYC 7B12, so BKMA time there is not comparable.}
+\par\smallskip\parbox{\linewidth}{\scriptsize Mean of 30 runs (seeds 30-59), same splits and fitness; budget 1000 evaluations (BKMA about 1210 fitness calls by its own counter, the others exactly 1000). BKMA-SV1 (Standard, V1) was chosen as the BKMA representative by validation accuracy on seeds 30-44. p\_Holm: Wilcoxon over per-dataset means of all 30 runs, Holm over 4; restricted to the held-out seeds 45-59 it is BPSO 1.000, BGWO 1.000, BHHO-TV4 1.000, BDA-TVS3 1.000. Friedman over the five algorithms p = 0.549. 90\% CI: t-interval of the mean difference SV1 - algorithm over datasets; *: inside $\pm$0.01 (equivalent by two one-sided tests at alpha = 0.05). Bold: best accuracy. t(s): mean wall time per run on Kaggle CPU (4 vCPU, Intel Xeon @ 2.2 GHz); $^\ddagger$ BKMA runs of seeds 30-44 on AMD EPYC 7B12, so BKMA time there is not comparable.}
 \end{table*}
 ```
 
 ## BKMA as written (population 10, stage 1) vs the population-5 setup
 
-| BKMA | Pop 10 (BKMA) | Pop 5 | Δ (5 - 10) | p_Holm | SV1 - BKMA | W/T/L | p_Holm  | Frac |
-|---|---|---|---|---|---|---|---|---|
-| SS1 | 0.7861 | 0.7853 | -0.0008 | 0.281 | +0.0064 | 18/0/9 | **0.034** | 0.512 |
-| ES1 | 0.7864 | 0.7877 | +0.0013 | 0.281 | +0.0061 | 18/1/8 | **0.010** | 0.252 |
+| BKMA | Pop 10 (BKMA) | Pop 5 | Δ (5 - 10) | 90% CI | p_Holm | SV1 - BKMA | W/T/L | p_Holm  | Frac |
+|---|---|---|---|---|---|---|---|---|---|
+| SS1 | 0.7861 | 0.7853 | -0.0008 | [-0.0032, +0.0016]* | 0.281 | +0.0064 | 18/0/9 | **0.034** | 0.512 |
+| ES1 | 0.7864 | 0.7877 | +0.0013 | [-0.0029, +0.0054]* | 0.281 | +0.0061 | 18/1/8 | **0.010** | 0.252 |
 
-Test accuracy, mean over 27 datasets of 30 runs (seeds 30-59). Pop 10 (BKMA): S1 with population 10 x 100 generations, stage 1 only, as in the BKMA paper; Pop 5: our setup with the same TF and rule. Wilcoxon over per-dataset means, Holm over the 2 rules in each comparison. Frac: fraction of selected features |S|/|T| of BKMA (pop 10). Against the four competitors of the comparison table, the smallest p_Holm (over 4) is 0.262 for SS1 and 0.136 for ES1. BKMA (pop 10) ran on AMD EPYC 7B12.
+Test accuracy, mean over 27 datasets of 30 runs (seeds 30-59). Pop 10 (BKMA): S1 with population 10 x 100 generations, stage 1 only, as in the BKMA paper; Pop 5: our setup with the same TF and rule. Wilcoxon over per-dataset means, Holm over the 2 rules in each comparison. 90% CI: t-interval of Δ (5 - 10) over datasets; *: inside ±0.01 (equivalent by two one-sided tests at alpha = 0.05). Frac: fraction of selected features |S|/|T| of BKMA (pop 10). Against the four competitors of the comparison table, the smallest p_Holm (over 4) is 0.262 for SS1 and 0.136 for ES1. BKMA (pop 10) ran on AMD EPYC 7B12.
 
 ```latex
 \begin{table*}[!t]
@@ -752,15 +755,15 @@ Test accuracy, mean over 27 datasets of 30 runs (seeds 30-59). Pop 10 (BKMA): S1
 \scriptsize
 \caption{BKMA as written (population 10, stage 1) vs the population-5 setup}
 \label{tab:orig}
-\begin{tabular}{lrrrrrrrr}
+\begin{tabular}{lrrrrrrrrr}
 \toprule
-BKMA & Pop 10 (BKMA) & Pop 5 & $\Delta$ (5 - 10) & p\_Holm & SV1 - BKMA & W/T/L & p\_Holm  & Frac \\
+BKMA & Pop 10 (BKMA) & Pop 5 & $\Delta$ (5 - 10) & 90\% CI & p\_Holm & SV1 - BKMA & W/T/L & p\_Holm  & Frac \\
 \midrule
-SS1 & 0.7861 & 0.7853 & -0.0008 & 0.281 & +0.0064 & 18/0/9 & \textbf{0.034} & 0.512 \\
-ES1 & 0.7864 & 0.7877 & +0.0013 & 0.281 & +0.0061 & 18/1/8 & \textbf{0.010} & 0.252 \\
+SS1 & 0.7861 & 0.7853 & -0.0008 & [-0.0032, +0.0016]* & 0.281 & +0.0064 & 18/0/9 & \textbf{0.034} & 0.512 \\
+ES1 & 0.7864 & 0.7877 & +0.0013 & [-0.0029, +0.0054]* & 0.281 & +0.0061 & 18/1/8 & \textbf{0.010} & 0.252 \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\scriptsize Test accuracy, mean over 27 datasets of 30 runs (seeds 30-59). Pop 10 (BKMA): S1 with population 10 x 100 generations, stage 1 only, as in the BKMA paper; Pop 5: our setup with the same TF and rule. Wilcoxon over per-dataset means, Holm over the 2 rules in each comparison. Frac: fraction of selected features \textbar{}S\textbar{}/\textbar{}T\textbar{} of BKMA (pop 10). Against the four competitors of the comparison table, the smallest p\_Holm (over 4) is 0.262 for SS1 and 0.136 for ES1. BKMA (pop 10) ran on AMD EPYC 7B12.}
+\par\smallskip\parbox{\linewidth}{\scriptsize Test accuracy, mean over 27 datasets of 30 runs (seeds 30-59). Pop 10 (BKMA): S1 with population 10 x 100 generations, stage 1 only, as in the BKMA paper; Pop 5: our setup with the same TF and rule. Wilcoxon over per-dataset means, Holm over the 2 rules in each comparison. 90\% CI: t-interval of $\Delta$ (5 - 10) over datasets; *: inside $\pm$0.01 (equivalent by two one-sided tests at alpha = 0.05). Frac: fraction of selected features \textbar{}S\textbar{}/\textbar{}T\textbar{} of BKMA (pop 10). Against the four competitors of the comparison table, the smallest p\_Holm (over 4) is 0.262 for SS1 and 0.136 for ES1. BKMA (pop 10) ran on AMD EPYC 7B12.}
 \end{table*}
 ```
 
@@ -840,5 +843,40 @@ Mean & 0.268 & 0.444 & 0.249 & 0.210 & 0.461 \\
 \bottomrule
 \end{tabular}
 \par\smallskip\parbox{\linewidth}{\scriptsize Mean of 30 runs of \textbar{}S\textbar{}/\textbar{}T\textbar{} for the best mask. Bold: smallest subset.}
+\end{table*}
+```
+
+## Sensitivity of the equivalence conclusions to the margin
+
+| Comparison | ±0.005 | ±0.01 | ±0.015 | ±0.02 | Max |bound| |
+|---|---|---|---|---|---|
+| RQ1, rule x family (TV - static) | 2/4 (4/4) | 4/4 (4/4) | 4/4 (4/4) | 4/4 (4/4) | 0.0086 |
+| RQ1, single functions (TV - static) | 4/16 (9/16) | 12/16 (16/16) | 16/16 (16/16) | 16/16 (16/16) | 0.0115 |
+| RQ2, no TF - TF (non-inferiority) | 24/32 (32/32) | 32/32 (32/32) | 32/32 (32/32) | 32/32 (32/32) | 0.0082 |
+| RQ2, no TF - TF (equivalence) | 5/32 (10/32) | 29/32 (29/32) | 32/32 (32/32) | 32/32 (32/32) | 0.0120 |
+| Population 5 - 10 (S1) | 1/2 (1/2) | 2/2 (2/2) | 2/2 (2/2) | 2/2 (2/2) | 0.0054 |
+| BKMA-SV1 - other algorithms | 0/4 (1/4) | 2/4 (4/4) | 3/4 (4/4) | 4/4 (4/4) | 0.0169 |
+
+Number of comparisons whose 90% t-interval of the mean per-dataset test-accuracy difference (n = 27 datasets, each the mean of 30 paired runs) lies inside ±margin (equivalence, two one-sided tests at alpha = 0.05), or above -margin (non-inferiority of no TF). In parentheses: the same count with the 90% Hodges-Lehmann interval of the Wilcoxon signed-rank test, a robustness check for skewed differences. Max |bound|: smallest margin at which every comparison of the row passes (t-interval). The paper uses ±0.01 and the t-interval.
+
+```latex
+\begin{table*}[!t]
+\centering
+\scriptsize
+\caption{Sensitivity of the equivalence conclusions to the margin}
+\label{tab:margins}
+\begin{tabular}{lrrrrr}
+\toprule
+Comparison & $\pm$0.005 & $\pm$0.01 & $\pm$0.015 & $\pm$0.02 & Max \textbar{}bound\textbar{} \\
+\midrule
+RQ1, rule x family (TV - static) & 2/4 (4/4) & 4/4 (4/4) & 4/4 (4/4) & 4/4 (4/4) & 0.0086 \\
+RQ1, single functions (TV - static) & 4/16 (9/16) & 12/16 (16/16) & 16/16 (16/16) & 16/16 (16/16) & 0.0115 \\
+RQ2, no TF - TF (non-inferiority) & 24/32 (32/32) & 32/32 (32/32) & 32/32 (32/32) & 32/32 (32/32) & 0.0082 \\
+RQ2, no TF - TF (equivalence) & 5/32 (10/32) & 29/32 (29/32) & 32/32 (32/32) & 32/32 (32/32) & 0.0120 \\
+Population 5 - 10 (S1) & 1/2 (1/2) & 2/2 (2/2) & 2/2 (2/2) & 2/2 (2/2) & 0.0054 \\
+BKMA-SV1 - other algorithms & 0/4 (1/4) & 2/4 (4/4) & 3/4 (4/4) & 4/4 (4/4) & 0.0169 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize Number of comparisons whose 90\% t-interval of the mean per-dataset test-accuracy difference (n = 27 datasets, each the mean of 30 paired runs) lies inside $\pm$margin (equivalence, two one-sided tests at alpha = 0.05), or above -margin (non-inferiority of no TF). In parentheses: the same count with the 90\% Hodges-Lehmann interval of the Wilcoxon signed-rank test, a robustness check for skewed differences. Max \textbar{}bound\textbar{}: smallest margin at which every comparison of the row passes (t-interval). The paper uses $\pm$0.01 and the t-interval.}
 \end{table*}
 ```

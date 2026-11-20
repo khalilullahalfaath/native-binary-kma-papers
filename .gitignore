@@ -7,3 +7,6 @@
 *.pdf
 # third-party template (copies of IEEEtran.cls/.bst live in each paper folder)
 ieeetran-template/
+
+# arXiv bundles (python make_arxiv.py <paper>)
+arxiv/

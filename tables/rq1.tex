@@ -3,23 +3,23 @@
 \scriptsize
 \caption{TV minus static (same rule), Wilcoxon over per-dataset means}
 \label{tab:rq1}
-\begin{tabular}{lllrrrrrr}
+\begin{tabular}{lllrrrrrrr}
 \toprule
-Subset & Rule & Family & $\Delta$Test & Wins & p\_Holm & $\Delta$Val & Wins  & p\_Holm  \\
+Subset & Rule & Family & $\Delta$Test & 90\% CI & Wins & p\_Holm & $\Delta$Val & Wins  & p\_Holm  \\
 \midrule
-All (27) & Standard & S & -0.0006 & 16/27 & 1.000 & -0.0017 & 7/27 & 0.124 \\
-All (27) & Standard & V & -0.0013 & 10/27 & 1.000 & -0.0017 & 14/27 & 1.000 \\
-All (27) & Elitist & S & +0.0030 & 16/27 & 1.000 & +0.0025 & 16/27 & 1.000 \\
-All (27) & Elitist & V & +0.0051 & 22/27 & \textbf{0.007} & +0.0053 & 21/27 & \textbf{0.021} \\
-Non-tuning (23) & Standard & S & +0.0004 & 14/23 & 1.000 & -0.0009 & 6/23 & 0.439 \\
-Non-tuning (23) & Standard & V & -0.0015 & 8/23 & 1.000 & -0.0018 & 13/23 & 1.000 \\
-Non-tuning (23) & Elitist & S & +0.0013 & 13/23 & 1.000 & +0.0013 & 13/23 & 1.000 \\
-Non-tuning (23) & Elitist & V & +0.0043 & 18/23 & \textbf{0.048} & +0.0045 & 18/23 & 0.071 \\
-High-dim (8) & Standard & S & -0.0005 & 2/8 & 1.000 & -0.0010 & 2/8 & 1.000 \\
-High-dim (8) & Standard & V & -0.0070 & 1/8 & 0.141 & -0.0069 & 1/8 & 0.109 \\
-High-dim (8) & Elitist & S & -0.0038 & 2/8 & 1.000 & -0.0054 & 0/8 & 0.062 \\
-High-dim (8) & Elitist & V & +0.0031 & 5/8 & 1.000 & -0.0017 & 3/8 & 1.000 \\
+All (27) & Standard & S & -0.0006 & [-0.0028, +0.0016]* & 16/27 & 1.000 & -0.0017 & 7/27 & 0.124 \\
+All (27) & Standard & V & -0.0013 & [-0.0038, +0.0012]* & 10/27 & 1.000 & -0.0017 & 14/27 & 1.000 \\
+All (27) & Elitist & S & +0.0030 & [-0.0014, +0.0075]* & 16/27 & 1.000 & +0.0025 & 16/27 & 1.000 \\
+All (27) & Elitist & V & +0.0051 & [+0.0016, +0.0086]* & 22/27 & \textbf{0.007} & +0.0053 & 21/27 & \textbf{0.021} \\
+Non-tuning (23) & Standard & S & +0.0004 & [-0.0015, +0.0022]* & 14/23 & 1.000 & -0.0009 & 6/23 & 0.439 \\
+Non-tuning (23) & Standard & V & -0.0015 & [-0.0043, +0.0012]* & 8/23 & 1.000 & -0.0018 & 13/23 & 1.000 \\
+Non-tuning (23) & Elitist & S & +0.0013 & [-0.0027, +0.0054]* & 13/23 & 1.000 & +0.0013 & 13/23 & 1.000 \\
+Non-tuning (23) & Elitist & V & +0.0043 & [+0.0006, +0.0080]* & 18/23 & \textbf{0.048} & +0.0045 & 18/23 & 0.071 \\
+High-dim (8) & Standard & S & -0.0005 & [-0.0016, +0.0006]* & 2/8 & 1.000 & -0.0010 & 2/8 & 1.000 \\
+High-dim (8) & Standard & V & -0.0070 & [-0.0112, -0.0028] & 1/8 & 0.141 & -0.0069 & 1/8 & 0.109 \\
+High-dim (8) & Elitist & S & -0.0038 & [-0.0106, +0.0030] & 2/8 & 1.000 & -0.0054 & 0/8 & 0.062 \\
+High-dim (8) & Elitist & V & +0.0031 & [-0.0009, +0.0071]* & 5/8 & 1.000 & -0.0017 & 3/8 & 1.000 \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\scriptsize Mean over k = 1-4 of TVk - static k per dataset, 30 runs. Holm over the 8 tests (2 rules x 2 families x test/val) within each subset. Bold: p\_Holm $<$ 0.05.}
+\par\smallskip\parbox{\linewidth}{\scriptsize Mean over k = 1-4 of TVk - static k per dataset, 30 runs. Holm over the 8 tests (2 rules x 2 families x test/val) within each subset. Bold: p\_Holm $<$ 0.05. 90\% CI: t-interval of the mean test difference over datasets; *: inside $\pm$0.01, i.e. equivalent within $\pm$0.01 by two one-sided tests at alpha = 0.05.}
 \end{table*}

@@ -17,7 +17,7 @@ for p in paths:
     m = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex, re.S)
     if not m:
         print(f"{p}: no abstract"); continue
-    body = re.sub(r"(?m)%.*$", "", m.group(1))               # comments
+    body = re.sub(r"(?m)(?<!\\)%.*$", "", m.group(1))              # comments (not \%)
     body = re.sub(r"\$[^$]*\$", "X", body)                    # math = one word
     body = re.sub(r"\\[a-zA-Z]+\*?(\[[^]]*\])?", " ", body)   # commands
     n = len(re.findall(r"[A-Za-z0-9][\w.,:;()'+\-–/]*", body.replace("~", " ")))

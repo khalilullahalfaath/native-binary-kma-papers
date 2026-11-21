@@ -1,0 +1,31 @@
+\begin{table*}[!t]
+\centering
+\scriptsize
+\caption{SCP and MKP: mean gap (\%) to the optimum (SCP) or best-known value (MKP), budget 1000 evaluations, 30 runs per instance}
+\label{tab:p2_cop}
+\begin{tabular}{lrrrr}
+\toprule
+Method (init) & SCP repair (45) & MKP repair (270) & SCP penalty (45) & MKP penalty (270) \\
+\midrule
+NBKMA (log) & 4.22 & 1.40 & 3232.40 & 14.12 \\
+NBKMA (unif.) & \textbf{3.09$^\ddagger$} & \textbf{1.23$^\ddagger$} & 4164.92 & 13.77$^\ddagger$ \\
+BKMA-SV1 (log) & 9.62$^\dagger$ & 1.65$^\dagger$ & -- & -- \\
+BKMA-SV1 (unif.) & 10.57$^\dagger$ & 1.64$^\dagger$ & -- & -- \\
+BKMA-ES1 (log) & 15.63$^\dagger$ & 1.99$^\dagger$ & -- & -- \\
+BKMA-ES1 (unif.) & 8.02$^\dagger$ & 1.85$^\dagger$ & -- & -- \\
+BPSO (log) & 11.73$^\dagger$ & 2.15$^\dagger$ & -- & -- \\
+BPSO (unif.) & 33.27$^\dagger$ & 4.10$^\dagger$ & -- & -- \\
+BGWO (log) & 31.20$^\dagger$ & 1.70$^\dagger$ & \textbf{2997.24} & 13.35$^\ddagger$ \\
+BGWO (unif.) & 18.82$^\dagger$ & 2.29$^\dagger$ & 5039.84 & \textbf{12.69$^\ddagger$} \\
+BHHO-TV4 (log) & 16.54$^\dagger$ & 1.72$^\dagger$ & 3949.83$^\dagger$ & 19.68$^\dagger$ \\
+BHHO-TV4 (unif.) & 52.12$^\dagger$ & 2.62$^\dagger$ & 4042.17$^\dagger$ & 20.35$^\dagger$ \\
+BDA-TVS3 (log) & 22.41$^\dagger$ & 2.44$^\dagger$ & -- & -- \\
+BDA-TVS3 (unif.) & 37.41$^\dagger$ & 4.48$^\dagger$ & -- & -- \\
+(1+1)-EA (log) & 87.47$^\dagger$ & 2.54$^\dagger$ & 8432.97$^\dagger$ & 12.72$^\ddagger$ \\
+(1+1)-EA (unif.) & 38.54$^\dagger$ & 4.12$^\dagger$ & 30484.48$^\dagger$ & 12.83$^\ddagger$ \\
+Random search (log) & 5.51$^\dagger$ & 1.75$^\dagger$ & -- & -- \\
+Random search (unif.) & 48.11$^\dagger$ & 5.26$^\dagger$ & -- & -- \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize Number of instances in parentheses; lowest gap in bold; -- not run. $^\dagger$ NBKMA (log) significantly lower gap, $^\ddagger$ significantly higher (Wilcoxon over per-instance means, Holm within each column). Repair: Baldwinian (Beasley-Chu for SCP, Chu-Beasley pseudo-utility for MKP). MKP gaps can be negative where a run beats the best-known value.}
+\end{table*}

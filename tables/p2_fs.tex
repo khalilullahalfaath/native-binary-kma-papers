@@ -1,0 +1,33 @@
+\begin{table*}[!t]
+\centering
+\scriptsize
+\caption{Feature selection on the 23 non-tuning datasets: mean validation and test accuracy and fraction of features selected (30 runs per dataset, budget 1000)}
+\label{tab:p2_fs}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Low-dim (13, $<$100 features)} & \multicolumn{3}{c}{High-dim (10, $\ge$100)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method (init) & Val & Test & Frac & Val & Test & Frac \\
+\midrule
+NBKMA (log) & 0.9091 & \textbf{0.8655} & 0.397 & \textbf{0.8521} & \textbf{0.7014} & 0.077 \\
+NBKMA (unif.) & \textbf{0.9092} & 0.8649 & 0.432 & 0.8059 & 0.6857 & 0.228 \\
+BKMA-SV1 (log) & 0.9010 & 0.8594 & 0.380 & 0.8227 & 0.6798 & 0.051 \\
+BKMA-SV1 (unif.) & 0.9016 & 0.8598 & 0.403 & 0.8117 & 0.6875 & 0.082 \\
+BKMA-ES1 (log) & 0.8990 & 0.8556 & 0.406 & 0.8114 & 0.6783 & 0.044 \\
+BKMA-ES1 (unif.) & 0.9000 & 0.8576 & 0.416 & 0.8108 & 0.6814 & 0.050 \\
+BPSO (log) & 0.9089 & 0.8652 & 0.433 & 0.7725 & 0.6760 & 0.279 \\
+BPSO (unif.) & 0.9092 & 0.8627 & 0.434 & 0.7604 & 0.6794 & 0.469 \\
+BGWO (log) & 0.8983$^\dagger$ & 0.8616 & 0.346 & 0.8371 & 0.6976 & 0.087 \\
+BGWO (unif.) & 0.9018$^\dagger$ & 0.8641 & 0.341 & 0.8255 & 0.6865 & 0.120 \\
+BHHO-TV4 (log) & 0.9001$^\dagger$ & 0.8584 & 0.323 & 0.8432 & 0.6919 & 0.033 \\
+BHHO-TV4 (unif.) & 0.9001$^\dagger$ & 0.8585 & 0.326 & 0.8357 & 0.6939 & 0.044 \\
+BDA-TVS3 (log) & 0.9052 & 0.8577 & 0.456 & 0.7617 & 0.6775 & 0.357 \\
+BDA-TVS3 (unif.) & 0.9053 & 0.8604 & 0.453 & 0.7536 & 0.6794 & 0.477 \\
+(1+1)-EA (log) & 0.9085 & 0.8651 & 0.402 & 0.7909 & 0.6669 & 0.116 \\
+(1+1)-EA (unif.) & 0.9079 & 0.8610 & 0.402 & 0.7482 & 0.6773 & 0.338 \\
+Random search (log) & 0.8937 & 0.8563 & 0.469 & 0.7968 & 0.6704 & 0.057 \\
+Random search (unif.) & 0.8975 & 0.8564 & 0.472 & 0.7496 & 0.6772 & 0.483 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize Mean over datasets of the per-dataset means; best accuracy in bold. $^\dagger$ NBKMA (log) significantly better, $^\ddagger$ significantly worse (Wilcoxon over datasets, Holm over the 34 val/test comparisons within each group). Init: log = log-uniform density in [1/n, 1]; unif. = the default of each method.}
+\end{table*}

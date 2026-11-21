@@ -1,0 +1,186 @@
+% Paper 2: native binary Komodo Mlipir Algorithm (NBKMA) for feature selection, SCP and MKP. ROUGH DRAFT.
+% Build (from paper/paper2): latexmk -pdf -interaction=nonstopmode -silent main.tex
+% Tables come from paper/tables/p2_*.tex (python -m src.analysis.paper2_tables) and paper/tables/datasets.tex
+% (python -m src.analysis.paper_tables); do not edit them by hand.
+% Notes for the authors: \note{...} (red); remove before submission.
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[colorlinks,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref} % load last
+\newcommand{\note}[1]{\textcolor{red}{[NOTE: #1]}}
+\graphicspath{{../figures/}}
+
+\begin{document}
+
+\title{A Native Binary Komodo Mlipir Algorithm: Bit Operators Instead of Transfer Functions for Feature Selection, Set Covering and Multidimensional Knapsack}
+
+\author{Author~One and Author~Two% \note{authors, affiliations}
+\thanks{Manuscript draft, \today.}}
+
+\markboth{Draft}{A Native Binary Komodo Mlipir Algorithm}
+
+\maketitle
+
+\begin{abstract}
+Continuous metaheuristics are usually applied to binary problems through a transfer function and a binarization rule, so the search is only loosely tied to the evaluated bits. We propose a native binary Komodo Mlipir Algorithm (NBKMA) in which every individual is a bit vector and each KMA move is replaced by a bit operator that keeps its role: attraction copies bits of a better individual, distraction flips shared bits, mating is uniform crossover, and parthenogenesis is bit-flip mutation. The two-stage KMA loop is unchanged. We evaluate NBKMA on wrapper feature selection (27 datasets, up to 7129 features), the set covering problem (45 OR-Library instances) and the multidimensional knapsack problem (270 instances), with 30 paired runs and a budget of 1000 evaluations, against the transfer-function Binary KMA, four literature algorithms, a (1+1)-EA and random search, all given the same initialization. With repair, NBKMA reached the lowest mean gap on both combinatorial problems (SCP 4.2\% vs 5.5\% for the best comparator; MKP 1.40\% vs 1.64\%; Holm-adjusted $p < 0.001$). In feature selection it was not significantly different from the best comparators on low-dimensional data; on high-dimensional data a log-uniform initial density raised its test accuracy by 0.016 and shrank subsets two- to tenfold. No single KMA component was necessary, the advantage narrowed on the largest knapsack instances and at 10\,000 evaluations, and NBKMA did not lead under penalty handling. The initial density was the most important design choice: it should match the expected density of good solutions.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Binary metaheuristic, Komodo Mlipir Algorithm, feature selection, set covering problem, multidimensional knapsack problem, initialization.
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introduction}
+
+Many metaheuristics are designed for continuous spaces. To apply them to binary problems such as wrapper feature selection or the set covering problem (SCP), the common route is two-step binarization: the algorithm moves in $\mathbb{R}^n$, a transfer function maps each coordinate to a probability, and a binarization rule draws the bit~\cite{mirjalili2013svshaped,lemusromani2023binarization,becerrarozas2023slr}. Comparative studies find that the rule matters more than the shape of the function~\cite{lemusromani2023binarization}.
+
+The Komodo Mlipir Algorithm (KMA)~\cite{suyanto2022kma} was binarized in this way (BKMA~\cite{haikal_bkma}). In a companion study \note{cite paper 1 preprint} we found that neither static nor time-varying transfer functions changed BKMA's test accuracy by more than 0.01 compared with using the position itself as the bit probability. The two-step scheme has further costs in KMA. The mask is redrawn at every evaluation, so selection acts on one draw of a stochastic mapping; with S-shaped functions under the Standard rule the bit probability never falls below 0.5, so masks are close to random; and under the Elitist rule 3--65\% of the evaluations scored a mask that had already been scored in the same run \note{check range: scripts/analysis/dup\_check.py, four tuning datasets}.
+
+An alternative is to make the individual a bit vector and replace each move with a bit operator. For KMA this has been done for permutations: the Discrete Komodo Algorithm turns attraction and distraction into edge construction and destruction for the travelling salesman problem~\cite{jati2023dka}, and KomoTrip adapts it to itinerary planning~\cite{baizal2025komotrip}. As far as our search found (Google Scholar, OpenAlex and Semantic Scholar, all works citing~\cite{suyanto2022kma} plus the phrase ``Komodo Mlipir'' in titles and abstracts, 154 works, November 2026), the binary versions of KMA either use a transfer function~\cite{haikal_bkma,ananda2026kmarbi} or do not report their binarization~\cite{zhang2026dkma}; we found no KMA with bit-level operators.
+
+We ask:
+\begin{itemize}
+\item \textbf{RQ1}: Does a native binary KMA beat the transfer-function BKMA and other binary metaheuristics in wrapper feature selection, when all methods get the same initialization?
+\item \textbf{RQ2}: Which KMA components carry the result?
+\item \textbf{RQ3}: How much does the initial density of the population matter?
+\item \textbf{RQ4}: Do the findings carry over to two constrained binary problems with known optima, the SCP and the 0--1 multidimensional knapsack problem (MKP)?
+\end{itemize}
+
+Contributions: (i) NBKMA, a KMA whose operators act on bits and keep the roles of the three komodo types, implemented as hooks on an unchanged KMA core; (ii) a component ablation and a test of role-specific operators, both negative; (iii) an initialization study showing that the initial density, not the operators, is the main lever on high-dimensional data, and that its best value depends on the problem; (iv) a comparison on feature selection, 45 SCP and 270 MKP instances with an exact, shared evaluation budget. Code and results are public \note{repo URL after preprint}.
+
+% =====================================================================
+\section{Related Work}\label{sec:related}
+
+\subsection{Binarization of continuous metaheuristics}
+Transfer functions (S- and V-shaped~\cite{mirjalili2013svshaped}, time-varying~\cite{islam2017tvtf,mafarja2018bda,chantar2021bhhotvs}) and binarization rules (Standard, Complement, Elitist and others) form the two-step scheme reviewed in~\cite{becerrarozas2023slr}; on SCP, Lemus-Romani et al.~\cite{lemusromani2023binarization} found the rule more influential than the function. Adaptive selectors that choose a scheme during the run~\cite{crawford2021qlearn,becerrarozas2022bqsa} did not beat a fixed good scheme~\cite{becerrarozas2022bqsa}. \note{expand: other routes from the SLR (angle modulation, quantum, clustering); only cite what we have read.}
+
+\subsection{Native binary and discrete operators}
+\note{BGWO~\cite{emary2016bgwo} (bGWO1 crossover of binary wolves), BHHO with complement rule, (1+1)-EA as a standard reference; DKA~\cite{jati2023dka}. Read before citing.}
+
+\subsection{Initialization for sparse problems}
+\note{ReliefF-based or sparse initialization in high-dimensional feature selection~\cite{yong2022ifa,xue2023nsga2relieff}; check what they actually initialize.}
+
+\subsection{SCP and MKP benchmarks}
+\note{OR-Library (Beasley 1990), Beasley--Chu GA for SCP (1996), Chu--Beasley GA for MKP (1998): not yet in references.bib and not yet read.}
+
+% =====================================================================
+\section{Native Binary KMA}\label{sec:method}
+
+\subsection{KMA}
+KMA~\cite{suyanto2022kma} sorts a population by fitness into big males (the best), one female and small males (the rest). Big males move towards better big males (attraction) and away from worse ones (distraction); the female either mates with the best big male or reproduces alone (parthenogenesis); small males follow the big males on a subset of dimensions (``mlipir''). Stage~1 runs a fixed small population; stage~2 adapts the population size and adds individuals with L\'evy steps, and repositions stagnating ones. \note{short recap only; full description in paper 1.}
+
+\subsection{Bit operators}
+In NBKMA an individual $x \in \{0,1\}^n$ is the mask itself. Let $D(x,h)$ be the positions where $x$ and $h$ differ and $r \sim U(0,1)$. Table~\ref{tab:ops} lists the operators. Each keeps the role of the continuous move: attraction copies each differing bit of $h$ with probability $r$, so the step grows with the Hamming distance as the continuous step grows with the Euclidean one; distraction flips $\mathrm{round}(r|D(x,h)|)$ (at least one) of the bits $x$ shares with $h$; mating is uniform crossover with two complementary children; parthenogenesis flips each bit with probability $p_f$; mlipir copies $h$'s bits on the core's dimension subset with probability $r$; the stage-2 L\'evy step flips bit $j$ with probability $\min(1, |0.05 L_j|)$; and reposition flips each bit with probability $p_f/2$, accepted if better. An empty subset is repaired by setting one random bit. The KMA loop (stages, sorting, replacement, population adaptation) is the unchanged core; NBKMA overrides only the step hooks.
+
+\begin{table}[!t]
+\centering
+\scriptsize
+\caption{KMA moves and their bit operators in NBKMA}
+\label{tab:ops}
+\begin{tabular}{p{0.28\linewidth}p{0.62\linewidth}}
+\toprule
+KMA move & Bit operator \\
+\midrule
+Attraction $x \mathrel{+}= r(h - x)$ & copy $h_j$ for $j \in D(x,h)$ with probability $r$ \\
+Distraction $x \mathrel{+}= r(x - h)$ & flip $\max(1, \mathrm{round}(r|D|))$ bits where $x_j = h_j$ \\
+Mating & uniform crossover, two complementary children \\
+Parthenogenesis & flip each bit with probability $p_f$ (at least one) \\
+Mlipir on dimensions $B$ & copy $h_j$, $j \in B$, with probability $r$ \\
+L\'evy individual (stage 2) & flip bit $j$ with probability $\min(1, |0.05 L_j|)$ \\
+Reposition (stage 2) & flip with probability $p_f/2$, keep if better \\
+Clip to bounds & empty subset: set one random bit \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Initialization}
+Each individual gets its own density $\rho$ and each bit is 1 with probability $\rho$. With uniform initialization $\rho \sim U(0,1)$ (mean density 0.5). With log initialization $\log \rho \sim U(-\ln n, 0)$, so that every order of magnitude of subset size from 1 to $n$ is equally likely (mean density about $1/\ln n$, 0.11 for $n = 7129$). For a fair comparison, every comparator was also run with both initializations (Section~\ref{sec:setup}).
+
+\subsection{Fitness cache}
+Because the mask is the individual, a mask that has been scored can be looked up instead of re-scored. A cache hit costs no classifier call but is still counted as one evaluation of the budget, so the cache saves time, not budget.
+
+% =====================================================================
+\section{Experimental Setup}\label{sec:setup}
+
+\subsection{Feature selection}
+We use the protocol of the companion study \note{cite paper 1}: 27 datasets (Table~\ref{tab:datasets}: the 12 BKMA datasets, 7 further UCI datasets and 8 high-dimensional ones with 100--7129 features), a random three-way split (stratified by class where possible) into training, validation and test, KNN ($k = 5$) with min-max scaling fitted on the training part, fitness $0.99\,\mathrm{ER} + 0.01\,|S|/|T|$ on the validation part, and test accuracy of the best mask. Four datasets (Sonar, Ionosphere, BreastEW, Exactly) and three further high-dimensional ones (lymphoma, TOX\_171, warpAR10P) were used for all design choices and are excluded from the tests; results are reported on the other 23 (13 with fewer than 100 features, 10 with at least 100). Runs use seeds 30--59; seed and split are paired across methods.
+
+\input{../tables/datasets}
+
+\subsection{Combinatorial problems}
+SCP: the 45 OR-Library instances of sets 4, 5, 6 and A--D \note{cite Beasley}, the set used by~\cite{lemusromani2023binarization}, with the proven optima listed there. MKP: the 270 Chu--Beasley instances \note{cite}, 9 classes of $m \in \{5, 10, 30\}$ constraints and $n \in \{100, 250, 500\}$ items, with the best-known values of the original GA; since some have been improved since, the gap can be negative. The main constraint handling is repair, applied in Baldwinian form (the repaired mask is scored, the individual keeps its own bits): for SCP the Beasley--Chu heuristic (cover each uncovered row with the column of lowest cost per newly covered row, then drop redundant columns, most expensive first), for MKP the Chu--Beasley pseudo-utility (drop the items of lowest utility until feasible, then add the highest-utility items that fit). As a secondary setting we use a penalty instead (SCP: cost plus the largest column cost per uncovered row; MKP: negative profit plus the largest item profit per unit of excess). We report the gap $100\,|f - f^*|/f^*$ of the best feasible solution of each run; every run found a feasible solution.
+
+\subsection{Algorithms}
+NBKMA uses the KMA settings of the main BKMA experiments in the companion study (population 5, 40 stage-1 generations, stage~2 with 4--8 individuals), the clean mlipir and $p_f = 1/n$; the uniform variant in feature selection uses $p_f = 0.1$ from the pilot (Section~\ref{sec:dev}); on SCP and MKP both variants use $p_f = 1/n$. Comparators: BKMA-SV1 and BKMA-ES1 (the best Standard and Elitist variants of the companion study), BPSO~\cite{kennedy1997discrete}, BGWO~\cite{emary2016bgwo}, BHHO-TV4~\cite{chantar2021bhhotvs} and BDA-TVS3~\cite{mafarja2018bda} with the populations and parameters of their source papers, a (1+1)-EA (flip each bit with probability $1/n$, at least one; keep the child if not worse) and random search. Each was run with its default initialization (bit probability 0.5 for the literature methods) and with the log initialization of the initial bits; BKMA takes the initial bit $\pm 0.01$ as its position. No parameter was tuned on SCP or MKP. On SCP and MKP the penalty setting includes NBKMA, BGWO, BHHO-TV4 and the (1+1)-EA only.
+
+\subsection{Budget}
+SCP and MKP runs stop after exactly 1000 objective calls for every algorithm, cache hits included. In feature selection the KMA-based methods follow the core's evaluation counter, which does not count the initial population, so they made about 18\% more fitness calls than the comparators (e.g.\ 1176 for BKMA-ES1 on Wine); NBKMA scored on average 632 distinct masks per run with the classifier \note{check: native-log FS}. A sensitivity run with 10\,000 evaluations uses one instance per SCP set and per MKP class.
+
+\subsection{Statistics}
+The unit of analysis is the dataset or instance (mean of 30 runs). The reference of every test is NBKMA with log initialization, fixed before the runs. We use the paired Wilcoxon signed-rank test with Holm correction~\cite{holm1979,derrac2011tutorial} within each family stated with the table. Design choices were made on the tuning data with gates written down before each run \note{logbook dates}.
+
+\subsection{Platform}
+Kaggle CPU sessions (4 vCPU, Intel Xeon @ 2.2\,GHz or AMD EPYC 7B12). Accuracy and gaps are deterministic across CPUs; times are not comparable across sessions and are not reported here \note{add a time column for FS within one CPU?}.
+
+% =====================================================================
+\section{Results}\label{sec:results}
+
+\subsection{Development on the tuning data}\label{sec:dev}
+A pilot on the four tuning datasets (seeds 0--9) compared 12 NBKMA settings (mlipir clean or faithful, population 5 or 10, $p_f \in \{1/n, 0.05, 0.1\}$) with BKMA-ES1 under the gate ``better validation fitness, $p < 0.05$ over 40 pairs, and test accuracy not worse''. All six population-5 settings passed (validation fitness $-0.022$ to $-0.040$, $p \le 7 \times 10^{-4}$; test $+0.008$ to $+0.033$, none significant); we kept clean mlipir, population 5 and $p_f = 0.1$. On the 23 test datasets this uniform-initialized NBKMA failed to shrink subsets on microarray data (ALLAML 13.7\% of the features vs 1.6\% for BKMA-SV1) and lost validation accuracy there, which led to the initialization pilot of Section~\ref{sec:init}.
+
+\subsection{RQ1: feature selection}
+Table~\ref{tab:p2_fs} gives the means on the 23 test datasets. On low-dimensional data all methods were close: NBKMA (log) had the highest test accuracy (0.8655), with BPSO (log, 0.8652) and the (1+1)-EA (log, 0.8651) within 0.0004; its validation accuracy was significantly higher than that of BGWO and BHHO-TV4 only, and no test difference was significant. On high-dimensional data NBKMA (log) had the highest validation (0.852) and test accuracy (0.701), but with Holm over all 34 comparisons of the group no difference was significant ($n = 10$ datasets). In the comparisons fixed before the runs (Holm over 6 per group), NBKMA (log) was better than the (1+1)-EA with the same initialization (validation $+0.061$, 10/10 datasets, Holm 0.012; test $+0.034$, 9/10, Holm 0.049), and better than BKMA-SV1 and BKMA-ES1 with log initialization (test $+0.022$ and $+0.023$, Holm 0.047), but not different from BGWO (log) and BHHO-TV4 (log) (test $+0.004$ and $+0.009$, Holm $\ge 0.34$). \note{two Holm families in one paragraph; consider one pre-specified family and move the rest to a supplementary table.}
+
+\input{../tables/p2_fs}
+
+\subsection{RQ2: components}
+Switching off one component at a time (distraction, parthenogenesis, mlipir, reposition, repair of empty subsets) changed neither validation fitness nor test accuracy significantly on the 23 test datasets (Holm $\ge 0.75$). On the tuning data only removing reposition worsened validation fitness (Holm 0.04), and that ablation also wastes the evaluations of the skipped moves. The cache left results unchanged by construction and cut the run time by about 35\%. We also tested role-specific operators, in which the free steps of each komodo type got a radius and a direction by role (big males and reposition prune single features, small males and new individuals add, the female swaps), with a control that assigns the same operators by coin flip. Neither version improved validation fitness over the base operators on seven tuning datasets (70 pairs, $p \ge 0.82$); they moved the origin of improvements between komodo types (for example, big males produced 26 instead of 7 best-so-far improvements per run on the high-dimensional tuning data) without changing the result. \note{figure: improvements of the best per role, base vs RA?}
+
+\subsection{RQ3: initial density}\label{sec:init}
+On the three high-dimensional tuning datasets, log initialization raised NBKMA's validation accuracy from 0.684 to 0.773 and test accuracy from 0.561 to 0.594 ($p = 0.043$, 30 pairs); $p_f$ alone had no effect. On the 23 test datasets, NBKMA (log, $p_f = 1/n$) vs NBKMA (uniform, $p_f = 0.1$): on the 10 high-dimensional datasets validation $+0.046$ (10/10, $p = 0.002$) and test $+0.016$ ($p = 0.049$), with subsets two to ten times smaller (e.g.\ ALLAML 975 $\to$ 102 features); on the 13 low-dimensional ones no difference (test $0.000$), except Exactly ($-0.03$). The same initialization changed little for BKMA (high-dimensional test $-0.008$ and $-0.003$, not significant), whose subsets were already sparse, and did not help BPSO and BDA, which redraw all bits from a velocity or step starting near probability 0.5 (subsets stayed at 28--36\%). It helped methods that keep their bits, BGWO (high-dimensional test $+0.011$) and the (1+1)-EA (validation $+0.043$, test $-0.010$).
+
+\subsection{RQ4: SCP and MKP}
+With repair, NBKMA had the lowest gap on both problems (Table~\ref{tab:p2_cop}). On SCP, NBKMA (log) reached 4.22\% against 5.51\% for the best comparator, random search with log initialization (better on 38 of 45 instances), and was better than every comparator (Holm $< 0.001$). On MKP it reached 1.40\% against 1.64\% for BKMA-SV1 (uniform; better on 243 of 270) and 1.70\% for BGWO (log), again better than all (Holm $< 0.001$). It led in every SCP set and in every MKP class with 100 or 250 items (Table~\ref{tab:p2_class}); with 500 items it was level with BGWO (log) (e.g.\ 5.500: 0.75 vs 0.76, better on 13 of 30). NBKMA with uniform initialization was better still (SCP 3.09\%, better than the log version on 42 of 45 instances; MKP 1.23\%), contrary to our prior expectation that log initialization would help on SCP, whose optimal covers are sparse. Log initialization did help the comparators that keep a continuous position on SCP (random search $-42.6$, BHHO-TV4 $-35.6$, BPSO $-21.5$ points of gap).
+
+\input{../tables/p2_cop}
+\input{../tables/p2_class}
+
+Under the penalty setting NBKMA lost its lead. On SCP it was not significantly different from BGWO and better than BHHO-TV4 and the (1+1)-EA, but all penalty gaps were very large (thousands of percent on average, driven by the large instances), so 1000 evaluations are not enough for this setting. On MKP NBKMA (log) was worse than BGWO and the (1+1)-EA (14.1\% vs 12.7--13.4\%).
+
+With 10\,000 evaluations (Table~\ref{tab:p2_sens}) the (1+1)-EA improved most. On MKP it caught up with NBKMA (log) (1.98\% vs 1.96\%, $p = 1.0$ over 9 instances), while NBKMA (uniform) stayed ahead (1.39\%, 8/9, $p = 0.012$). On SCP NBKMA (uniform) stayed ahead of the best (1+1)-EA (1.96\% vs 5.94\%, 6/7, $p = 0.047$), while the log version was no longer significantly ahead (2.49\%, 5/7, $p = 0.16$); the (1+1)-EA won only on the two smallest instances.
+
+\input{../tables/p2_sens}
+
+% =====================================================================
+\section{Discussion}\label{sec:discussion}
+
+\paragraph*{Where the bit operators help}
+NBKMA gained most where the evaluation is exact and repair turns any mask into a good feasible solution: on SCP and MKP it beat every comparator, including methods that had the same initialization. In feature selection, where the fitness is a single hold-out estimate, it was level with the best literature methods. The gain over BKMA and the (1+1)-EA with the same initialization shows that the KMA population structure with bit operators adds something over a single-point local search; the ablation shows that no single component is responsible, and the role-specific operators show that the komodo types substitute for each other.
+
+\paragraph*{Initialization should match the density of good solutions}
+In high-dimensional feature selection good subsets are small, and a symmetric bit flip pulls a dense initial population towards density 0.5 only slowly; starting sparse was the largest single improvement we found. On SCP and MKP, with repair, the initial density mattered in the opposite direction for NBKMA: repair already moves every mask to a feasible, locally reasonable solution, and a dense start gave the operators more columns or items to choose from. For methods that keep a continuous position the sparse start helped on SCP. A fixed default density is therefore a hidden design choice that can decide a comparison; we recommend reporting it and giving all compared methods the same one. \note{the uniform-better result on COP was not predicted; say so here or in Threats.}
+
+\paragraph*{Small budgets}
+The advantage of NBKMA was largest at 1000 evaluations and narrowed at 10\,000, where the (1+1)-EA caught up on MKP. A population of 5 with operators that copy bits from better individuals converges quickly; whether NBKMA remains competitive at the budgets common in the SCP and MKP literature is open.
+
+% =====================================================================
+\section{Threats to Validity}\label{sec:threats}
+\begin{itemize}
+\item \textbf{Budget in feature selection.} KMA-based methods made about 18\% more fitness calls than the comparators (Section~\ref{sec:setup}). SCP and MKP use an exact shared budget, and NBKMA's lead there is larger, so the extra calls do not explain the main result. \note{or rerun FS with the exact budget?}
+\item \textbf{Single hold-out.} Feature selection uses one split per run and one classifier; the same protocol is used for all methods.
+\item \textbf{Baldwinian repair and reference values.} The SCP and MKP literature mostly writes the repaired solution back (Lamarckian), and the MKP best-known values are from 1998, so our gaps are not directly comparable with published results.
+\item \textbf{Settings from feature selection.} NBKMA's settings were chosen on feature-selection tuning data and the comparators use their source-paper settings; none was tuned for SCP or MKP.
+\end{itemize}
+
+% =====================================================================
+\section{Conclusion}\label{sec:conclusion}
+A KMA whose individuals are bit vectors and whose moves are bit operators with the same roles was level with the best binary metaheuristics in wrapper feature selection and better than all comparators on 45 SCP and 270 MKP instances with repair at a budget of 1000 evaluations. Its advantage did not come from any single component, narrowed on the largest knapsack instances and at a tenfold budget, and did not hold under penalty handling. The initial density of the population mattered more than the operators, and its best value depended on the problem. Future work: exact-budget feature selection, Lamarckian repair, larger budgets, and an initialization that adapts to the density of the best solutions found.
+
+\bibliographystyle{IEEEtran}
+\bibliography{../references}
+
+\end{document}

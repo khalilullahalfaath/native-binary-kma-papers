@@ -118,60 +118,100 @@ Random search (unif.) & 48.11$^\dagger$ & 5.26$^\dagger$ & -- & -- \\
 \end{table*}
 ```
 
-## Repair results per SCP set and MKP class (m.n): mean gap (%) of NBKMA and of the best comparator in that class (any init)
+## SCP and MKP with each algorithm at its better initialization: mean gap (%)
 
-| Class | n | NBKMA (unif.) | NBKMA (log) | Best other | Gap | W/L |
+| Method | SCP repair (45) | MKP repair (270) | SCP penalty (45) | MKP penalty (270) | SCP 10k (7) | MKP 10k (9) |
 |---|---|---|---|---|---|---|
-| SCP set 4 | 10 | 2.46 | 3.74 | Random search (log) | 5.53 | 10/0 |
-| SCP set 5 | 10 | 3.05 | 4.24 | Random search (log) | 5.57 | 9/1 |
-| SCP set 6 | 5 | 3.41 | 4.15 | Random search (log) | 5.12 | 4/1 |
-| SCP set A | 5 | 3.13 | 4.27 | Random search (log) | 4.98 | 4/1 |
-| SCP set B | 5 | 2.90 | 4.37 | Random search (log) | 5.76 | 4/1 |
-| SCP set C | 5 | 3.78 | 5.31 | Random search (log) | 6.88 | 5/0 |
-| SCP set D | 5 | 3.57 | 3.94 | Random search (log) | 4.61 | 2/3 |
-| MKP 5.100 | 30 | 0.69 | 0.86 | BKMA-SV1 (log) | 1.00 | 21/9 |
-| MKP 5.250 | 30 | 0.77 | 0.89 | BKMA-SV1 (unif.) | 1.11 | 25/5 |
-| MKP 5.500 | 30 | 0.71 | 0.75 | BGWO (log) | 0.76 | 13/17 |
-| MKP 10.100 | 30 | 1.35 | 1.62 | BKMA-SV1 (unif.) | 1.90 | 26/4 |
-| MKP 10.250 | 30 | 1.34 | 1.54 | BKMA-SV1 (log) | 1.78 | 28/2 |
-| MKP 10.500 | 30 | 1.04 | 1.11 | BGWO (log) | 1.10 | 10/20 |
-| MKP 30.100 | 30 | 1.64 | 1.88 | BKMA-SV1 (unif.) | 2.10 | 24/6 |
-| MKP 30.250 | 30 | 1.87 | 2.08 | BHHO-TV4 (log) | 2.37 | 28/2 |
-| MKP 30.500 | 30 | 1.65 | 1.85 | BGWO (log) | 1.93 | 13/17 |
+| NBKMA | **3.09 (U)** | **1.23 (U)** | 3232.40 (L) | 13.77 (U) | **1.96 (U)** | **1.39 (U)** |
+| BKMA-SV1 | 9.62 (L)† | 1.64 (U)† | -- | -- | -- | -- |
+| BKMA-ES1 | 8.02 (U)† | 1.85 (U)† | -- | -- | -- | -- |
+| BPSO | 11.73 (L)† | 2.15 (L)† | -- | -- | -- | -- |
+| BGWO | 18.82 (U)† | 1.70 (L)† | **2997.24 (L)** | **12.69 (U)‡** | 10.54 (U)† | 2.49 (L)† |
+| BHHO-TV4 | 16.54 (L)† | 1.72 (L)† | 3949.83 (L)† | 19.68 (L)† | 13.37 (L)† | 2.61 (L)† |
+| BDA-TVS3 | 22.41 (L)† | 2.44 (L)† | -- | -- | -- | -- |
+| (1+1)-EA | 38.54 (U)† | 2.54 (L)† | 8432.97 (L)† | 12.72 (L)‡ | 5.94 (U)† | 1.98 (L)† |
+| Random search | 5.51 (L)† | 1.75 (L)† | -- | -- | -- | -- |
 
-W/L: instances where NBKMA (log) has a lower / higher mean gap than the best comparator.
+(U) uniform or (L) log initialization, whichever gave the lower mean gap for that algorithm in that column; number of instances in parentheses; 10k = 10000 evaluations on one instance per SCP set and MKP class; lowest gap in bold; -- not run. † NBKMA significantly lower gap than the comparator, ‡ significantly higher (Wilcoxon over per-instance means, Holm within each column). The initialization was chosen after the runs, on these instances, for every algorithm alike.
 
 ```latex
-\begin{table}[!t]
+\begin{table*}[!t]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{1.5pt}
-\caption{Repair results per SCP set and MKP class (m.n): mean gap (\%) of NBKMA and of the best comparator in that class (any init)}
-\label{tab:p2_class}
-\begin{tabular}{lrrrlrr}
+\caption{SCP and MKP with each algorithm at its better initialization: mean gap (\%)}
+\label{tab:p2_best}
+\begin{tabular}{lrrrrrr}
 \toprule
-Class & n & NBKMA (unif.) & NBKMA (log) & Best other & Gap & W/L \\
+Method & SCP repair (45) & MKP repair (270) & SCP penalty (45) & MKP penalty (270) & SCP 10k (7) & MKP 10k (9) \\
 \midrule
-SCP set 4 & 10 & 2.46 & 3.74 & Random search (log) & 5.53 & 10/0 \\
-SCP set 5 & 10 & 3.05 & 4.24 & Random search (log) & 5.57 & 9/1 \\
-SCP set 6 & 5 & 3.41 & 4.15 & Random search (log) & 5.12 & 4/1 \\
-SCP set A & 5 & 3.13 & 4.27 & Random search (log) & 4.98 & 4/1 \\
-SCP set B & 5 & 2.90 & 4.37 & Random search (log) & 5.76 & 4/1 \\
-SCP set C & 5 & 3.78 & 5.31 & Random search (log) & 6.88 & 5/0 \\
-SCP set D & 5 & 3.57 & 3.94 & Random search (log) & 4.61 & 2/3 \\
-MKP 5.100 & 30 & 0.69 & 0.86 & BKMA-SV1 (log) & 1.00 & 21/9 \\
-MKP 5.250 & 30 & 0.77 & 0.89 & BKMA-SV1 (unif.) & 1.11 & 25/5 \\
-MKP 5.500 & 30 & 0.71 & 0.75 & BGWO (log) & 0.76 & 13/17 \\
-MKP 10.100 & 30 & 1.35 & 1.62 & BKMA-SV1 (unif.) & 1.90 & 26/4 \\
-MKP 10.250 & 30 & 1.34 & 1.54 & BKMA-SV1 (log) & 1.78 & 28/2 \\
-MKP 10.500 & 30 & 1.04 & 1.11 & BGWO (log) & 1.10 & 10/20 \\
-MKP 30.100 & 30 & 1.64 & 1.88 & BKMA-SV1 (unif.) & 2.10 & 24/6 \\
-MKP 30.250 & 30 & 1.87 & 2.08 & BHHO-TV4 (log) & 2.37 & 28/2 \\
-MKP 30.500 & 30 & 1.65 & 1.85 & BGWO (log) & 1.93 & 13/17 \\
+NBKMA & \textbf{3.09 (U)} & \textbf{1.23 (U)} & 3232.40 (L) & 13.77 (U) & \textbf{1.96 (U)} & \textbf{1.39 (U)} \\
+BKMA-SV1 & 9.62 (L)$^\dagger$ & 1.64 (U)$^\dagger$ & -- & -- & -- & -- \\
+BKMA-ES1 & 8.02 (U)$^\dagger$ & 1.85 (U)$^\dagger$ & -- & -- & -- & -- \\
+BPSO & 11.73 (L)$^\dagger$ & 2.15 (L)$^\dagger$ & -- & -- & -- & -- \\
+BGWO & 18.82 (U)$^\dagger$ & 1.70 (L)$^\dagger$ & \textbf{2997.24 (L)} & \textbf{12.69 (U)$^\ddagger$} & 10.54 (U)$^\dagger$ & 2.49 (L)$^\dagger$ \\
+BHHO-TV4 & 16.54 (L)$^\dagger$ & 1.72 (L)$^\dagger$ & 3949.83 (L)$^\dagger$ & 19.68 (L)$^\dagger$ & 13.37 (L)$^\dagger$ & 2.61 (L)$^\dagger$ \\
+BDA-TVS3 & 22.41 (L)$^\dagger$ & 2.44 (L)$^\dagger$ & -- & -- & -- & -- \\
+(1+1)-EA & 38.54 (U)$^\dagger$ & 2.54 (L)$^\dagger$ & 8432.97 (L)$^\dagger$ & 12.72 (L)$^\ddagger$ & 5.94 (U)$^\dagger$ & 1.98 (L)$^\dagger$ \\
+Random search & 5.51 (L)$^\dagger$ & 1.75 (L)$^\dagger$ & -- & -- & -- & -- \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\scriptsize W/L: instances where NBKMA (log) has a lower / higher mean gap than the best comparator.}
-\end{table}
+\par\smallskip\parbox{\linewidth}{\scriptsize (U) uniform or (L) log initialization, whichever gave the lower mean gap for that algorithm in that column; number of instances in parentheses; 10k = 10000 evaluations on one instance per SCP set and MKP class; lowest gap in bold; -- not run. $^\dagger$ NBKMA significantly lower gap than the comparator, $^\ddagger$ significantly higher (Wilcoxon over per-instance means, Holm within each column). The initialization was chosen after the runs, on these instances, for every algorithm alike.}
+\end{table*}
+```
+
+## Repair results per SCP set and MKP class (m.n): mean gap (%) of NBKMA and of the best comparator in that class (any init)
+
+| Class | n | NBKMA (unif.) | NBKMA (log) | Best other | Gap | W/L U | W/L L |
+|---|---|---|---|---|---|---|---|
+| SCP set 4 | 10 | 2.46 | 3.74 | Random search (log) | 5.53 | 10/0 | 10/0 |
+| SCP set 5 | 10 | 3.05 | 4.24 | Random search (log) | 5.57 | 10/0 | 9/1 |
+| SCP set 6 | 5 | 3.41 | 4.15 | Random search (log) | 5.12 | 4/1 | 4/1 |
+| SCP set A | 5 | 3.13 | 4.27 | Random search (log) | 4.98 | 5/0 | 4/1 |
+| SCP set B | 5 | 2.90 | 4.37 | Random search (log) | 5.76 | 4/1 | 4/1 |
+| SCP set C | 5 | 3.78 | 5.31 | Random search (log) | 6.88 | 5/0 | 5/0 |
+| SCP set D | 5 | 3.57 | 3.94 | Random search (log) | 4.61 | 4/1 | 2/3 |
+| MKP 5.100 | 30 | 0.69 | 0.86 | BKMA-SV1 (log) | 1.00 | 22/8 | 21/9 |
+| MKP 5.250 | 30 | 0.77 | 0.89 | BKMA-SV1 (unif.) | 1.11 | 25/5 | 25/5 |
+| MKP 5.500 | 30 | 0.71 | 0.75 | BGWO (log) | 0.76 | 9/21 | 13/17 |
+| MKP 10.100 | 30 | 1.35 | 1.62 | BKMA-SV1 (unif.) | 1.90 | 23/7 | 26/4 |
+| MKP 10.250 | 30 | 1.34 | 1.54 | BKMA-SV1 (log) | 1.78 | 30/0 | 28/2 |
+| MKP 10.500 | 30 | 1.04 | 1.11 | BGWO (log) | 1.10 | 12/18 | 10/20 |
+| MKP 30.100 | 30 | 1.64 | 1.88 | BKMA-SV1 (unif.) | 2.10 | 26/4 | 24/6 |
+| MKP 30.250 | 30 | 1.87 | 2.08 | BHHO-TV4 (log) | 2.37 | 25/5 | 28/2 |
+| MKP 30.500 | 30 | 1.65 | 1.85 | BGWO (log) | 1.93 | 16/14 | 13/17 |
+
+W/L U, W/L L: instances where NBKMA (uniform, log) has a lower / higher mean gap than the best comparator.
+
+```latex
+\begin{table*}[!t]
+\centering
+\scriptsize
+\caption{Repair results per SCP set and MKP class (m.n): mean gap (\%) of NBKMA and of the best comparator in that class (any init)}
+\label{tab:p2_class}
+\begin{tabular}{lrrrlrrr}
+\toprule
+Class & n & NBKMA (unif.) & NBKMA (log) & Best other & Gap & W/L U & W/L L \\
+\midrule
+SCP set 4 & 10 & 2.46 & 3.74 & Random search (log) & 5.53 & 10/0 & 10/0 \\
+SCP set 5 & 10 & 3.05 & 4.24 & Random search (log) & 5.57 & 10/0 & 9/1 \\
+SCP set 6 & 5 & 3.41 & 4.15 & Random search (log) & 5.12 & 4/1 & 4/1 \\
+SCP set A & 5 & 3.13 & 4.27 & Random search (log) & 4.98 & 5/0 & 4/1 \\
+SCP set B & 5 & 2.90 & 4.37 & Random search (log) & 5.76 & 4/1 & 4/1 \\
+SCP set C & 5 & 3.78 & 5.31 & Random search (log) & 6.88 & 5/0 & 5/0 \\
+SCP set D & 5 & 3.57 & 3.94 & Random search (log) & 4.61 & 4/1 & 2/3 \\
+MKP 5.100 & 30 & 0.69 & 0.86 & BKMA-SV1 (log) & 1.00 & 22/8 & 21/9 \\
+MKP 5.250 & 30 & 0.77 & 0.89 & BKMA-SV1 (unif.) & 1.11 & 25/5 & 25/5 \\
+MKP 5.500 & 30 & 0.71 & 0.75 & BGWO (log) & 0.76 & 9/21 & 13/17 \\
+MKP 10.100 & 30 & 1.35 & 1.62 & BKMA-SV1 (unif.) & 1.90 & 23/7 & 26/4 \\
+MKP 10.250 & 30 & 1.34 & 1.54 & BKMA-SV1 (log) & 1.78 & 30/0 & 28/2 \\
+MKP 10.500 & 30 & 1.04 & 1.11 & BGWO (log) & 1.10 & 12/18 & 10/20 \\
+MKP 30.100 & 30 & 1.64 & 1.88 & BKMA-SV1 (unif.) & 2.10 & 26/4 & 24/6 \\
+MKP 30.250 & 30 & 1.87 & 2.08 & BHHO-TV4 (log) & 2.37 & 25/5 & 28/2 \\
+MKP 30.500 & 30 & 1.65 & 1.85 & BGWO (log) & 1.93 & 16/14 & 13/17 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize W/L U, W/L L: instances where NBKMA (uniform, log) has a lower / higher mean gap than the best comparator.}
+\end{table*}
 ```
 
 ## Budget sensitivity (repair): mean gap (%) after 1000 and 10000 evaluations on one instance per SCP set (7) and per MKP class (9)

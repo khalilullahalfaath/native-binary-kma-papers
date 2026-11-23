@@ -5,18 +5,18 @@
 \label{tab:p2_best}
 \begin{tabular}{lrrrrrr}
 \toprule
-Method & SCP repair (45) & MKP repair (270) & SCP penalty (45) & MKP penalty (270) & SCP 10k (7) & MKP 10k (9) \\
+Method & SCP repair (45) & MKP repair (270) & SCP penalty (45) & MKP penalty (270) & SCP 10k (45) & MKP 10k (270) \\
 \midrule
-NBKMA & \textbf{3.09 (U)} & \textbf{1.23 (U)} & 3232.40 (L) & 13.77 (U) & \textbf{1.96 (U)} & \textbf{1.39 (U)} \\
-BKMA-SV1 & 9.62 (L)$^\dagger$ & 1.64 (U)$^\dagger$ & -- & -- & -- & -- \\
+NBKMA & \textbf{3.09 (U)} & \textbf{1.23 (U)} & 3232.40 (L) & 13.77 (U) & \textbf{1.91 (U)} & \textbf{0.94 (U)} \\
+BKMA-SV1 & 9.62 (L)$^\dagger$ & 1.64 (U)$^\dagger$ & -- & -- & 6.56 (L)$^\dagger$ & 1.28 (U)$^\dagger$ \\
 BKMA-ES1 & 8.02 (U)$^\dagger$ & 1.85 (U)$^\dagger$ & -- & -- & -- & -- \\
 BPSO & 11.73 (L)$^\dagger$ & 2.15 (L)$^\dagger$ & -- & -- & -- & -- \\
-BGWO & 18.82 (U)$^\dagger$ & 1.70 (L)$^\dagger$ & \textbf{2997.24 (L)} & \textbf{12.69 (U)$^\ddagger$} & 10.54 (U)$^\dagger$ & 2.49 (L)$^\dagger$ \\
-BHHO-TV4 & 16.54 (L)$^\dagger$ & 1.72 (L)$^\dagger$ & 3949.83 (L)$^\dagger$ & 19.68 (L)$^\dagger$ & 13.37 (L)$^\dagger$ & 2.61 (L)$^\dagger$ \\
+BGWO & 18.82 (U)$^\dagger$ & 1.70 (L)$^\dagger$ & \textbf{2997.24 (L)} & \textbf{12.69 (U)$^\ddagger$} & 10.07 (U)$^\dagger$ & 1.27 (L)$^\dagger$ \\
+BHHO-TV4 & 16.54 (L)$^\dagger$ & 1.72 (L)$^\dagger$ & 3949.83 (L)$^\dagger$ & 19.68 (L)$^\dagger$ & 13.34 (L)$^\dagger$ & 1.31 (L)$^\dagger$ \\
 BDA-TVS3 & 22.41 (L)$^\dagger$ & 2.44 (L)$^\dagger$ & -- & -- & -- & -- \\
-(1+1)-EA & 38.54 (U)$^\dagger$ & 2.54 (L)$^\dagger$ & 8432.97 (L)$^\dagger$ & 12.72 (L)$^\ddagger$ & 5.94 (U)$^\dagger$ & 1.98 (L)$^\dagger$ \\
-Random search & 5.51 (L)$^\dagger$ & 1.75 (L)$^\dagger$ & -- & -- & -- & -- \\
+(1+1)-EA & 38.54 (U)$^\dagger$ & 2.54 (L)$^\dagger$ & 8432.97 (L)$^\dagger$ & 12.72 (L)$^\ddagger$ & 4.65 (U)$^\dagger$ & 1.20 (L)$^\dagger$ \\
+Random search & 5.51 (L)$^\dagger$ & 1.75 (L)$^\dagger$ & -- & -- & 4.15 (L)$^\dagger$ & 1.43 (L)$^\dagger$ \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\scriptsize (U) uniform or (L) log initialization, whichever gave the lower mean gap for that algorithm in that column; number of instances in parentheses; 10k = 10000 evaluations on one instance per SCP set and MKP class; lowest gap in bold; -- not run. $^\dagger$ NBKMA significantly lower gap than the comparator, $^\ddagger$ significantly higher (Wilcoxon over per-instance means, Holm within each column). The initialization was chosen after the runs, on these instances, for every algorithm alike.}
+\par\smallskip\parbox{\linewidth}{\scriptsize (U) uniform or (L) log initialization, whichever gave the lower mean gap for that algorithm in that column; number of instances in parentheses; 10k = 10000 evaluations (six algorithms); lowest gap in bold; -- not run. $^\dagger$ NBKMA significantly lower gap than the comparator, $^\ddagger$ significantly higher (Wilcoxon over per-instance means, Holm within each column). The initialization was chosen after the runs, on these instances, for every algorithm alike.}
 \end{table*}

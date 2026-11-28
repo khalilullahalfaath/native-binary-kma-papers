@@ -83,7 +83,7 @@ Prostate\_GE & High-dim & 102 & 5966 & 2 \\
 
 | Parameter | Value |
 |---|---|
-| Fitness | 0.99 ER + 0.01 \|S\|/\|T\| (minimised, validation split) |
+| Fitness | 0.99 ER + 0.01 \|S\|/\|T\| (minimized, validation split) |
 | Classifier | KNN, k = 5, Minkowski p = 2, MinMax fitted on train |
 | Data split | random thirds (train / validation / test), paired across variants |
 | Budget | 1000 evaluations as counted by KMA (about 1210 fitness calls; comparison algorithms exactly 1000 calls), no early stop |
@@ -110,7 +110,7 @@ Prostate\_GE & High-dim & 102 & 5966 & 2 \\
 \toprule
 Parameter & Value \\
 \midrule
-Fitness & 0.99 ER + 0.01 \textbar{}S\textbar{}/\textbar{}T\textbar{} (minimised, validation split) \\
+Fitness & 0.99 ER + 0.01 \textbar{}S\textbar{}/\textbar{}T\textbar{} (minimized, validation split) \\
 Classifier & KNN, k = 5, Minkowski p = 2, MinMax fitted on train \\
 Data split & random thirds (train / validation / test), paired across variants \\
 Budget & 1000 evaluations as counted by KMA (about 1210 fitness calls; comparison algorithms exactly 1000 calls), no early stop \\
@@ -688,7 +688,7 @@ No TF (abs.) & 0.7901 &  & 0.8681 &  & 0.267 & 0.7875 &  & 0.8638 &  & 0.247 \\
 | p_Holm |  |  | 1.000 |  | 1.000 |  | 1.000 |  | 1.000 |  |  |
 | 90% CI |  |  | [-0.0169, +0.0090] |  | [-0.0083, +0.0038]* |  | [-0.0096, +0.0049]* |  | [-0.0109, +0.0093] |  |  |
 
-Mean of 30 runs (seeds 30-59), same splits and fitness; budget 1000 evaluations (BKMA about 1210 fitness calls by its own counter, the others exactly 1000). BKMA-SV1 (Standard, V1) was chosen as the BKMA representative by validation accuracy on seeds 30-44. p_Holm: Wilcoxon over per-dataset means of all 30 runs, Holm over 4; restricted to the held-out seeds 45-59 it is BPSO 1.000, BGWO 1.000, BHHO-TV4 1.000, BDA-TVS3 1.000. Friedman over the five algorithms p = 0.549. 90% CI: t-interval of the mean difference SV1 - algorithm over datasets; *: inside ±0.01 (equivalent by two one-sided tests at alpha = 0.05). Bold: best accuracy. t(s): mean wall time per run on Kaggle CPU (4 vCPU, Intel Xeon @ 2.2 GHz); ‡ BKMA runs of seeds 30-44 on AMD EPYC 7B12, so BKMA time there is not comparable.
+Mean of 30 runs (seeds 30-59), same splits and fitness; budget 1000 evaluations (BKMA about 1210 fitness calls by its own counter, the others exactly 1000). BKMA-SV1 (Standard, V1) was chosen as the BKMA representative by validation accuracy on seeds 30-44. W/T/L: datasets where BKMA-SV1 wins/ties/loses. p_Holm: Wilcoxon over per-dataset means of all 30 runs, Holm over 4; restricted to the held-out seeds 45-59 it is BPSO 1.000, BGWO 1.000, BHHO-TV4 1.000, BDA-TVS3 1.000. Friedman over the five algorithms p = 0.549. 90% CI: t-interval of the mean difference SV1 - algorithm over datasets; *: inside ±0.01 (equivalent by two one-sided tests at alpha = 0.05). Bold: best accuracy. t(s): mean wall time per run on Kaggle CPU (4 vCPU, Intel Xeon @ 2.2 GHz); ‡ BKMA runs of seeds 30-44 on AMD EPYC 7B12, so BKMA time there is not comparable.
 
 ```latex
 \begin{table*}[!t]
@@ -736,7 +736,7 @@ p\_Holm &  &  & 1.000 &  & 1.000 &  & 1.000 &  & 1.000 &  &  \\
 90\% CI &  &  & [-0.0169, +0.0090] &  & [-0.0083, +0.0038]* &  & [-0.0096, +0.0049]* &  & [-0.0109, +0.0093] &  &  \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\scriptsize Mean of 30 runs (seeds 30-59), same splits and fitness; budget 1000 evaluations (BKMA about 1210 fitness calls by its own counter, the others exactly 1000). BKMA-SV1 (Standard, V1) was chosen as the BKMA representative by validation accuracy on seeds 30-44. p\_Holm: Wilcoxon over per-dataset means of all 30 runs, Holm over 4; restricted to the held-out seeds 45-59 it is BPSO 1.000, BGWO 1.000, BHHO-TV4 1.000, BDA-TVS3 1.000. Friedman over the five algorithms p = 0.549. 90\% CI: t-interval of the mean difference SV1 - algorithm over datasets; *: inside $\pm$0.01 (equivalent by two one-sided tests at alpha = 0.05). Bold: best accuracy. t(s): mean wall time per run on Kaggle CPU (4 vCPU, Intel Xeon @ 2.2 GHz); $^\ddagger$ BKMA runs of seeds 30-44 on AMD EPYC 7B12, so BKMA time there is not comparable.}
+\par\smallskip\parbox{\linewidth}{\scriptsize Mean of 30 runs (seeds 30-59), same splits and fitness; budget 1000 evaluations (BKMA about 1210 fitness calls by its own counter, the others exactly 1000). BKMA-SV1 (Standard, V1) was chosen as the BKMA representative by validation accuracy on seeds 30-44. W/T/L: datasets where BKMA-SV1 wins/ties/loses. p\_Holm: Wilcoxon over per-dataset means of all 30 runs, Holm over 4; restricted to the held-out seeds 45-59 it is BPSO 1.000, BGWO 1.000, BHHO-TV4 1.000, BDA-TVS3 1.000. Friedman over the five algorithms p = 0.549. 90\% CI: t-interval of the mean difference SV1 - algorithm over datasets; *: inside $\pm$0.01 (equivalent by two one-sided tests at alpha = 0.05). Bold: best accuracy. t(s): mean wall time per run on Kaggle CPU (4 vCPU, Intel Xeon @ 2.2 GHz); $^\ddagger$ BKMA runs of seeds 30-44 on AMD EPYC 7B12, so BKMA time there is not comparable.}
 \end{table*}
 ```
 
@@ -747,7 +747,7 @@ p\_Holm &  &  & 1.000 &  & 1.000 &  & 1.000 &  & 1.000 &  &  \\
 | SS1 | 0.7861 | 0.7853 | -0.0008 | [-0.0032, +0.0016]* | 0.281 | +0.0064 | 18/0/9 | **0.034** | 0.512 |
 | ES1 | 0.7864 | 0.7877 | +0.0013 | [-0.0029, +0.0054]* | 0.281 | +0.0061 | 18/1/8 | **0.010** | 0.252 |
 
-Test accuracy, mean over 27 datasets of 30 runs (seeds 30-59). Pop 10 (BKMA): S1 with population 10 x 100 generations, stage 1 only, as in the BKMA paper; Pop 5: our setup with the same TF and rule. Wilcoxon over per-dataset means, Holm over the 2 rules in each comparison. 90% CI: t-interval of Δ (5 - 10) over datasets; *: inside ±0.01 (equivalent by two one-sided tests at alpha = 0.05). Frac: fraction of selected features |S|/|T| of BKMA (pop 10). Against the four competitors of the comparison table, the smallest p_Holm (over 4) is 0.262 for SS1 and 0.136 for ES1. BKMA (pop 10) ran on AMD EPYC 7B12.
+Test accuracy, mean over 27 datasets of 30 runs (seeds 30-59). Pop 10 (BKMA): S1 with population 10 x 100 generations, stage 1 only, as in the BKMA paper; Pop 5: our setup with the same TF and rule. Wilcoxon over per-dataset means, Holm over the 2 rules in each comparison. 90% CI: t-interval of Δ (5 - 10) over datasets; *: inside ±0.01 (equivalent by two one-sided tests at alpha = 0.05). W/T/L: datasets where BKMA-SV1 wins/ties/loses. Frac: fraction of selected features |S|/|T| of BKMA (pop 10). Against the four competitors of the comparison table, the smallest p_Holm (over 4) is 0.262 for SS1 and 0.136 for ES1. BKMA (pop 10) ran on AMD EPYC 7B12.
 
 ```latex
 \begin{table*}[!t]
@@ -763,7 +763,7 @@ SS1 & 0.7861 & 0.7853 & -0.0008 & [-0.0032, +0.0016]* & 0.281 & +0.0064 & 18/0/9
 ES1 & 0.7864 & 0.7877 & +0.0013 & [-0.0029, +0.0054]* & 0.281 & +0.0061 & 18/1/8 & \textbf{0.010} & 0.252 \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\scriptsize Test accuracy, mean over 27 datasets of 30 runs (seeds 30-59). Pop 10 (BKMA): S1 with population 10 x 100 generations, stage 1 only, as in the BKMA paper; Pop 5: our setup with the same TF and rule. Wilcoxon over per-dataset means, Holm over the 2 rules in each comparison. 90\% CI: t-interval of $\Delta$ (5 - 10) over datasets; *: inside $\pm$0.01 (equivalent by two one-sided tests at alpha = 0.05). Frac: fraction of selected features \textbar{}S\textbar{}/\textbar{}T\textbar{} of BKMA (pop 10). Against the four competitors of the comparison table, the smallest p\_Holm (over 4) is 0.262 for SS1 and 0.136 for ES1. BKMA (pop 10) ran on AMD EPYC 7B12.}
+\par\smallskip\parbox{\linewidth}{\scriptsize Test accuracy, mean over 27 datasets of 30 runs (seeds 30-59). Pop 10 (BKMA): S1 with population 10 x 100 generations, stage 1 only, as in the BKMA paper; Pop 5: our setup with the same TF and rule. Wilcoxon over per-dataset means, Holm over the 2 rules in each comparison. 90\% CI: t-interval of $\Delta$ (5 - 10) over datasets; *: inside $\pm$0.01 (equivalent by two one-sided tests at alpha = 0.05). W/T/L: datasets where BKMA-SV1 wins/ties/loses. Frac: fraction of selected features \textbar{}S\textbar{}/\textbar{}T\textbar{} of BKMA (pop 10). Against the four competitors of the comparison table, the smallest p\_Holm (over 4) is 0.262 for SS1 and 0.136 for ES1. BKMA (pop 10) ran on AMD EPYC 7B12.}
 \end{table*}
 ```
 
